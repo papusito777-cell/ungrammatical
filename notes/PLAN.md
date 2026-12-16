@@ -58,7 +58,7 @@ Design rules: every answer is a word/number/short string (never a tree), so her 
 - They watched *The Rehearsal* (Nathan Fielder's HBO show) together.
 - They both read *Neuromancer* (William Gibson).
 - She loves it when Pau gives her roses (`roses:true` works on both figures now).
-- Day 16 is used: all five above (roses item 1, Dune item 2, Neuromancer + The Rehearsal item 3, gospel item 4). Reuse them freely as callbacks, e.g. on Dec 31.
+- Day 16 uses roses (item 1), Dune (item 2), Neuromancer + The Rehearsal (item 3). The Christmas gospel is NOT used yet: Pau wants Day 16 item 4 kept as the original Sunday/Monday kiss. Gospel is free for a later day (Dec 24/25 fit). Reuse the rest as callbacks, e.g. on Dec 31.
 
 ## Still needed from Pau
 
@@ -69,14 +69,14 @@ Design rules: every answer is a word/number/short string (never a tree), so her 
 
 ## Day 1 (Dec 16): attachment ambiguity: answer KISS
 
-Rewritten Dec 16 with their own memories (roses, Dune, Neuromancer, The Rehearsal, Christmas gospel). Same answer and same `enc`, so nothing she already solved changes.
+Rewritten Dec 16 with their own memories (roses, Dune, Neuromancer, The Rehearsal). Item 4 stays the original Sunday/Monday sentence (Pau's choice). Same answer and same `enc`, so nothing she already solved changes.
 
 | # | Sentence | Drawing | Correct structure | Letter | Wrong letter |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Pau surprised the linguist with roses. | Pau holds out the bouquet | PP on the VP (instrument) | K | G |
 | 2 | We have seen the sequel to the film that runs 166 minutes. | Tickets: Dune 155 min seen, Part Two 166 min seen, Part Three not yet | Relative clause attaches high (to *the sequel*) | I | A |
 | 3 | Pau and the linguist got hooked on cyberpunk novels and TV shows. | Neuromancer (cyberpunk) + The Rehearsal (not cyberpunk) | *cyberpunk* scopes over *novels* only | S | E |
-| 4 | Pau said after the Christmas gospel he would kiss her. | Said at home, kiss after the gospel at church | PP inside the embedded clause | S | R |
+| 4 | Pau said on Sunday he would kiss her. | Said Monday, kiss Sunday | PP inside the embedded clause | S | R |
 
 Reveal line: "Low attachment, high attachment: I'm attached to you either way. (syntax joke)". Word: **stars**, slot 3.
 
@@ -89,7 +89,7 @@ Reveal line: "Low attachment, high attachment: I'm attached to you either way. (
 - **Item 1:** PP on the VP → *with roses* says how he surprised her (the instrument). PP inside the DP *the linguist* → she is the one holding roses.
 - **Item 2:** *that runs 166 minutes* attaches low (to *the film*: then the sequel to a 166-min film = Part Three, not seen yet) or high (to *the sequel to the film*: Part Two, 166 min, seen). The facts force high. English speakers lean low, Spanish speakers lean high. That's a real research topic.
 - **Item 3:** Scope. *cyberpunk* combines with *novels* only, or with *novels and TV shows* as a unit. The Rehearsal isn't cyberpunk, so narrow scope.
-- **Item 4:** *after the Christmas gospel* modifies *said* (high) or sits in the embedded clause (low). He said it at home, the kiss came after the gospel: low.
+- **Item 4:** *on Sunday* modifies *said* (high) or sits in the embedded clause (low). Said Monday, kiss on Sunday: low.
 
 **DP vs NP:** the brackets call *the linguist* a DP (determiner heads the phrase, the modern standard). Older textbooks say NP.
 
