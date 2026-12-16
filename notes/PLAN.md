@@ -98,18 +98,25 @@ Reveal line: "Low attachment, high attachment: I'm attached to you either way. (
 
 ---
 
-## Day 2 (Dec 17): binding: answer ALWAYS
+## Day 2 (Dec 17): The Case of the Missing Glasses: answer HERSELF
 
-Callbacks: Molly (Neuromancer), Chani and Lady Jessica (Dune), The Rehearsal, roses, the Spanish lover boy. Every wrong-letter combination was checked against a 264k-word English list: only ALWAYS is a word.
+Replaces the first Day 2 draft (a plain binding worksheet; too easy and not fun for her). Same reveal and word.
 
-| # | Sentence | Underlined | Antecedent | Why | Letter | Wrong |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | Molly thinks that the linguist admires herself. | herself | the linguist | Condition A: anaphor bound in its own clause | A | K, Z |
-| 2 | The linguist says that Chani adores her. | her | the linguist | Condition B: can't be bound by local *Chani* | L | N, Q |
-| 3 | Lady Jessica's daughter trained herself. | herself | Lady Jessica's daughter | *Lady Jessica* is inside the subject, so doesn't c-command | W | E, P |
-| 4 | She says that the linguist finished Neuromancer first. | She | ∅ | Condition C: *she* c-commands the name | A | T |
-| 5 | Her rehearsal convinced the linguist. | Her | the linguist | *her* is buried in the subject, no c-command, so no Condition C problem | Y | O, U |
-| 6 | The Spanish lover boy asked the florist to bring him roses. | him | the Spanish lover boy | Condition B: embedded clause's silent subject (PRO) = the florist | S | T, H |
+Dune night, seven suspects, one thief. Rule: trust what people say about others; what anyone says about herself or himself proves nothing. Each statement clears one suspect, but only if you resolve the pronoun correctly. Exhibit A (her drawing, glasses on her head) gives the joke away to anyone who looks.
+
+| # | Statement | Binding | Clears | Trap |
+| --- | --- | --- | --- | --- |
+| 1 | Paul Atreides says that Lady Jessica's daughter filmed herself all evening. | Condition A: *Lady Jessica* is inside the subject, so doesn't c-command; herself = the daughter | Lady Jessica's daughter | Thinking it clears Lady Jessica |
+| 2 | From the stairs, Molly heard Lady Jessica talking to herself in the kitchen all evening. | A: small clause *[Lady Jessica talking to herself]*, local subject | Lady Jessica | (robust either way) |
+| 3 | Molly says that Chani locked herself on the balcony all evening. | A: local antecedent is Chani | Chani | herself = Molly would be Molly about Molly, proving nothing |
+| 4 | She swears that Molly never left the stairs. | Condition C: *she* c-commands *Molly*, so she ≠ Molly; an independent witness | Molly | she = Molly would be self-testimony |
+| 5 | He swears that the Spanish lover boy was cooking all evening. | C: he ≠ the lover boy, so he = Paul (only two men) | the Spanish lover boy | |
+| 6 | He swears that Paul Atreides was asleep on the sofa all evening. | C: he ≠ Paul, so he = the lover boy | Paul Atreides | |
+| 7 | The linguist insists that she never touched the glasses. | Condition B allows she = the linguist, so it may be self-testimony | nobody | Thinking it clears the linguist |
+
+Culprit: the linguist. Verdict sentence: "The linguist can only blame ______." → **herself** (bound by the subject, Condition A).
+
+Don't use "The linguist's glasses were taken by herself": the possessor doesn't c-command, so herself can't be bound there (the same trap as statement 1). She would catch it.
 
 Reveal line: "Condition A says some things must be bound locally. Like me, to you." Word: **doubt**, slot 6.
 
@@ -121,11 +128,11 @@ Binding Theory covers **who a pronoun or "herself" can refer to** inside a sente
 
 **Local domain.** Roughly, the smallest clause containing the word.
 
-- **Condition A, anaphors** (*herself*): must be bound by a c-commanding phrase in the same local domain. *Molly thinks the linguist admires herself*: herself = the linguist, never Molly.
-- **Condition B, pronouns** (*her, him*): must be free in their local domain, so they point further up or outside the sentence. *Chani adores her*: her ≠ Chani.
-- **Condition C, names** (*the linguist*): must be free everywhere. Nothing that c-commands a name can corefer with it. *She says the linguist…*: she ≠ the linguist.
+- **Condition A, anaphors** (*herself*): must be bound by a c-commanding phrase in the same local domain. *Molly says that Chani locked herself on the balcony*: herself = Chani, never Molly.
+- **Condition B, pronouns** (*her, him*): must be free in their local domain, so they point further up or outside the sentence. *The linguist insists that she…*: she can be the linguist, because they are in different clauses.
+- **Condition C, names** (*the linguist*): must be free everywhere. Nothing that c-commands a name can corefer with it. *She swears that Molly…*: she ≠ Molly.
 
-**Item 5 is the one she'll enjoy:** the pronoun comes first, but it's buried in the subject, so it doesn't c-command *the linguist*. Coreference is fine ("backwards anaphora").
+**How the case uses it:** each statement is a small binding problem, and getting it right decides who is cleared. Statements 5 and 6 are the prettiest: Condition C says "he" can't be the man named in the same sentence, and with only two men, each "he" must be the other one.
 
-**Item 6 for nerds:** *asked the florist to bring him* has a silent subject (PRO) controlled by *the florist*. The embedded clause is *him*'s local domain, so *him* can't be the florist.
+**The ending:** the linguist is the only suspect nobody else vouches for, and the answer is the anaphor itself.
 

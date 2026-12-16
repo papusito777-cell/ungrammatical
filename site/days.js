@@ -90,18 +90,26 @@ const MOCK = {
  31:`<p>Twelve micro-puzzles, one per chime. Together they reveal the last words.</p><div class="mock" style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px">${Array.from({length:12},(_,i)=>`<div style="aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d7ffb0,#6fbf4a);display:grid;place-items:center;color:#1c3a12;font-weight:700">${i+1}</div>`).join('')}</div>`
 };
 
-
+// Day 17: The Case of the Missing Glasses (binding as detective work).
 PUZZLES[17] = {
- wrong:'Not quite. Check who c-commands whom.',
- intro:`For each sentence, pick the DP <b>in that sentence</b> the underlined word can refer to. Pick ∅ only if no DP in the sentence can. Write the letters in order.`,
- items:[
-  {s:'Molly thinks that the linguist admires <u>herself</u>.', o:[['A','the linguist'],['K','Molly'],['Z','∅']]},
-  {s:'The linguist says that Chani adores <u>her</u>.', o:[['N','Chani'],['L','the linguist'],['Q','∅']]},
-  {s:'Lady Jessica’s daughter trained <u>herself</u>.', o:[['W','Lady Jessica’s daughter'],['E','Lady Jessica'],['P','∅']]},
-  {s:'<u>She</u> says that the linguist finished Neuromancer first.', o:[['T','the linguist'],['A','∅']]},
-  {s:'<u>Her</u> rehearsal convinced the linguist.', o:[['O','her rehearsal'],['U','∅'],['Y','the linguist']]},
-  {s:'The Spanish lover boy asked the florist to bring <u>him</u> roses.', o:[['S','the Spanish lover boy'],['T','the florist'],['H','∅']]}
- ],
- hints:['Anaphors (herself) need a local, c-commanding antecedent. Pronouns (her, him) must be free in their local clause. Names must be free everywhere.','Six letters. How long I’ll keep making these for you.'],
- enc:{salt:"imybnOE5QlcEZhoKPHIRKA==",iv:"4A1uHUdIfFeHaNf5",ct:"bdJhXvx/KT4/W0kdaHZhm1Q66ZFBTW9ZOPeLxsbxNcnttrhzYRPUCg9m0c7SfQHLbEoiPGc2O0dO4F+EItvczk00/l52Z3Yq5fW5yydrZUqNPqM9cqm5Zy72SieWnnNZgEKWgCEnVm4mX1FaRQ7NLgLieEXc7c4="}
+ wrong:'Not quite. Re-read who each pronoun can refer to.',
+ intro:`Dune night. Seven people in the flat, and at the end of the evening the linguist’s glasses are gone. Exactly one person took them. Binding theory is your only witness.`,
+ body:`<p style="margin-top:0"><b>Suspects</b></p>
+<div>${['Molly','Chani','Lady Jessica','Lady Jessica’s daughter','Paul Atreides','the Spanish lover boy','the linguist'].map(n=>`<span class="chip">${n}</span>`).join('')}</div>
+<p><b>The rule.</b> Trust what anyone says about <i>someone else</i>. What anyone says about <i>herself or himself</i> proves nothing.</p>
+<p><b>Statements</b></p>
+<ol style="padding-left:1.3em;margin:0">
+ <li class="sent" style="font-size:18px">Paul Atreides says that Lady Jessica’s daughter filmed <u>herself</u> all evening.</li>
+ <li class="sent" style="font-size:18px">From the stairs, Molly heard Lady Jessica talking to <u>herself</u> in the kitchen all evening.</li>
+ <li class="sent" style="font-size:18px">Molly says that Chani locked <u>herself</u> on the balcony all evening.</li>
+ <li class="sent" style="font-size:18px"><u>She</u> swears that Molly never left the stairs.</li>
+ <li class="sent" style="font-size:18px"><u>He</u> swears that the Spanish lover boy was cooking all evening.</li>
+ <li class="sent" style="font-size:18px"><u>He</u> swears that Paul Atreides was asleep on the sofa all evening.</li>
+ <li class="sent" style="font-size:18px">The linguist insists that <u>she</u> never touched the glasses.</li>
+</ol>
+<p><b>Exhibit A.</b> The linguist, photographed at the moment she noticed.</p>
+${svg(fig(160,{...HER,label:'the linguist'})+'<text x="205" y="58" font-size="34" fill="#ff7a9c" font-family="Young Serif, serif">?</text>')}
+<p style="margin-bottom:0"><b>Your verdict</b>, one word, and Condition A applies:<br><span class="sent">The linguist can only blame ______.</span></p>`,
+ hints:['Clear one suspect per statement. Statement 4: can “she” be Molly? Statements 5 and 6: there are only two men.','Look closely at Exhibit A.'],
+ enc:{salt:"sZ/afVP7NvRroKLLJe+30A==",iv:"ON1Y5dgUBgaXb4B8",ct:"gZyZAeVOIbrwYRsRVSxCqcohVE33ZAC2q5TEgtqDHelOgKU/XBg1OV3Js6e+aSlnV8XDKJDd9e1dhIvNULGnXN9WLIMBp2Kn0xEDgnG6uYaXRxGdq/2u33XsB1u3v8sOfhB3d8UZX3Ue5PS0zRTDsnttD06wBpc="}
 };
