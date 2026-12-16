@@ -76,7 +76,7 @@ Rewritten Dec 16 with their own memories (roses, Dune, Neuromancer, The Rehearsa
 | --- | --- | --- | --- | --- | --- |
 | 1 | The Spanish lover boy surprised the linguist with roses. | Pau holds out the bouquet | PP on the VP (instrument) | K | G |
 | 2 | We have seen the sequel to the film that runs 166 minutes. | Tickets: Dune 155 min seen, Part Two 166 min seen, Part Three not yet | Relative clause attaches high (to *the sequel*) | I | A |
-| 3 | The Spanish lover boy and the linguist got hooked on cyberpunk novels and TV shows. | Neuromancer (cyberpunk) + The Rehearsal (not cyberpunk) | *cyberpunk* scopes over *novels* only | S | E |
+| 3 | The Spanish lover boy and the linguist finished cyberpunk novels and TV shows. | Neuromancer (cyberpunk) + The Rehearsal (not cyberpunk) | *cyberpunk* scopes over *novels* only | S | E |
 | 4 | The Spanish lover boy said on Sunday he would kiss her. | Said Monday, kiss Sunday | PP inside the embedded clause | S | R |
 
 Reveal line: "Low attachment, high attachment: I'm attached to you either way. (syntax joke)". Word: **stars**, slot 3.
