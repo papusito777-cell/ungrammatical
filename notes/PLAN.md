@@ -31,25 +31,43 @@ Slots are 0-based here (same as `tools/encrypt.mjs` and the site's Encrypt tool)
 
 Two-word days and the finale: put the words in one `word` string and pass all slots, e.g. `--word "the sun" --slot 8,9` or `--word "but never doubt I love" --slot 18,19,20,21,22`.
 
-## Day ideas (not yet written)
+## Fun rules (apply to every day)
 
-- **Dec 17 Binding:** six sentences about the two of them full of pronouns/anaphors; coindex via Conditions A, B, C; indices map to letters.
-- **Dec 18 Rosetta Stone:** 8 sentences in an invented language + translations; translate the 9th. Same invented language reused Dec 20 and Dec 30.
-- **Dec 19 Garden paths:** 3 custom garden-path sentences; letters at the reanalysis point.
-- **Dec 20 Phonology:** allophonic rule in the invented language; apply to new form.
-- **Dec 21 Ellipsis:** shortest puzzle; strict vs sloppy reading.
-- **Dec 22 Islands:** 10 extractions; first letters of grammatical ones. Leave leeway for contested judgments.
-- **Dec 23 Scope:** "Every gift is hidden in some room." Rooms of their flat; one reading fits a clue.
-- **Dec 24 Feature checking:** lexical items as ornament cards; one convergent derivation.
-- **Dec 25 Reverse tree:** labeled tree, blank leaves, word bank; only grammatical fill = Christmas message.
-- **Dec 26 Reconstruction:** cognates in 3 invented daughter languages; reconstruct "Proto-Us".
-- **Dec 27 Lambda:** compose denotations; result evaluates to a date that matters to them.
-- **Dec 28 Inocentes:** deliberately unsolvable data set; answer "inocente"; then a small real puzzle.
-- **Dec 29 Spectrogram:** Pau records a phrase; export spectrogram from Praat.
-- **Dec 30 Typology:** invented language with V2 + ergative + wh-in-situ; translate final question.
-- **Dec 31 12 grapes:** 12 micro-puzzles, callbacks to earlier days; reveal last five words.
+Day 1's worksheet-style draft of Day 2 felt like homework; *The Case of the Missing Glasses* didn't. The difference:
 
-Design rules: every answer is a word/number/short string (never a tree), so her framework choice doesn't matter. Wrong option letters must never spell a real word.
+1. **Story first, linguistics as the tool.** Every day has a frame (a mystery, a message, a map, a hunt). She uses her knowledge to *do* something, never to pass a test.
+2. **One aha per day.** A twist where the obvious reading is wrong, or a reveal that recontextualizes everything. No item lists for their own sake; max ~7 steps.
+3. **A real payoff where possible:** an invitation, a hidden gift, his voice. Things that leave the screen.
+4. **Personal callbacks:** roses, Dune, Neuromancer, The Rehearsal, the gospel concert, glasses on her head, the Spanish lover boy, Leipzig and Spain.
+5. **Robust judgments only.** Never make a contested judgment (promise-control, wh-islands, logophors) a key step. She'd argue with the key instead of enjoying it.
+6. **Short.** Weekdays 10–15 min, weekends up to 25, holidays (24, 25, 31) 5–10 because she'll be busy and it should feel like a treat.
+7. **Tap over type** on a phone where possible; one typed answer at the end.
+8. **Labels mustn't spoil.** Tile labels show once a day opens (e.g. Dec 28 is "Hard mode", never "Prank").
+
+## Day-by-day plan (Dec 18–31)
+
+The invented language **Sandish** (desert-language flavour, nod to Dune; our own invention, not the films' Chakobsa) is reused on Dec 18, 20 and 30, so it grows with her: morphology, then phonology, then syntax.
+
+| Date | Frame | Linguistics | Aha / payoff | Answer idea | Needs from Pau | Build effort |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Fri 18** · Decipherment | Dune: Part Three opens. A message from Chani in Sandish, with five glossed lines found "in a sietch". | Morphology (Olympiad Rosetta Stone): affixes, agreement, word order | The decoded message is a **real invitation**: Dune: Part Three, a place and time | the decoded place or time word | **Tonight/tomorrow:** will you take her to Dune 3? When and where? (If not: a different invitation) | Medium |
+| **Sat 19** · Headlines | Front page of *The Leipzig Ambiguous Times*: 5 headlines about them ("Linguist Finds Glasses On Head", "Spanish Lover Boy Cooks Dinner Guests Love") | Garden paths and crash blossoms | Funny double readings; she taps where each parse breaks | letters at the break points | Optional: a couple of funny real events | Low |
+| **Sun 20** · Sound changes | Old Sandish words and their modern forms | Phonology: two rules whose **order matters** (feeding/bleeding) | Apply the rules in the right order to an old word and out comes **his pet name for her** in Sandish | the pet name | A pet name (or I invent one) | Medium |
+| **Mon 21** · Solstice | The shortest day gets the shortest puzzle: one sentence. | VP ellipsis, strict vs sloppy | "I love my girlfriend more than Paul Atreides does." The sloppy reading (Paul loves *his* girlfriend) gives the answer; "the sun returns tomorrow" | Chani | nothing | Very low |
+| **Tue 22** · Islands | She's shipwrecked on a map of syntactic islands; each wh-question is an escape attempt | Islands: only robust ones (complex NP, adjunct, coordinate structure, subject) | Successful escapes trace a route off the map | letters along the route | nothing | Medium |
+| **Wed 23** · Treasure hunt | "Every gift is hidden in some room." Plus three clues. | Quantifier scope: two readings, clues rule one out | **A real gift hidden in the flat**; the answer is the room, and she goes to find it | the room | **Rooms of the flat + hide a small gift** | Low |
+| **Thu 24** · Heiligabend | Decorate the tree: the Christmas tree *is* a syntax tree; ornaments are words with features | Feature checking / Merge, simplified to tap-to-place | Only one decoration "converges"; the finished tree reads as a Christmas Eve message (gospel callback) | the message's key word | The message (short) | High: tap-to-place UI |
+| **Fri 25** · Christmas | Three Christmas crackers, each with a one-minute linguistics riddle and a bad joke | Light mix: a pun, an ambiguity, a minimal pair | Pure treat, 5 minutes | the three answers' first letters | nothing | Low |
+| **Sat 26** · St. Stephen's | "Proto-Us": a family tree of three daughter languages (Leipzig-ish, Spanish-ish, Sandish) | Comparative method: regular sound correspondences | The reconstructed proto-word is **their private word / inside joke** | the proto-word | An inside word or phrase | Medium |
+| **Sun 27** · Semantics | A recipe card of denotations; compose step by step | Lambda calculus, type-driven composition | ⟦our first date⟧ evaluates to the date. Joke: ⟦to be⟧ = λP.P, so Hamlet worried for nothing (today reveals "to be") | the date | **The date that matters** | Medium |
+| **Mon 28** · Hard mode | An intimidating "expert-only" data set with a timer | none (it's a prank) | Two minutes in, ¡Inocente! (Spanish April Fools). Answer is *inocente*; keep the prank short and kind | inocente | nothing | Low |
+| **Tue 29** · Spectrogram | A spectrogram of his voice saying a short phrase | Acoustic phonetics: formants, fricatives, stops | She reads his words off the picture; when she solves it, **the audio plays** | the phrase | **A voice recording** (any phone memo; I make the spectrogram) | Low once recorded |
+| **Wed 30** · A letter | A letter from Chani entirely in Sandish, now with V2, ergative case and wh-in-situ | Syntax typology, the whole language | Translating it reveals a question for her; she answers in Sandish | her answer, in Sandish | **The question** (e.g. New Year's plans; Pau decides how big) | Medium |
+| **Thu 31** · Silvester | Twelve grapes, one per chime (Spanish New Year), each a 30-second callback to an earlier day | Everything | The last five words land: *but never doubt I love*. Then a final message from him | the full line | **A final message** | Medium |
+
+**Inputs from Pau, in deadline order:** Dune 3 plan (by Dec 17 evening) · pet name (Dec 19) · rooms + hidden gift (Dec 22) · Christmas Eve message (Dec 23) · inside word (Dec 25) · the date (Dec 26) · voice recording (Dec 28) · the Dec 30 question (Dec 29) · final message (Dec 30) · a cute line per day, a day ahead.
+
+Answers stay word/number/short-string; wrong options never spell a word.
 
 ## Personal details from Pau (use these in puzzles)
 

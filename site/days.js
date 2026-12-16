@@ -64,10 +64,10 @@ PUZZLES[16] = {
 
 // [day, badge, puzzle type]
 const DAYS = [
- [16,'','Attachment ambiguity'],[17,'','Binding'],[18,'','Rosetta Stone morphology'],[19,'Weekend','Garden paths'],
- [20,'Weekend','Phonology'],[21,'Solstice','Ellipsis'],[22,'','Islands'],[23,'','Quantifier scope'],
- [24,'Heiligabend','Feature checking'],[25,'Christmas','Reverse tree'],[26,"St. Stephen's",'Reconstruction'],[27,'Weekend','Semantic composition'],
- [28,'Inocentes','Prank puzzle'],[29,'','Spectrogram'],[30,'','Syntax typology'],[31,'Silvester','12 grapes']
+ [16,'','Attachment ambiguity'],[17,'','Binding'],[18,'','Decipherment'],[19,'Weekend','Headlines'],
+ [20,'Weekend','Sound changes'],[21,'Solstice','Ellipsis'],[22,'','Islands'],[23,'','Treasure hunt'],
+ [24,'Heiligabend','Syntax tree'],[25,'Christmas','Christmas crackers'],[26,"St. Stephen's",'Reconstruction'],[27,'Weekend','Semantics'],
+ [28,'Inocentes','Hard mode'],[29,'','Spectrogram'],[30,'','A letter'],[31,'Silvester','12 grapes']
 ];
 const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 

@@ -18,6 +18,10 @@ notes/
   PLAN.md        PRIVATE: calendar, hidden-sentence word map, answer keys, puzzle ideas, lessons
 ```
 
+## Fun first
+
+Read **Fun rules** and the **Day-by-day plan** in `notes/PLAN.md` before writing any day. A puzzle that feels like homework is a failed puzzle, even if it is correct.
+
 ## Hard rules
 
 1. **Never put plaintext answers, reveal lines or hidden-sentence words in `site/`.** She may open dev tools. Answers and reveals only exist as `enc` (encrypted with the answer). Keep keys and lessons in `notes/`.
