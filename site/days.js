@@ -64,7 +64,7 @@ PUZZLES[16] = {
 
 // [day, badge, puzzle type]
 const DAYS = [
- [16,'','Attachment ambiguity'],[17,'','Binding'],[18,'','Decipherment'],[19,'Weekend','Headlines'],
+ [16,'','Attachment ambiguity'],[17,'','The Case of the Missing Glasses'],[18,'','Decipherment'],[19,'Weekend','Headlines'],
  [20,'Weekend','Sound changes'],[21,'Solstice','Ellipsis'],[22,'','Islands'],[23,'','Treasure hunt'],
  [24,'Heiligabend','Syntax tree'],[25,'Christmas','Christmas crackers'],[26,"St. Stephen's",'Reconstruction'],[27,'Weekend','Semantics'],
  [28,'Inocentes','Hard mode'],[29,'','Spectrogram'],[30,'','A letter'],[31,'Silvester','12 grapes']
