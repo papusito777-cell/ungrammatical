@@ -6,8 +6,8 @@ const $=s=>document.querySelector(s);
 const store={get(){try{return JSON.parse(localStorage.getItem('ugwy')||'{}')}catch{return{}}},set(v){try{localStorage.setItem('ugwy',JSON.stringify(v))}catch{}}};
 let solved=store.get();
 const berlin=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-const today=berlin();
-const isOpen=d=>PREVIEW||today>=`2026-12-${String(d).padStart(2,'0')}`;
+// Read the date every time, so a tab left open past midnight unlocks the new day.
+const isOpen=d=>PREVIEW||berlin()>=`2026-12-${String(d).padStart(2,'0')}`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function bar(){
@@ -19,7 +19,7 @@ function bar(){
 function grid(){
  $('#grid').innerHTML=DAYS.map(([d,b,k])=>{
   const dt=new Date(2026,11,d),open=isOpen(d),iso=`2026-12-${d}`;
-  return `<button class="tile ${open?'':'locked'} ${solved[d]?'done':''} ${iso===today?'today':''}" data-d="${d}" ${open?'':'aria-disabled="true"'}>
+  return `<button class="tile ${open?'':'locked'} ${solved[d]?'done':''} ${iso===berlin()?'today':''}" data-d="${d}" ${open?'':'aria-disabled="true"'}>
   <span class="w">${WD[dt.getDay()]} Dec</span><span class="d">${d}</span>${b?`<span class="b">${b}</span>`:''}<span class="t">${open?k:'Locked'}</span></button>`}).join('');
 }
 
@@ -55,14 +55,14 @@ function show(d){
  v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;v.querySelectorAll(`.opt[data-i="${i}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));pick[i]=b.dataset.l;$('#picked').textContent=pick.join(' ')});
  const start=new Date(`2026-12-${d}T00:00:00+01:00`).getTime(),hrs=Z.hintHours||[6,12];
  v.querySelectorAll('[data-h]').forEach(b=>{const i=+b.dataset.h,at=start+(hrs[i]||0)*36e5;if(!PREVIEW&&Date.now()<at){b.disabled=true;b.textContent+=` · ${new Date(at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}`}
-  b.onclick=()=>{$('#hs').insertAdjacentHTML('beforeend',`<p class="hint">${esc(Z.hints[i])}</p>`);b.disabled=true}});
- $('#f').onsubmit=async e=>{e.preventDefault();$('#msg').textContent='Checking…';const r=await tryOpen($('#a').value,Z.enc);
+  b.onclick=()=>{$('#hs').insertAdjacentHTML('beforeend',`<p class="hint">${Z.hints[i]}</p>`);b.disabled=true}});
+ $('#f').onsubmit=async e=>{e.preventDefault();$('#msg').textContent='Checking…';const v0=$('#a').value;let r=await tryOpen(v0,Z.enc);if(!r&&/\s/.test(v0.trim()))r=await tryOpen(v0.replace(/\s+/g,''),Z.enc);
   if(!r){$('#msg').textContent=Z.wrong||'Not quite.';return}
   $('#msg').textContent='Correct!';solved[d]=r;store.set(solved);$('#rv').innerHTML=revealHTML(r);bar();grid()};
  bind();scrollTo(0,0);
 }
 function bind(){$('#back').onclick=()=>{location.hash=''}}
-function route(){const m=location.hash.match(/^#day-(\d+)$/);if(m)show(+m[1]);else{$('#view').hidden=true;$('#home').hidden=false}}
+function route(){const m=location.hash.match(/^#day-(\d+)$/);if(m)show(+m[1]);else{grid();$('#view').hidden=true;$('#home').hidden=false}}
 $('#grid').onclick=e=>{const t=e.target.closest('.tile');if(t&&!t.classList.contains('locked'))location.hash='day-'+t.dataset.d};
 addEventListener('hashchange',route);
 

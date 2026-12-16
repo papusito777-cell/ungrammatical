@@ -132,5 +132,5 @@ PUZZLES[18] = {
 <p class="mono" style="font-size:17px;margin-top:0;font-weight:600">Selm wahmin fi, sarid dum kissa thalin ra sanazm.</p>
 <p style="margin-bottom:0">Translate it. Then answer: <b>in which month?</b> (one word, in English)</p>`,
  hints:['Sandish puts the verb last. <i>ra</i> follows the object; <i>ul-</i> and <i>sa-</i> are tenses; the ending on the verb says who.','Numbers come before the noun, “-th” numbers after it. A moon is a month.'],
- enc:{salt:"2Zsu7FqiwMo41tdd6Jhfdg==",iv:"u+iKgleIbb2Bn/gf",ct:"Ucv6uu9oKuC0lLaA69nZZTPepUItYARpH2fRrCADM1lu3RmHgJF+cX5fuQr1RdbKaSUAiFJ8NFIG8WhgTo0b3ug+zAGUDdnGmQm7Y7YlEaGjkkchIG3YkUcJ4B8MR65hSCvOfIfjb4IzSkHD"}
+ enc:{salt:"0XRoiwU5PJsILBSpLil7Qw==",iv:"rC8H8lpyGwpVcolt",ct:"A7E1HZFg9UQf/kpMeKZEL/oFkGwicTUOCwWh7bCk+71p+Xfj1XOjDMew0Cvd99x/lvPUM8199DqQ04tG1FXlonRzr5OBYWsAKUZng9HDxUHVdY2N1oQ4JuS/LUH0olx/B52vld1LAPVC6rqmlVL2L/tQhgEm72bQZCkHb07JKR3S1V5SZIRKDc1hcY06YsyL2QolHpop"}
 };
