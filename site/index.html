@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>*Ungrammatical Without You</title>
+<meta name="claude:search" content="A private daily puzzle calendar of linguistics mysteries running December 16 to 31. Each day unlocks a syntax, semantics or phonology puzzle; solving it reveals a short line and one word of a hidden sentence. Looks like a winter advent calendar in deep plum with snow-white tiles. Similar to an advent calendar or a linguistics olympiad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="pv" id="pv" hidden><div class="wrap"><span>Preview mode (only you see this): every day is open.</span><button id="tool">Encrypt a day</button></div></div>
+<header class="hero">
+<svg class="snow" id="snow" aria-hidden="true"></svg>
+<div class="wrap" style="position:relative">
+<h1><span style="color:var(--mint)">*</span>Ungrammatical Without You</h1>
+<p>Sixteen puzzles, one a day, until the year runs out. Solve each one to fill in the hidden sentence below.</p>
+<div class="bar" id="bar" aria-label="Secret sentence"></div>
+</div>
+</header>
+
+<main class="wrap">
+<section id="home">
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="view" class="view" hidden></section>
+</main>
+
+<dialog id="dlg">
+<h3 style="font-size:24px">Encrypt a day</h3>
+<p style="color:var(--mute);font-size:15px">Paste the answer and the reveal. Copy the result into that day's <code>enc</code> field.</p>
+<label>Answer<input id="eA" value="kiss"></label>
+<label>Reveal line<input id="eL" value="Your cute line here."></label>
+<label>Secret word<input id="eW" value="word"></label>
+<label>Slot, 0-based (two words: 8,9)<input id="eS" value="0"></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="go" id="eGo">Encrypt</button><button class="go" id="eCp">Copy</button><button class="go" id="eX" style="background:none;color:var(--ink);border:1.5px solid var(--line)">Close</button></div>
+<textarea id="eOut" rows="5" readonly style="margin-top:10px"></textarea>
+</dialog>
+
+<script src="days.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
