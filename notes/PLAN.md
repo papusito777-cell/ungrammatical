@@ -52,7 +52,7 @@ The invented language **Sandish** (desert-language flavour, nod to Dune; our own
 | --- | --- | --- | --- | --- | --- | --- |
 | **Fri 18** · Decipherment | Dune: Part Three opens. A message from Chani in Sandish, with five glossed lines found "in a sietch". | Morphology (Olympiad Rosetta Stone): affixes, agreement, word order | The decoded message is a **real invitation**: Dune: Part Three, a place and time | the decoded place or time word | **Tonight/tomorrow:** will you take her to Dune 3? When and where? (If not: a different invitation) | Medium |
 | **Sat 19** · Headlines | Front page of *The Leipzig Ambiguous Times*: 5 headlines about them ("Linguist Finds Glasses On Head", "Spanish Lover Boy Cooks Dinner Guests Love") | Garden paths and crash blossoms | Funny double readings; she taps where each parse breaks | letters at the break points | Optional: a couple of funny real events | Low |
-| **Sun 20** · Sound changes | Old Sandish words and their modern forms | Phonology: two rules whose **order matters** (feeding/bleeding) | Apply the rules in the right order to an old word and out comes **his pet name for her** in Sandish | the pet name | A pet name (or I invent one) | Medium |
+| **Sun 20** · Sound changes | Old Sandish words and their modern forms | Phonology: two rules whose **order matters** (feeding/bleeding) | Apply the rules in the right order to an old word and out comes **his pet name for her** in Sandish | **goblin** | done: Pau calls her *goblin* | Medium |
 | **Mon 21** · Solstice | The shortest day gets the shortest puzzle: one sentence. | VP ellipsis, strict vs sloppy | "I love my girlfriend more than Paul Atreides does." The sloppy reading (Paul loves *his* girlfriend) gives the answer; "the sun returns tomorrow" | Chani | nothing | Very low |
 | **Tue 22** · Islands | She's shipwrecked on a map of syntactic islands; each wh-question is an escape attempt | Islands: only robust ones (complex NP, adjunct, coordinate structure, subject) | Successful escapes trace a route off the map | letters along the route | nothing | Medium |
 | **Wed 23** · Treasure hunt | "Every gift is hidden in some room." Plus three clues. | Quantifier scope: two readings, clues rule one out | **A real gift hidden in the flat**; the answer is the room, and she goes to find it | the room | **Rooms of the flat + hide a small gift** | Low |
@@ -65,7 +65,23 @@ The invented language **Sandish** (desert-language flavour, nod to Dune; our own
 | **Wed 30** · A letter | A letter from Chani entirely in Sandish, now with V2, ergative case and wh-in-situ | Syntax typology, the whole language | Translating it reveals a question for her; she answers in Sandish | her answer, in Sandish | **The question** (e.g. New Year's plans; Pau decides how big) | Medium |
 | **Thu 31** · Silvester | Twelve grapes, one per chime (Spanish New Year), each a 30-second callback to an earlier day | Everything | The last five words land: *but never doubt I love*. Then a final message from him | the full line | **A final message** | Medium |
 
-**Inputs from Pau, in deadline order:** Dune 3 plan (by Dec 17 evening) · pet name (Dec 19) · rooms + hidden gift (Dec 22) · Christmas Eve message (Dec 23) · inside word (Dec 25) · the date (Dec 26) · voice recording (Dec 28) · the Dec 30 question (Dec 29) · final message (Dec 30) · a cute line per day, a day ahead.
+### Dec 20 design: how "goblin" falls out (rule ordering)
+
+Two Sandish sound changes:
+
+- **Voicing:** p t k → b d g between vowels.
+- **Syncope:** in words of three or more syllables, the second vowel drops (CVCVCVC → CVCCVC).
+
+Data she gets (Old → Modern), about 6 words: voicing alone (*mata → mada*, *sika → siga*), syncope alone (*salamin → salmin*, *noramek → normek*), and the key one, *lupasir → lubsir*. Its [b] sits in a cluster, where voicing could never apply, so voicing must have applied **before** syncope removed the vowel (counterbleeding, i.e. opacity; phonologists love this).
+
+Question: Old Sandish *gopalin*, "small fierce desert creature (affectionate)". What is it in Modern Sandish?
+
+- Right order: gopalin → gobalin → **goblin**
+- Wrong order: gopalin → goplin → goplin (stays voiceless)
+
+Aha: the rule order is invisible in most words and decides everything in one, and the answer is his pet name for her.
+
+**Inputs from Pau, in deadline order:** Dune 3 plan (by Dec 17 evening) · rooms + hidden gift (Dec 22) · Christmas Eve message (Dec 23) · inside word (Dec 25) · the date (Dec 26) · voice recording (Dec 28) · the Dec 30 question (Dec 29) · final message (Dec 30) · a cute line per day, a day ahead.
 
 Answers stay word/number/short-string; wrong options never spell a word.
 
