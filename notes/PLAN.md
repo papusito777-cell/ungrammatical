@@ -20,7 +20,7 @@ Slots are 0-based here (same as `tools/encrypt.mjs` and the site's Encrypt tool)
 | Mon Dec 21 | Solstice | Ellipsis | the sun | 8–9 | To write |
 | Tue Dec 22 | | Islands | liar; | 17 | To write |
 | Wed Dec 23 | | Quantifier scope | are | 4 | To write |
-| Thu Dec 24 | Heiligabend | Feature checking | doth move; | 10–11 | To write |
+| Thu Dec 24 | Heiligabend | Syntax tree (Christmas tree) | doth move; | 10–11 | **Live** |
 | Fri Dec 25 | Christmas | Reverse tree | truth | 13 | To write |
 | Sat Dec 26 | St. Stephen's | Reconstruction | that | 7 | To write |
 | Sun Dec 27 | Weekend | Semantic composition | to be | 14–15 | To write |
@@ -56,7 +56,7 @@ The invented language **Sandish** (desert-language flavour, nod to Dune; our own
 | **Mon 21** · Solstice | The shortest day gets the shortest puzzle: one sentence. | VP ellipsis, strict vs sloppy | "I love my girlfriend more than Paul Atreides does." The sloppy reading (Paul loves *his* girlfriend) gives the answer; "the sun returns tomorrow" | Chani | nothing | Very low |
 | **Tue 22** · Islands | She's shipwrecked on a map of syntactic islands; each wh-question is an escape attempt | Islands: only robust ones (complex NP, adjunct, coordinate structure, subject) | Successful escapes trace a route off the map | letters along the route | nothing | Medium |
 | **Wed 23** · Treasure hunt | "Every gift is hidden in some room." Plus three clues. | Quantifier scope: two readings, clues rule one out | **NEEDS A NEW PLAN: no physical gift, Pau is away (see rule 3).** Was: a real gift hidden in the flat; the answer is the room, and she goes to find it | the room | **Rooms of the flat + hide a small gift** | Low |
-| **Thu 24** · Heiligabend | Decorate the tree: the Christmas tree *is* a syntax tree; ornaments are words with features | Feature checking / Merge, simplified to tap-to-place | Only one decoration "converges"; the finished tree reads as a Christmas Eve message (gospel callback) | the message's key word | The message (short) | High: tap-to-place UI |
+| **Thu 24** · Heiligabend | Decorate the tree: a fir drawn as a real syntax tree (star = TP), baubles = word slots | Phrase structure, T selecting a bare verb, Condition B | Two ornaments stay in the box; the finished tree reads as a promise for when they meet | **I will kiss you under the mistletoe** (auto-checked) | done | Built |
 | **Fri 25** · Christmas | Three Christmas crackers, each with a one-minute linguistics riddle and a bad joke | Light mix: a pun, an ambiguity, a minimal pair | Pure treat, 5 minutes | the three answers' first letters | nothing | Low |
 | **Sat 26** · St. Stephen's | "Proto-Us": a family tree of three daughter languages (Leipzig-ish, Spanish-ish, Sandish) | Comparative method: regular sound correspondences | The reconstructed proto-word is **their private word / inside joke** | the proto-word | An inside word or phrase | Medium |
 | **Sun 27** · Semantics | A recipe card of denotations; compose step by step | Lambda calculus, type-driven composition | ⟦our first date⟧ evaluates to the date. Joke: ⟦to be⟧ = λP.P, so Hamlet worried for nothing (today reveals "to be") | the date | **The date that matters** | Medium |
@@ -279,4 +279,29 @@ Flow, about 2 minutes: an "expert mode" warning, then the oracle (plum chat box)
 - **The punchline is a tautology:** Y just repeats X. Literally it says nothing.
 - **Grice's maxims:** the philosopher Paul Grice said conversation runs on cooperative rules, one being *Quantity*: say as much as is informative. A tautology flagrantly breaks it, so listeners look for a hidden meaning (like "boys will be boys"). Here the hidden meaning is the joke: the wise-sounding oracle has nothing to offer except you.
 - **The oracle acts it out:** it promises insight and just echoes her, which is the saying performed literally.
+
+---
+
+## Day 9 (Dec 24): the Christmas tree: answer I WILL KISS YOU UNDER THE MISTLETOE
+
+A fir drawn as a correct syntax tree. The star is TP, gold garlands are the branches, node tags hang on the tiers, and baubles along the bottom are the word slots, each with its category (D T V D P D N). *I* and *the* are pre-hung in gold. She taps an ornament, then a bauble. When all slots are full the site checks the arrangement by trying it as the encrypted answer, so no solution is stored in the code. Wrong: "This tree doesn't converge. Two ornaments belong in the box." Right: the tree twinkles.
+
+Tree: [TP [DP I] [T′ [T will] [VP [VP [V kiss] [DP you]] [PP [P under] [DP [D the] [NP mistletoe]]]]]]
+
+Ornaments: kissed, you, under, will, me, mistletoe, kiss. Five slots, so two stay in the box:
+
+- **kissed**: *will* (T) selects a bare verb, so *will kissed* is out.
+- **me**: *I will kiss me* breaks Condition B (Day 2 callback): a pronoun can't be bound in its own clause.
+
+The categories make every other slot unique, so exactly one tree converges. The finished tree is a promise for when they meet (fits the digital-only rule). The reveal also stores the arrangement (`tree` field inside the encrypted reveal), so revisiting shows the decorated tree with *kissed* and *me* left in the box.
+
+Reveal (Claude's pick, Pau can swap): "Feliz Nochebuena, goblin. That one's a promise: the first mistletoe of the year is ours." Word: **doth move;**, slots 10–11.
+
+### Lesson for Pau: phrase structure
+
+- **A syntax tree** groups words into phrases. Each phrase is named after its most important word, its **head**: *under the mistletoe* is a PP because *under* (a preposition) is the head.
+- **TP** (Tense Phrase) is the whole clause. Its head T holds tense and modals like *will*. The subject (*I*) sits at the top-left, above everything else.
+- **Selection:** heads are picky about what follows them. *will* demands the bare verb (*kiss*, not *kissed*), which is why *kissed* stays in the box.
+- **Adjuncts:** *under the mistletoe* is optional extra information, so it attaches beside the VP (VP → VP + PP) instead of inside it.
+- **Condition B again:** *me* can't be the object of *I will kiss ___* because a pronoun can't refer to the subject of its own clause. That's where *myself* would go.
 

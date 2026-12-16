@@ -203,3 +203,69 @@ PUZZLES[28] = {
  },
  enc:{salt:"gPRHJwddv1515HMNSXG+9g==",iv:"f1ahkPEniNXfnWny",ct:"NBDvDJtgo2A5RNejnhHNdpsWQb3eT5wfHpvuV8/eyz77Bwpop0FXGuEQ3ITlMt22iDd+uK5A2EJ9+a1o5+OxOy7hJtaWwpE0ds0Pk6nhbekOHLjhgLO3WGOQygIVmR+84lHgPYBX1rPsXVWuAtGzEFPaFJih39OKDg=="}
 };
+
+// Day 24: Heiligabend. Decorate the Christmas tree, which is also a syntax tree. Key in notes/PLAN.md.
+// The finished arrangement is checked by trying it as the encrypted answer, so no solution is stored here.
+PUZZLES[24] = {
+ wrong:'This tree doesn’t converge. Two ornaments belong in the box.',
+ intro:`Christmas Eve. The tree is up, but it isn’t finished. It’s also a syntax tree. Hang the ornaments so the tree is grammatical. Two of them stay in the box.`,
+ body:`<div id="xt"></div>
+<p style="margin:10px 0 4px"><b>Ornaments</b> <span style="color:var(--mute);font-size:14px">Tap one, then tap an empty bauble. Tap a hung ornament to take it down.</span></p>
+<div id="xtTray" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<p id="xtMsg" class="hint" style="min-height:1.4em"></p>`,
+ hints:['<i>will</i> is picky about the form of the verb after it.','Remember Day 2: in <i>I will kiss ___</i>, who can the object be?'],
+ onShow(v, done){
+  const W=['I','','','','','the',''], fixed=[0,5];
+  const N={TP:[180,48],DPi:[110,118],Tb:[235,118],T:[150,188],VP1:[268,188],VP2:[202,258],PP:[302,258],DP2:[322,322]};
+  const leafX=[28,78,132,186,236,282,334], LY=404;
+  const cat=['D','T','V','D','P','D','N'];
+  const E=[['TP','DPi'],['TP','Tb'],['Tb','T'],['Tb','VP1'],['VP1','VP2'],['VP1','PP'],['PP','DP2']];
+  const LE=[['DPi',0],['T',1],['VP2',2],['VP2',3],['PP',4],['DP2',5],['DP2',6]];
+  const lab={TP:'TP',DPi:'DP',Tb:'T′',T:'T',VP1:'VP',VP2:'VP',PP:'PP',DP2:'DP'};
+  let tray=['kissed','you','under','will','me','mistletoe','kiss'];
+  let sel=null, slots=W.slice();
+  const host=v.querySelector('#xt'), trayEl=v.querySelector('#xtTray'), msg=v.querySelector('#xtMsg');
+  try{const s=JSON.parse(localStorage.getItem('ugwy')||'{}')[24];if(done&&s&&s.tree){slots=s.tree.slice();tray=tray.filter(w=>!slots.includes(w))}}catch{}
+  const star=(x,y,r)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p+=`${x+rr*Math.cos(a)},${y+rr*Math.sin(a)} `}return `<polygon points="${p}" fill="#ffd34d" stroke="#e0a800" stroke-width="1.5"/>`};
+  function draw(){
+   const g='#2f7d4f', g2='#3d9a62';
+   let s=`<svg viewBox="0 0 360 470" style="width:100%;max-width:440px;display:block;margin:0 auto" role="img" aria-label="A Christmas tree drawn as a syntax tree">`;
+   s+=`<rect x="163" y="418" width="34" height="34" rx="3" fill="#7a4a2a"/>`;
+   s+=`<path d="M180 30 L262 160 L222 156 L312 280 L262 276 L352 422 L8 422 L98 276 L48 280 L138 156 L98 160 Z" fill="${g}"/>`;
+   s+=`<path d="M180 30 L246 140 L180 128 Z M180 150 L290 262 L180 248 Z M180 272 L330 408 L180 392 Z" fill="${g2}" opacity=".55"/>`;
+   s+=`<g transform="translate(20,428)"><rect width="44" height="30" rx="3" fill="#ff7a9c"/><rect x="18" width="8" height="30" fill="#fbf7fa"/></g><g transform="translate(298,432)"><rect width="38" height="26" rx="3" fill="#5fe0bf"/><rect x="15" width="8" height="26" fill="#fbf7fa"/></g>`;
+   s+=`<g stroke="#f6e7b0" stroke-width="2.2" fill="none" stroke-linecap="round">`;
+   E.forEach(([a,b])=>s+=`<line x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}"/>`);
+   LE.forEach(([a,i])=>s+=`<line x1="${N[a][0]}" y1="${N[a][1]}" x2="${leafX[i]}" y2="${LY-30}"/>`);
+   s+=`</g>`;
+   s+=star(N.TP[0],N.TP[1],24)+`<text x="${N.TP[0]}" y="${N.TP[1]+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#3b0f31" font-family="Atkinson Hyperlegible, sans-serif">TP</text>`;
+   Object.keys(N).filter(k=>k!=='TP').forEach(k=>{const[x,y]=N[k];s+=`<rect x="${x-17}" y="${y-11}" width="34" height="20" rx="10" fill="#fbf7fa"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#3b0f31" font-family="Atkinson Hyperlegible, sans-serif">${lab[k]}</text>`});
+   slots.forEach((w,i)=>{const x=leafX[i],fx=fixed.includes(i);
+    s+=`<text x="${x}" y="${LY-33}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" stroke="#1f5c39" stroke-width="3" paint-order="stroke" font-family="Atkinson Hyperlegible, sans-serif">${cat[i]}</text>`;
+    s+=`<g data-slot="${i}" style="cursor:${fx?'default':'pointer'}"><circle cx="${x}" cy="${LY-14}" r="13" fill="${w?(fx?'#ffd34d':'#ff7a9c'):'rgba(255,255,255,.12)'}" stroke="${w?'#fff':'#f6e7b0'}" stroke-width="1.5" ${w?'':'stroke-dasharray="3 3"'}/>`;
+    s+=`<rect x="${x-25}" y="${LY+2}" width="50" height="18" rx="9" fill="${w?'#fbf7fa':'transparent'}"/><text x="${x}" y="${LY+15}" text-anchor="middle" font-size="${w&&w.length>7?9:11}" fill="${w?'#3b0f31':'#f6e7b0'}" font-family="Atkinson Hyperlegible, sans-serif">${w||'?'}</text></g>`});
+   s+=`</svg>`;host.innerHTML=s;
+   host.querySelectorAll('[data-slot]').forEach(el=>el.onclick=()=>tapSlot(+el.dataset.slot));
+   trayEl.innerHTML=tray.map((w,i)=>`<button type="button" class="chip" data-t="${i}" style="min-height:44px;cursor:pointer;${sel===i?'background:var(--plum);color:var(--mint);border-color:var(--plum)':''}">${w}</button>`).join('')||'<span style="color:var(--mute)">The box is empty.</span>';
+   trayEl.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{sel=sel===+b.dataset.t?null:+b.dataset.t;draw()});
+  }
+  function tapSlot(i){
+   if(fixed.includes(i)||done)return;
+   if(slots[i]){tray.push(slots[i]);slots[i]='';sel=null;msg.textContent='';draw();return}
+   if(sel==null){msg.textContent='Pick an ornament first.';return}
+   slots[i]=tray[sel];tray.splice(sel,1);sel=null;msg.textContent='';draw();
+   if(slots.every(Boolean)){
+    msg.textContent='Checking whether the tree converges…';
+    const a=v.querySelector('#a');a.value=slots.join(' ');
+    const rv=v.querySelector('#rv');
+    new MutationObserver((m,o)=>{if(rv.querySelector('.reveal')){o.disconnect();done=true;msg.textContent='It converges. Frohe Weihnachten.';host.querySelector('svg').classList.add('twinkle');
+      try{const st=JSON.parse(localStorage.getItem('ugwy')||'{}');if(st[24]){st[24].tree=slots.slice();localStorage.setItem('ugwy',JSON.stringify(st))}}catch{}}}).observe(rv,{childList:true});
+    v.querySelector('#f').requestSubmit();
+    setTimeout(()=>{if(!done)msg.textContent='Not yet: this tree doesn’t converge. Two ornaments belong in the box.'},2600);
+   }
+  }
+  draw();
+  if(done)host.querySelector('svg').classList.add('twinkle');
+ },
+ enc:{salt:"kA/xHjzpI3aC6Pn+zyJ5UA==",iv:"lUbbMl1vs2yXGQkk",ct:"w3ET/X8+0MdwZuvaUZuVbSsB07fzCDPcoXugS6QBhG/FA+XczjqbDO9ApaZy0A7Z7NWHtlLli9d+wV+sIPAqVBBieFM+jSf9i17b545rbYqoklXlHrbc5FQOVfbN0PKMNDg8w5a4l+t4bQ4JUyx3xKA7eLgmYJCV8PLNHXburMlVfm/ZZjxTqWnefaTAkSEJIuW0mx5rNEsFV0PbBM+e1MaOf9XkrBUsUik2gp53AsYzZYMLxGw8iUI/+D9EjlXGPmaKcZUwbImicjnnyjDv9pVz6pbfUZEPAD72F6VSm4U="}
+};
