@@ -168,3 +168,38 @@ PUZZLES[20] = {
  hints:['Every answer is the obvious one. Really.','Six letters. Something I call you.'],
  enc:{salt:"yNcqESN/YwYavlVSs12Naw==",iv:"7Qyw4mNvAgZDJqKH",ct:"v8f5Cx+ZPJ5MwworDJT6zxc4DD6ujPH3bXmIBvShepYudDPsQObM6qP+NKaEsFh01Kahok+mR7ltD+CMN0Sz8rUJjYgcpSJYMjYPds3VaiHFAO2mzzWkCA/k52KYNNYTXw=="}
 };
+
+// Day 28: Hard mode / El Oráculo (Día de los Santos Inocentes prank). Key in notes/PLAN.md.
+// The banner word is base64-encoded so it isn't readable in the source.
+PUZZLES[28] = {
+ wrong:'The oracle does not accept that. Read the banner.',
+ intro:`<b>Expert mode.</b> Today’s puzzle is reserved for professional linguists. Most solvers do not finish.`,
+ body:`<div id="orc" style="background:var(--plum);color:var(--snow);border-radius:14px;padding:18px">
+<div style="font-family:'Young Serif',serif;font-size:28px;line-height:1.1">El Oráculo de Leipzig</div>
+<p style="margin:6px 0 14px;color:#e8d3e1;font-size:15px">Has answered 3,141 linguists. Answer its three trials, and it will reveal what you truly desire.</p>
+<div id="orcLog"></div>
+<form id="orcF" class="ans" style="margin-top:10px"><input id="orcA" autocomplete="off" aria-label="Your reply to the oracle"><button class="go" style="background:var(--mint);color:var(--plum)">Answer</button></form>
+</div>`,
+ hints:['The oracle is very wise. Or is it?','Check today’s date in the Spanish calendar.'],
+ onShow(v, done){
+  const Q=[
+   ['Trial one. Give the full Optimality Theory constraint ranking for every Romance language, in order.','Impressive. Correct.'],
+   ['Trial two. In which year will the Spanish lover boy voluntarily do the washing-up?','Bold. The oracle accepts this.'],
+   ['Trial three. List all 47 Fremen words for sand.','Flawless. You may proceed.'],
+   ['Dime lo que quieres de verdad.','']
+  ];
+  const log=v.querySelector('#orcLog'),f=v.querySelector('#orcF'),inp=v.querySelector('#orcA'),ans=v.querySelector('#ansPanel');
+  const line=(t,me)=>{const p=document.createElement('p');p.style.cssText='margin:8px 0;'+(me?'text-align:right;color:var(--mint)':'');p.textContent=t;log.appendChild(p);return p};
+  if(done){line('The oracle rests. You already know what it said.');f.style.display='none';return}
+  ans.hidden=true;let k=0;line(Q[0][0]);inp.placeholder='Your answer';
+  f.onsubmit=e=>{e.preventDefault();const t=inp.value.trim();if(!t)return;inp.value='';line(t,true);
+   if(k<3){line(Q[k][1]);k++;setTimeout(()=>{line(Q[k][0]);inp.placeholder=k==3?'What you really want':'Your answer';inp.focus()},500);return}
+   f.style.display='none';const th=line('The oracle is thinking…');
+   setTimeout(()=>{th.textContent='Te diré lo que quieres de verdad:';const q=line('«'+t+'»');q.style.fontFamily="'Young Serif',serif";q.style.fontSize='22px';
+    setTimeout(()=>{const b=document.createElement('div');b.style.cssText="margin-top:14px;text-align:center;font-family:'Young Serif',serif;font-size:clamp(34px,10vw,54px);color:var(--rose)";
+     b.textContent=decodeURIComponent(escape(atob('wqFJTk9DRU5URSE=')));log.appendChild(b);
+     line('Feliz Día de los Santos Inocentes. The oracle only ever repeats you. Type the word on the banner below to collect today’s word.');
+     ans.hidden=false;ans.scrollIntoView({behavior:'smooth',block:'center'})},1600)},2200)};
+ },
+ enc:{salt:"gPRHJwddv1515HMNSXG+9g==",iv:"f1ahkPEniNXfnWny",ct:"NBDvDJtgo2A5RNejnhHNdpsWQb3eT5wfHpvuV8/eyz77Bwpop0FXGuEQ3ITlMt22iDd+uK5A2EJ9+a1o5+OxOy7hJtaWwpE0ds0Pk6nhbekOHLjhgLO3WGOQygIVmR+84lHgPYBX1rPsXVWuAtGzEFPaFJih39OKDg=="}
+};

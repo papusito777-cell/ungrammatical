@@ -24,7 +24,7 @@ Slots are 0-based here (same as `tools/encrypt.mjs` and the site's Encrypt tool)
 | Fri Dec 25 | Christmas | Reverse tree | truth | 13 | To write |
 | Sat Dec 26 | St. Stephen's | Reconstruction | that | 7 | To write |
 | Sun Dec 27 | Weekend | Semantic composition | to be | 14–15 | To write |
-| Mon Dec 28 | Inocentes | Prank puzzle | a | 16 | To write |
+| Mon Dec 28 | Inocentes | Hard mode (El Oráculo) | a | 16 | **Live** |
 | Tue Dec 29 | | Spectrogram | the | 2 | To write |
 | Wed Dec 30 | | Syntax typology | doubt | 12 | To write |
 | Thu Dec 31 | Silvester | 12 grapes finale | but never doubt I love | 18–22 | To write |
@@ -60,7 +60,7 @@ The invented language **Sandish** (desert-language flavour, nod to Dune; our own
 | **Fri 25** · Christmas | Three Christmas crackers, each with a one-minute linguistics riddle and a bad joke | Light mix: a pun, an ambiguity, a minimal pair | Pure treat, 5 minutes | the three answers' first letters | nothing | Low |
 | **Sat 26** · St. Stephen's | "Proto-Us": a family tree of three daughter languages (Leipzig-ish, Spanish-ish, Sandish) | Comparative method: regular sound correspondences | The reconstructed proto-word is **their private word / inside joke** | the proto-word | An inside word or phrase | Medium |
 | **Sun 27** · Semantics | A recipe card of denotations; compose step by step | Lambda calculus, type-driven composition | ⟦our first date⟧ evaluates to the date. Joke: ⟦to be⟧ = λP.P, so Hamlet worried for nothing (today reveals "to be") | the date | **The date that matters** | Medium |
-| **Mon 28** · Hard mode | An intimidating "expert-only" data set with a timer | none (it's a prank) | Two minutes in, ¡Inocente! (Spanish April Fools). Answer is *inocente*; keep the prank short and kind | inocente | nothing | Low |
+| **Mon 28** · Hard mode | **El Oráculo de Leipzig**: three absurd "expert trials" (all accepted), then the oracle asks *Dime lo que quieres de verdad* | Her favourite saying; tautology, Grice's maxim of quantity, snowclones | The oracle echoes her own wish back (*Te diré lo que quieres de verdad: «…»*), then ¡INOCENTE! | **inocente** | done | Built |
 | **Tue 29** · Spectrogram | A spectrogram of his voice saying a short phrase | Acoustic phonetics: formants, fricatives, stops | She reads his words off the picture; when she solves it, **the audio plays** | the phrase | **A voice recording** (any phone memo; I make the spectrogram) | Low once recorded |
 | **Wed 30** · A letter | A letter from Chani entirely in Sandish, now with V2, ergative case and wh-in-situ | Syntax typology, the whole language | Translating it reveals a question for her; she answers in Sandish | her answer, in Sandish | **The question** (e.g. New Year's plans; Pau decides how big) | Medium |
 | **Thu 31** · Silvester | Twelve grapes, one per chime (Spanish New Year), each a 30-second callback to an earlier day | Everything | The last five words land: *but never doubt I love*. Then a final message from him | the full line | **A final message** | Medium |
@@ -259,4 +259,24 @@ Distractors were swapped twice to avoid CRETIN and GODSON. Now only GOBLIN is a 
 ### Lesson for Pau
 
 A rest day, but one fun fact: *gafas*, like English *glasses* and *scissors*, is a **plurale tantum**, a noun that only exists in the plural for one object. Linguists like these because the grammar (plural) and the meaning (one thing) don't match.
+
+---
+
+## Day 13 (Dec 28): El Oráculo (Hard mode): answer INOCENTE
+
+Built early (Dec 16) around her favourite saying, *"Dime lo que quieres de verdad, te diré lo que quieres de verdad."*
+
+Flow, about 2 minutes: an "expert mode" warning, then the oracle (plum chat box) asks three absurd trials (an OT ranking for every Romance language, the year the lover boy voluntarily does the washing-up, the 47 Fremen words for sand). Anything she types is accepted with grave praise. Then: **"Dime lo que quieres de verdad."** She types her wish; the oracle "thinks", then answers **"Te diré lo que quieres de verdad: «her exact words»."** Then a big **¡INOCENTE!** banner, and only then does the answer box appear. Typing *inocente* collects the word.
+
+- Her wish is only echoed on screen. It isn't saved or sent anywhere.
+- The banner text is base64 in the code (`atob`), so "inocente" isn't readable in the source.
+- Uses the new engine hook `onShow(viewEl, alreadySolved)` in app.js for days with their own script. When solved, revisiting shows "The oracle rests."
+- Reveal (Claude's pick, Pau can swap): "Te diré lo que quiero yo de verdad: a ti. ¡Feliz Día de los Inocentes!" Word: **a**, slot 16.
+
+### Lesson for Pau: why the saying is funny (pragmatics)
+
+- **The template:** it's a twist on the proverb *"Dime con quién andas y te diré quién eres."* Linguists call a reusable joke frame like *"Dime X y te diré Y"* a **snowclone**. You expect Y to be new information.
+- **The punchline is a tautology:** Y just repeats X. Literally it says nothing.
+- **Grice's maxims:** the philosopher Paul Grice said conversation runs on cooperative rules, one being *Quantity*: say as much as is informative. A tautology flagrantly breaks it, so listeners look for a hidden meaning (like "boys will be boys"). Here the hidden meaning is the joke: the wise-sounding oracle has nothing to offer except you.
+- **The oracle acts it out:** it promises insight and just echoes her, which is the saying performed literally.
 

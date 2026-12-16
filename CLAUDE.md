@@ -35,7 +35,7 @@ Read **Fun rules** and the **Day-by-day plan** in `notes/PLAN.md` before writing
 
 - `DAYS = [[day, badge, type], …]` drives the calendar grid. Badges mark special dates (Solstice, Heiligabend, Christmas, St. Stephen's, Inocentes, Silvester).
 - A day is playable when `PUZZLES[day]` exists; otherwise `MOCK[day]` shows as a placeholder.
-- Puzzle fields: `intro` (html), `items` (optional multiple-choice panels: `{scene, s, o:[[letter, text]]}`; the picked letters show as the answer line), `body` (optional free html), `hints` (array of html strings), `hintHours` (default `[6,12]` after midnight), `wrong` (message), `enc`.
+- Puzzle fields: `intro` (html), `items` (optional multiple-choice panels: `{scene, s, o:[[letter, text]]}`; the picked letters show as the answer line), `body` (optional free html), `hints` (array of html strings), `hintHours` (default `[6,12]` after midnight), `wrong` (message), `enc`, and optional `onShow(viewEl, alreadySolved)` for days that need their own script (the answer panel is `#ansPanel`; see Dec 28).
 - Answer check: normalize input (lowercase, strip accents and punctuation), PBKDF2-SHA256 150k → AES-GCM decrypt of `enc`. Success = correct. Reveal JSON: `{line, word, slot}` or `{line, word: "two words", slots:[8,9]}`.
 - Progress is in localStorage key `ugwy`.
 - Date gating uses the Europe/Berlin date. `#preview-pau` on the URL opens every day plus the in-page Encrypt tool for that browser tab only.

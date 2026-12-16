@@ -49,7 +49,7 @@ function show(d){
  v.innerHTML=head+`<p>${Z.intro||''}</p>`
  +items.map((it,i)=>`<div class="panel"><div style="font-weight:700;color:var(--mute)">${i+1} of ${n}</div>${it.scene||''}<div class="sent">${it.s}</div><div class="opts">${it.o.map(([l,t])=>`<button class="opt" aria-pressed="false" data-i="${i}" data-l="${l}"><span class="l">${l}</span><code>${t}</code></button>`).join('')}</div></div>`).join('')
  +(Z.body?`<div class="panel">${Z.body}</div>`:'')
- +`<div class="panel"><b>Your answer</b>${n?`<p class="mono" id="picked" style="margin:4px 0;letter-spacing:.3em">${Array(n).fill('_').join(' ')}</p>`:''}<form class="ans" id="f"><input id="a" autocomplete="off" placeholder="Type your answer" aria-label="Answer"><button class="go">Check</button></form><div class="msg" id="msg"></div>
+ +`<div class="panel" id="ansPanel"><b>Your answer</b>${n?`<p class="mono" id="picked" style="margin:4px 0;letter-spacing:.3em">${Array(n).fill('_').join(' ')}</p>`:''}<form class="ans" id="f"><input id="a" autocomplete="off" placeholder="Type your answer" aria-label="Answer"><button class="go">Check</button></form><div class="msg" id="msg"></div>
  <div class="hints">${(Z.hints||[]).map((h,i)=>`<button type="button" data-h="${i}">Hint ${i+1}</button>`).join('')}</div><div id="hs"></div><div id="rv">${solved[d]?revealHTML(solved[d]):''}</div></div>`;
  const pick=Array(n).fill('_');
  v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;v.querySelectorAll(`.opt[data-i="${i}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));pick[i]=b.dataset.l;$('#picked').textContent=pick.join(' ')});
@@ -59,6 +59,8 @@ function show(d){
  $('#f').onsubmit=async e=>{e.preventDefault();$('#msg').textContent='Checking…';const v0=$('#a').value;let r=await tryOpen(v0,Z.enc);if(!r&&/\s/.test(v0.trim()))r=await tryOpen(v0.replace(/\s+/g,''),Z.enc);
   if(!r){$('#msg').textContent=Z.wrong||'Not quite.';return}
   $('#msg').textContent='Correct!';solved[d]=r;store.set(solved);$('#rv').innerHTML=revealHTML(r);bar();grid()};
+ // Optional interactive hook: onShow(viewEl, alreadySolved) for days that need their own script.
+ if(Z.onShow){try{Z.onShow(v,!!solved[d])}catch(err){console.error(err)}}
  bind();scrollTo(0,0);
 }
 function bind(){$('#back').onclick=()=>{location.hash=''}}
