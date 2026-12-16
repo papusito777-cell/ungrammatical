@@ -90,3 +90,18 @@ const MOCK = {
  31:`<p>Twelve micro-puzzles, one per chime. Together they reveal the last words.</p><div class="mock" style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px">${Array.from({length:12},(_,i)=>`<div style="aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d7ffb0,#6fbf4a);display:grid;place-items:center;color:#1c3a12;font-weight:700">${i+1}</div>`).join('')}</div>`
 };
 
+
+PUZZLES[17] = {
+ wrong:'Not quite. Check who c-commands whom.',
+ intro:`For each sentence, pick the DP <b>in that sentence</b> the underlined word can refer to. Pick ∅ only if no DP in the sentence can. Write the letters in order.`,
+ items:[
+  {s:'Molly thinks that the linguist admires <u>herself</u>.', o:[['A','the linguist'],['K','Molly'],['Z','∅']]},
+  {s:'The linguist says that Chani adores <u>her</u>.', o:[['N','Chani'],['L','the linguist'],['Q','∅']]},
+  {s:'Lady Jessica’s daughter trained <u>herself</u>.', o:[['W','Lady Jessica’s daughter'],['E','Lady Jessica'],['P','∅']]},
+  {s:'<u>She</u> says that the linguist finished Neuromancer first.', o:[['T','the linguist'],['A','∅']]},
+  {s:'<u>Her</u> rehearsal convinced the linguist.', o:[['O','her rehearsal'],['U','∅'],['Y','the linguist']]},
+  {s:'The Spanish lover boy asked the florist to bring <u>him</u> roses.', o:[['S','the Spanish lover boy'],['T','the florist'],['H','∅']]}
+ ],
+ hints:['Anaphors (herself) need a local, c-commanding antecedent. Pronouns (her, him) must be free in their local clause. Names must be free everywhere.','Six letters. How long I’ll keep making these for you.'],
+ enc:{salt:"imybnOE5QlcEZhoKPHIRKA==",iv:"4A1uHUdIfFeHaNf5",ct:"bdJhXvx/KT4/W0kdaHZhm1Q66ZFBTW9ZOPeLxsbxNcnttrhzYRPUCg9m0c7SfQHLbEoiPGc2O0dO4F+EItvczk00/l52Z3Yq5fW5yydrZUqNPqM9cqm5Zy72SieWnnNZgEKWgCEnVm4mX1FaRQ7NLgLieEXc7c4="}
+};

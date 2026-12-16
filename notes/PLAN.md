@@ -13,7 +13,7 @@ Slots are 0-based here (same as `tools/encrypt.mjs` and the site's Encrypt tool)
 | Date | Badge | Puzzle type | Reveals | Slot(s) | Status |
 | --- | --- | --- | --- | --- | --- |
 | Wed Dec 16 | | Attachment ambiguity | stars | 3 | **Live** |
-| Thu Dec 17 | | Binding | doubt | 6 | To write |
+| Thu Dec 17 | | Binding | doubt | 6 | **Live** |
 | Fri Dec 18 | | Rosetta Stone morphology | Doubt | 0 | To write |
 | Sat Dec 19 | Weekend | Garden paths | thou | 1 | To write |
 | Sun Dec 20 | Weekend | Phonology | fire; | 5 | To write |
@@ -95,3 +95,37 @@ Reveal line: "Low attachment, high attachment: I'm attached to you either way. (
 **DP vs NP:** the brackets call *the linguist* a DP (determiner heads the phrase, the modern standard). Older textbooks say NP.
 
 **High vs low:** refers to where the attachment point sits in the tree. The bigger chunk is higher up.
+
+---
+
+## Day 2 (Dec 17): binding: answer ALWAYS
+
+Callbacks: Molly (Neuromancer), Chani and Lady Jessica (Dune), The Rehearsal, roses, the Spanish lover boy. Every wrong-letter combination was checked against a 264k-word English list: only ALWAYS is a word.
+
+| # | Sentence | Underlined | Antecedent | Why | Letter | Wrong |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Molly thinks that the linguist admires herself. | herself | the linguist | Condition A: anaphor bound in its own clause | A | K, Z |
+| 2 | The linguist says that Chani adores her. | her | the linguist | Condition B: can't be bound by local *Chani* | L | N, Q |
+| 3 | Lady Jessica's daughter trained herself. | herself | Lady Jessica's daughter | *Lady Jessica* is inside the subject, so doesn't c-command | W | E, P |
+| 4 | She says that the linguist finished Neuromancer first. | She | ∅ | Condition C: *she* c-commands the name | A | T |
+| 5 | Her rehearsal convinced the linguist. | Her | the linguist | *her* is buried in the subject, no c-command, so no Condition C problem | Y | O, U |
+| 6 | The Spanish lover boy asked the florist to bring him roses. | him | the Spanish lover boy | Condition B: embedded clause's silent subject (PRO) = the florist | S | T, H |
+
+Reveal line: "Condition A says some things must be bound locally. Like me, to you." Word: **doubt**, slot 6.
+
+### Lesson for Pau: Binding Theory
+
+Binding Theory covers **who a pronoun or "herself" can refer to** inside a sentence.
+
+**c-command.** A phrase c-commands everything inside its sister in the tree. In practice the subject c-commands the rest of its clause, but something buried inside the subject (*Lady Jessica* in *Lady Jessica's daughter*) c-commands almost nothing.
+
+**Local domain.** Roughly, the smallest clause containing the word.
+
+- **Condition A, anaphors** (*herself*): must be bound by a c-commanding phrase in the same local domain. *Molly thinks the linguist admires herself*: herself = the linguist, never Molly.
+- **Condition B, pronouns** (*her, him*): must be free in their local domain, so they point further up or outside the sentence. *Chani adores her*: her ≠ Chani.
+- **Condition C, names** (*the linguist*): must be free everywhere. Nothing that c-commands a name can corefer with it. *She says the linguist…*: she ≠ the linguist.
+
+**Item 5 is the one she'll enjoy:** the pronoun comes first, but it's buried in the subject, so it doesn't c-command *the linguist*. Coreference is fine ("backwards anaphora").
+
+**Item 6 for nerds:** *asked the florist to bring him* has a silent subject (PRO) controlled by *the florist*. The embedded clause is *him*'s local domain, so *him* can't be the florist.
+
