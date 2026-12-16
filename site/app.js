@@ -10,11 +10,16 @@ const berlin=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:
 const isOpen=d=>PREVIEW||berlin()>=`2026-12-${String(d).padStart(2,'0')}`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function bar(){
+// A reveal fills one slot (slot: n) or several (slots: [n, m], word: "two words").
+const slotsOf=r=>r.slots||(r.slot!=null?[r.slot]:[]);
+function words(){
  const w=Array(SLOTS).fill('');
- // A reveal fills one slot (slot: n) or several (slots: [n, m], word: "two words").
- Object.values(solved).forEach(r=>{if(!r)return;const ss=r.slots||(r.slot!=null?[r.slot]:[]),ws=r.slots?String(r.word).split(' '):[r.word];ss.forEach((x,i)=>w[x]=ws[i]||'')});
- $('#bar').innerHTML=w.map(x=>`<span class="slot ${x?'on':''}">${x?esc(x):'&nbsp;'}</span>`).join('');
+ Object.values(solved).forEach(r=>{if(!r)return;const ws=r.slots?String(r.word).split(' '):[r.word];slotsOf(r).forEach((x,i)=>w[x]=ws[i]||'')});
+ return w;
+}
+let fresh=[]; // slots filled by the last solve: they glow in the header when she goes back to the calendar
+function bar(glow=[]){
+ $('#bar').innerHTML=words().map((x,i)=>`<span class="slot ${x?'on':''} ${glow.includes(i)?'pop':''}">${x?esc(x):'&nbsp;'}</span>`).join('');
 }
 function grid(){
  $('#grid').innerHTML=DAYS.map(([d,b,k])=>{
@@ -35,7 +40,13 @@ async function tryOpen(ans,enc){
 }
 
 // r.art: optional drawing (authored html/svg, stored encrypted with the reveal).
-function revealHTML(r){return `<div class="reveal"><div class="big">${esc(r.line)}</div>${r.art||''}<p style="margin:10px 0 0">New for the sentence: <b style="color:var(--mint)">${esc(r.word)}</b></p></div>`}
+// The reveal shows the line, an optional drawing, and the hidden sentence so far with this day's word(s) lit up.
+function revealHTML(r,isNew){
+ const mine=slotsOf(r),n=Object.values(solved).filter(Boolean).length;
+ const mini=words().map((x,i)=>`<span class="${x?'on':''}${mine.includes(i)?' me':''}${isNew&&mine.includes(i)?' drop':''}">${x?esc(x):''}</span>`).join('');
+ return `<div class="reveal"><div class="big">${esc(r.line)}</div>${r.art||''}<div class="mini" aria-label="The hidden sentence so far">${mini}</div><p style="margin:10px 0 0">New for the sentence: <b style="color:var(--mint)">${esc(r.word)}</b> <span style="opacity:.75">· ${n} of ${DAYS.length} days solved</span></p></div>`;
+}
+const YAY=['✓ Correct!','✓ Grammatical!','✓ Well-formed!','✓ Correct!'];
 
 // Renders one day. A day with an entry in PUZZLES is playable; otherwise its MOCK placeholder shows.
 // Puzzle fields: intro (html), items? [{scene, s, o:[[letter, text]]}], body? (html), hints [..], hintHours? [6,12], wrong? (msg), enc {salt,iv,ct}
@@ -59,14 +70,15 @@ function show(d){
   b.onclick=()=>{$('#hs').insertAdjacentHTML('beforeend',`<p class="hint">${Z.hints[i]}</p>`);b.disabled=true}});
  $('#f').onsubmit=async e=>{e.preventDefault();$('#msg').className='msg';$('#msg').textContent='Checking…';const v0=$('#a').value;let r=await tryOpen(v0,Z.enc);if(!r&&/\s/.test(v0.trim()))r=await tryOpen(v0.replace(/\s+/g,''),Z.enc);
   if(!r){$('#msg').className='msg no';$('#msg').textContent=Z.wrong||'Not quite.';const f=$('#f');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');return}
-  $('#msg').className='msg ok';$('#msg').textContent='✓ Correct!';solved[d]=r;store.set(solved);$('#rv').innerHTML=revealHTML(r);bar();grid();
+  $('#msg').className='msg ok';$('#msg').textContent=YAY[Math.floor(Math.random()*YAY.length)];solved[d]=r;store.set(solved);$('#rv').innerHTML=revealHTML(r,true);fresh=slotsOf(r);bar();grid();
+  try{navigator.vibrate&&navigator.vibrate([25,40,70])}catch{}
   const rv=$('#rv .reveal');rv.classList.add('new');rv.scrollIntoView({behavior:calm()?'auto':'smooth',block:'center'});setTimeout(()=>celebrate(rv),350)};
  // Optional interactive hook: onShow(viewEl, alreadySolved) for days that need their own script.
  if(Z.onShow){try{Z.onShow(v,!!solved[d])}catch(err){console.error(err)}}
  bind();scrollTo(0,0);
 }
 function bind(){$('#back').onclick=()=>{location.hash=''}}
-function route(){const m=location.hash.match(/^#day-(\d+)$/);if(m)show(+m[1]);else{grid();$('#view').hidden=true;$('#home').hidden=false}}
+function route(){const m=location.hash.match(/^#day-(\d+)$/);if(m)show(+m[1]);else{grid();if(fresh.length){bar(fresh);fresh=[]}$('#view').hidden=true;$('#home').hidden=false}}
 $('#grid').onclick=e=>{const t=e.target.closest('.tile');if(t&&!t.classList.contains('locked'))location.hash='day-'+t.dataset.d};
 addEventListener('hashchange',route);
 

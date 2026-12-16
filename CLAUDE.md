@@ -14,6 +14,7 @@ site/            ← the only folder that gets deployed (Hostinger public_html)
   app.js         engine: calendar, date gating, answer check, progress, preview mode
 tools/
   encrypt.mjs    makes a day's enc block from answer + reveal
+  qa.mjs         full test: answers vs PLAN, date unlocking, every day wrong+right, reward moment, layouts, errors (`node tools/qa.mjs`, `--live` for the site)
 notes/
   PLAN.md        PRIVATE: calendar, hidden-sentence word map, answer keys, puzzle ideas, lessons
 ```
@@ -47,7 +48,7 @@ Read **Fun rules** and the **Day-by-day plan** in `notes/PLAN.md` before writing
 1. Write the puzzle in `PUZZLES[d]` in `site/days.js` (follow Day 16's shape).
 2. Look up that day's word(s) and slot(s) in `notes/PLAN.md`. Get the cute line from Pau.
 3. `node tools/encrypt.mjs --answer "…" --line "…" --word "…" --slot N` (two or more words: `--word "the sun" --slot 8,9`). Paste the printed `enc:{…}` into the puzzle.
-4. Test: open `site/index.html#preview-pau` locally, solve it, confirm the right slots fill.
+4. Test: `node tools/qa.mjs` (needs the day's `## Day N (Dec D): …: answer X` heading in PLAN.md). Also open `site/index.html#preview-pau` and play it once yourself.
 5. In `notes/PLAN.md`: mark the day Live, add its answer key and a "Lesson for Pau".
 6. Commit, push, deploy `site/`.
 
