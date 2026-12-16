@@ -15,8 +15,8 @@ Slots are 0-based here (same as `tools/encrypt.mjs` and the site's Encrypt tool)
 | Wed Dec 16 | | Attachment ambiguity | stars | 3 | **Live** |
 | Thu Dec 17 | | Binding | doubt | 6 | **Live** |
 | Fri Dec 18 | | Decipherment | Doubt | 0 | **Live** |
-| Sat Dec 19 | Weekend | Garden paths | thou | 1 | To write |
-| Sun Dec 20 | Weekend | Phonology | fire; | 5 | To write |
+| Sat Dec 19 | Weekend | Headlines (garden paths) | thou | 1 | **Live** |
+| Sun Dec 20 | Weekend | Un poco de español | fire; | 5 | **Live** |
 | Mon Dec 21 | Solstice | Ellipsis | the sun | 8–9 | To write |
 | Tue Dec 22 | | Islands | liar; | 17 | To write |
 | Wed Dec 23 | | Quantifier scope | are | 4 | To write |
@@ -46,13 +46,13 @@ Day 1's worksheet-style draft of Day 2 felt like homework; *The Case of the Miss
 
 ## Day-by-day plan (Dec 18–31)
 
-The invented language **Sandish** (desert-language flavour, nod to Dune; our own invention, not the films' Chakobsa) is reused on Dec 18, 20 and 30, so it grows with her: morphology, then phonology, then syntax.
+The invented language **Sandish** (desert-language flavour, nod to Dune; our own invention, not the films' Chakobsa) is reused on Dec 18 and Dec 30 (and can appear on Dec 26), so it grows with her: morphology first, syntax at the end.
 
 | Date | Frame | Linguistics | Aha / payoff | Answer idea | Needs from Pau | Build effort |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Fri 18** · Decipherment | Dune: Part Three opens. A message from Chani in Sandish, with five glossed lines found "in a sietch". | Morphology (Olympiad Rosetta Stone): affixes, agreement, word order | The decoded message is a **real invitation**: Dune: Part Three, a place and time | **january** | done: Pau wants a future invitation for January (Dune: Part Three together) | Medium |
 | **Sat 19** · Headlines | Front page of *The Leipzig Ambiguous Times*: 5 headlines about them ("Linguist Finds Glasses On Head", "Spanish Lover Boy Cooks Dinner Guests Love") | Garden paths and crash blossoms | Funny double readings; she taps where each parse breaks | letters at the break points | Optional: a couple of funny real events | Low |
-| **Sun 20** · Sound changes | Old Sandish words and their modern forms | Phonology: two rules whose **order matters** (feeding/bleeding) | Apply the rules in the right order to an old word and out comes **his pet name for her** in Sandish | **goblin** | done: Pau calls her *goblin* | Medium |
+| **Sun 20** · Un poco de español | Sunday break, no syntax: six easy questions, each answered with a Spanish word (multiple choice) | none on purpose: a breather | First letters spell his pet name for her | **goblin** | done | Low |
 | **Mon 21** · Solstice | The shortest day gets the shortest puzzle: one sentence. | VP ellipsis, strict vs sloppy | "I love my girlfriend more than Paul Atreides does." The sloppy reading (Paul loves *his* girlfriend) gives the answer; "the sun returns tomorrow" | Chani | nothing | Very low |
 | **Tue 22** · Islands | She's shipwrecked on a map of syntactic islands; each wh-question is an escape attempt | Islands: only robust ones (complex NP, adjunct, coordinate structure, subject) | Successful escapes trace a route off the map | letters along the route | nothing | Medium |
 | **Wed 23** · Treasure hunt | "Every gift is hidden in some room." Plus three clues. | Quantifier scope: two readings, clues rule one out | **A real gift hidden in the flat**; the answer is the room, and she goes to find it | the room | **Rooms of the flat + hide a small gift** | Low |
@@ -65,7 +65,9 @@ The invented language **Sandish** (desert-language flavour, nod to Dune; our own
 | **Wed 30** · A letter | A letter from Chani entirely in Sandish, now with V2, ergative case and wh-in-situ | Syntax typology, the whole language | Translating it reveals a question for her; she answers in Sandish | her answer, in Sandish | **The question** (e.g. New Year's plans; Pau decides how big) | Medium |
 | **Thu 31** · Silvester | Twelve grapes, one per chime (Spanish New Year), each a 30-second callback to an earlier day | Everything | The last five words land: *but never doubt I love*. Then a final message from him | the full line | **A final message** | Medium |
 
-### Dec 20 design: how "goblin" falls out (rule ordering)
+### Spare design (was Dec 20): rule ordering in Sandish
+
+Pau made Dec 20 a simple Spanish day instead. This design is unused; it could become a Dec 31 grape or a Dec 26 step (the answer would need to change, since "goblin" is now used).
 
 Two Sandish sound changes:
 
@@ -206,4 +208,55 @@ Reveal line (Pau's, Dec 16): "Ahmad as my witness, on the first moon I will see 
 **How she solves it:** *Chani* appears in lines 1 and 3, so the rest is the verb and object. *ulnaz* vs *sanaz* (watched vs will see) isolates the tense prefixes. *ulnaz* vs *ulnazm* vs *ulnazr* isolates the person endings. *wahm kissa* (one story) vs *selm thalin* (third moon) shows that numbers go before the noun but "-th" words go after.
 
 **The aha:** the message isn't decoration. Once decoded it's an actual invitation.
+
+---
+
+## Day 4 (Dec 19): The Leipzig Ambiguous Times: answer ROSES
+
+A newspaper front page ("Price: one kiss"). Five garden-path sentences; she taps the word where she had to start over.
+
+| # | Sentence | Break word | Letter | Wrong |
+| --- | --- | --- | --- | --- |
+| 1 | While the lover boy cooked the paella burned. | burned | R | K, Y |
+| 2 | The linguist sent the roses blushed. | blushed | O | Y, H |
+| 3 | The lover boy who cooks ducks out of the washing-up. | out | S | Z, H |
+| 4 | The Spanish train the Germans to queue. | the Germans | E | W, P |
+| 5 | Since the linguist always reads a novel lasts a day. | lasts | S | J, Z |
+
+No other combination spells a word (checked, plurals included). Reveal: "Some sentences make you go back and read them again. You're my favourite one. Now go look on the kitchen table." Word: **thou**, slot 1.
+
+**Pau: real roses on the kitchen table on Saturday Dec 19.**
+
+### Lesson for Pau: garden paths
+
+Your brain doesn't wait for the end of a sentence. It builds the structure word by word and bets on the most likely reading. A **garden-path sentence** makes that bet fail: everything fits until one word doesn't, and you have to go back and reparse.
+
+- **1** (*While … cooked the paella burned*): you take *the paella* as the thing he cooked. *burned* needs a subject, so *the paella* has to start a new clause: "While he cooked, the paella burned."
+- **2** (*The linguist sent the roses blushed*): you read *sent* as the main verb. It's really a shortened relative clause: "The linguist [who was] sent the roses blushed." This is the famous "The horse raced past the barn fell" type.
+- **3** (*cooks ducks out*): *ducks* looks like a noun (the birds). It's the verb *duck out* (avoid).
+- **4** (*The Spanish train*): *the Spanish train* looks like a train. *train* is the verb: the Spanish (people) train the Germans.
+- **5** (*reads a novel lasts*): *a novel* looks like what she reads. It's the subject of *lasts*: "Since she always reads, a novel lasts a day."
+
+Psycholinguists use exactly these sentences (with eye-tracking) to study how people process language in real time.
+
+---
+
+## Day 5 (Dec 20): Un poco de español: answer GOBLIN
+
+Sunday break, no syntax. Six easy questions, Spanish answers, first letters spell his pet name for her.
+
+| # | Question | Answer | Letter | Wrong options |
+| --- | --- | --- | --- | --- |
+| 1 | What lives on top of your head? | gafas | G | zapatos (Z), mesa (M) |
+| 2 | What I can't stop looking into. | ojos | O | rodillas (R), uñas (U) |
+| 3 | The price of the Leipzig Ambiguous Times. | beso | B | dólar (D), pan (P) |
+| 4 | *Selm*, in Spanish. | luna | L | sol (S), tierra (T) |
+| 5 | The season we're in. | invierno | I | verano (V), primavera (P) |
+| 6 | December 25. | Navidad | N | Pascua (P), Reyes (R) |
+
+Distractors were swapped twice to avoid CRETIN and GODSON. Now only GOBLIN is a word. Callbacks: glasses on her head (Dec 17), the newspaper's price (Dec 19), *selm* (Dec 18). Reveal (Claude's pick, Pau can swap): "Te quiero, goblin. (No syntax today, just me.)" Word: **fire;**, slot 5.
+
+### Lesson for Pau
+
+A rest day, but one fun fact: *gafas*, like English *glasses* and *scissors*, is a **plurale tantum**, a noun that only exists in the plural for one object. Linguists like these because the grammar (plural) and the meaning (one thing) don't match.
 
