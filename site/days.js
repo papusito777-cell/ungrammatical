@@ -113,3 +113,24 @@ ${svg(fig(160,{...HER,label:'the linguist'})+'<text x="205" y="58" font-size="34
  hints:['Clear one suspect per statement. Statement 4: can “she” be Molly? Statements 5 and 6: there are only two men.','Look closely at Exhibit A.'],
  enc:{salt:"sZ/afVP7NvRroKLLJe+30A==",iv:"ON1Y5dgUBgaXb4B8",ct:"gZyZAeVOIbrwYRsRVSxCqcohVE33ZAC2q5TEgtqDHelOgKU/XBg1OV3Js6e+aSlnV8XDKJDd9e1dhIvNULGnXN9WLIMBp2Kn0xEDgnG6uYaXRxGdq/2u33XsB1u3v8sOfhB3d8UZX3Ue5PS0zRTDsnttD06wBpc="}
 };
+
+// Day 18: Decipherment. A Sandish message (our invented desert language) that decodes to an invitation. Key in notes/PLAN.md.
+PUZZLES[18] = {
+ wrong:'Not quite. Check how numbers and moons work.',
+ intro:`Dune: Part Three opens today. In a sietch outside Leipzig, someone found six lines of Sandish with translations, and one more line without. It’s signed <i>habbar</i>.`,
+ body:`${svg(`<path d="M0 130 q60-40 120-10 t120 0 t80-10 V160 H0z" fill="#e7c28b"/><path d="M0 145 q80-25 170 0 t150-5 V160 H0z" fill="#d6a865"/><circle cx="270" cy="34" r="16" fill="#fbf7fa"/>`+fig(120,{...PAU,label:'habbar'})+fig(185,{...HER,label:'sarid'}))}
+<table style="margin-top:12px">
+<tr><th>Sandish</th><th>English</th></tr>
+<tr><td class="mono">Chani kissa ra ulnaz.</td><td>Chani watched the story.</td></tr>
+<tr><td class="mono">Habbar ramal ra sanaz.</td><td>The lover boy will see the desert.</td></tr>
+<tr><td class="mono">Chani dum ramal ra ulnazr.</td><td>You saw the desert with Chani.</td></tr>
+<tr><td class="mono">Selm thalin fi, sarid wahm kissa ra ulnaz.</td><td>In the third moon, the word-keeper watched one story.</td></tr>
+<tr><td class="mono">Selm isnin fi, thal kissa ra ulnazm.</td><td>In the second moon, I watched three stories.</td></tr>
+<tr><td class="mono">Sarid habbar ra sanaz.</td><td>The word-keeper will see the lover boy.</td></tr>
+</table>
+<p style="margin-bottom:4px"><b>The message</b></p>
+<p class="mono" style="font-size:17px;margin-top:0;font-weight:600">Selm wahmin fi, sarid dum kissa thalin ra sanazm.</p>
+<p style="margin-bottom:0">Translate it. Then answer: <b>in which month?</b> (one word, in English)</p>`,
+ hints:['Sandish puts the verb last. <i>ra</i> follows the object; <i>ul-</i> and <i>sa-</i> are tenses; the ending on the verb says who.','Numbers come before the noun, “-th” numbers after it. A moon is a month.'],
+ enc:{salt:"2Zsu7FqiwMo41tdd6Jhfdg==",iv:"u+iKgleIbb2Bn/gf",ct:"Ucv6uu9oKuC0lLaA69nZZTPepUItYARpH2fRrCADM1lu3RmHgJF+cX5fuQr1RdbKaSUAiFJ8NFIG8WhgTo0b3ug+zAGUDdnGmQm7Y7YlEaGjkkchIG3YkUcJ4B8MR65hSCvOfIfjb4IzSkHD"}
+};

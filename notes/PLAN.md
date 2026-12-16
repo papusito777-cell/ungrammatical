@@ -14,7 +14,7 @@ Slots are 0-based here (same as `tools/encrypt.mjs` and the site's Encrypt tool)
 | --- | --- | --- | --- | --- | --- |
 | Wed Dec 16 | | Attachment ambiguity | stars | 3 | **Live** |
 | Thu Dec 17 | | Binding | doubt | 6 | **Live** |
-| Fri Dec 18 | | Rosetta Stone morphology | Doubt | 0 | To write |
+| Fri Dec 18 | | Decipherment | Doubt | 0 | **Live** |
 | Sat Dec 19 | Weekend | Garden paths | thou | 1 | To write |
 | Sun Dec 20 | Weekend | Phonology | fire; | 5 | To write |
 | Mon Dec 21 | Solstice | Ellipsis | the sun | 8–9 | To write |
@@ -50,7 +50,7 @@ The invented language **Sandish** (desert-language flavour, nod to Dune; our own
 
 | Date | Frame | Linguistics | Aha / payoff | Answer idea | Needs from Pau | Build effort |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Fri 18** · Decipherment | Dune: Part Three opens. A message from Chani in Sandish, with five glossed lines found "in a sietch". | Morphology (Olympiad Rosetta Stone): affixes, agreement, word order | The decoded message is a **real invitation**: Dune: Part Three, a place and time | the decoded place or time word | **Tonight/tomorrow:** will you take her to Dune 3? When and where? (If not: a different invitation) | Medium |
+| **Fri 18** · Decipherment | Dune: Part Three opens. A message from Chani in Sandish, with five glossed lines found "in a sietch". | Morphology (Olympiad Rosetta Stone): affixes, agreement, word order | The decoded message is a **real invitation**: Dune: Part Three, a place and time | **january** | done: Pau wants a future invitation for January (Dune: Part Three together) | Medium |
 | **Sat 19** · Headlines | Front page of *The Leipzig Ambiguous Times*: 5 headlines about them ("Linguist Finds Glasses On Head", "Spanish Lover Boy Cooks Dinner Guests Love") | Garden paths and crash blossoms | Funny double readings; she taps where each parse breaks | letters at the break points | Optional: a couple of funny real events | Low |
 | **Sun 20** · Sound changes | Old Sandish words and their modern forms | Phonology: two rules whose **order matters** (feeding/bleeding) | Apply the rules in the right order to an old word and out comes **his pet name for her** in Sandish | **goblin** | done: Pau calls her *goblin* | Medium |
 | **Mon 21** · Solstice | The shortest day gets the shortest puzzle: one sentence. | VP ellipsis, strict vs sloppy | "I love my girlfriend more than Paul Atreides does." The sloppy reading (Paul loves *his* girlfriend) gives the answer; "the sun returns tomorrow" | Chani | nothing | Very low |
@@ -70,7 +70,7 @@ The invented language **Sandish** (desert-language flavour, nod to Dune; our own
 Two Sandish sound changes:
 
 - **Voicing:** p t k → b d g between vowels.
-- **Syncope:** in words of three or more syllables, the second vowel drops (CVCVCVC → CVCCVC).
+- **Syncope:** the second vowel drops when it stands between two single consonants (CVCVCVC → CVCCVC). Words where that vowel touches a double consonant or cluster keep it (so modern *sariddum*-type words are fine).
 
 Data she gets (Old → Modern), about 6 words: voicing alone (*mata → mada*, *sika → siga*), syncope alone (*salamin → salmin*, *noramek → normek*), and the key one, *lupasir → lubsir*. Its [b] sits in a cluster, where voicing could never apply, so voicing must have applied **before** syncope removed the vowel (counterbleeding, i.e. opacity; phonologists love this).
 
@@ -81,7 +81,7 @@ Question: Old Sandish *gopalin*, "small fierce desert creature (affectionate)". 
 
 Aha: the rule order is invisible in most words and decides everything in one, and the answer is his pet name for her.
 
-**Inputs from Pau, in deadline order:** Dune 3 plan (by Dec 17 evening) · rooms + hidden gift (Dec 22) · Christmas Eve message (Dec 23) · inside word (Dec 25) · the date (Dec 26) · voice recording (Dec 28) · the Dec 30 question (Dec 29) · final message (Dec 30) · a cute line per day, a day ahead.
+**Inputs from Pau, in deadline order:** rooms + hidden gift (Dec 22) · Christmas Eve message (Dec 23) · inside word (Dec 25) · the date (Dec 26) · voice recording (Dec 28) · the Dec 30 question (Dec 29) · final message (Dec 30) · a cute line per day, a day ahead.
 
 Answers stay word/number/short-string; wrong options never spell a word.
 
@@ -169,4 +169,41 @@ Binding Theory covers **who a pronoun or "herself" can refer to** inside a sente
 **How the case uses it:** each statement is a small binding problem, and getting it right decides who is cleared. Statements 5 and 6 are the prettiest: Condition C says "he" can't be the man named in the same sentence, and with only two men, each "he" must be the other one.
 
 **The ending:** the linguist is the only suspect nobody else vouches for, and the answer is the anaphor itself.
+
+---
+
+## Day 3 (Dec 18): Decipherment: answer JANUARY
+
+A Sandish "Rosetta Stone": six glossed lines plus one untranslated message signed *habbar* (the lover boy). The message is **an invitation for January: Dune: Part Three, together.** Pau must follow through!
+
+| Sandish | English |
+| --- | --- |
+| Chani kissa ra ulnaz. | Chani watched the story. |
+| Habbar ramal ra sanaz. | The lover boy will see the desert. |
+| Chani dum ramal ra ulnazr. | You saw the desert with Chani. |
+| Selm thalin fi, sarid wahm kissa ra ulnaz. | In the third moon, the word-keeper watched one story. |
+| Selm isnin fi, thal kissa ra ulnazm. | In the second moon, I watched three stories. |
+| Sarid habbar ra sanaz. | The word-keeper will see the lover boy. |
+| **Selm wahmin fi, sarid dum kissa thalin ra sanazm.** | **In the first moon, I will watch the third story with the word-keeper.** |
+
+First moon = **January**; the third story = Dune: Part Three; *sarid* (word-keeper) = her.
+
+Reveal line (Claude's pick, Pau can swap): "It's a date: the first moon, the third story, you and me." Word: **Doubt**, slot 0.
+
+### Sandish grammar so far (keep consistent on Dec 20, 26, 30)
+
+- **Order:** time phrase first, then Subject, Object, Verb. Pro-drop (no pronoun needed).
+- **ra** follows the object (object marker). **dum** follows a noun: "with X". **fi** follows a time phrase: "in".
+- **Verb:** tense prefix *ul-* past, *sa-* future; person suffix *-m* I, *-r* you, nothing for he/she. Root *naz* = see/watch.
+- **Numbers** before the noun: *wahm* 1, *isn* 2, *thal* 3; no plural after numbers. **Ordinals** = number + *-in*, after the noun: *selm thalin* "third moon".
+- **Words:** *kissa* story, *ramal* desert, *selm* moon/month, *habbar* lover boy, *sarid* word-keeper (her), *Chani*.
+- **Phonology (matches Dec 20):** modern Sandish has no p/t/k between vowels (they became b/d/g), and no CVCVCVC words with the middle vowel between single consonants (syncope). Check new words against both.
+
+### Lesson for Pau: morphology and decipherment
+
+**Morphology** studies how words are built from smaller meaningful pieces called **morphemes**. *ul-naz-m* = PAST-watch-I, "I watched". Linguistics Olympiad puzzles work like this: compare sentences, find which piece of form lines up with which piece of meaning, then use the pieces on new data.
+
+**How she solves it:** *Chani* appears in lines 1 and 3, so the rest is the verb and object. *ulnaz* vs *sanaz* (watched vs will see) isolates the tense prefixes. *ulnaz* vs *ulnazm* vs *ulnazr* isolates the person endings. *wahm kissa* (one story) vs *selm thalin* (third moon) shows that numbers go before the noun but "-th" words go after.
+
+**The aha:** the message isn't decoration. Once decoded it's an actual invitation.
 
