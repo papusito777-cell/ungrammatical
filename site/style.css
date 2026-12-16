@@ -12,7 +12,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .hero{background:var(--plum);color:var(--snow);padding:34px 0 30px;position:relative;overflow:hidden}
 .hero h1{font-size:clamp(34px,7vw,54px)}
 .hero p{margin:10px 0 0;color:#e8d3e1;max-width:60ch}
-.snow{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
 .bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
 .slot{min-width:52px;height:38px;padding:0 10px;border-radius:8px;border:1.5px dashed #8a5a7e;display:grid;place-items:center;font-family:"Young Serif",serif;color:var(--snow);font-size:16px}
 .slot.on{border:1.5px solid var(--mint);background:#4d1a42;color:var(--mint)}
@@ -45,6 +45,14 @@ main{padding:26px 0 60px}
 .ans input{flex:1 1 200px;font:16px "Atkinson Hyperlegible",sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
 .go{background:var(--plum);color:var(--mint);border:0;border-radius:10px;padding:0 20px;min-height:44px;font-weight:700}
 .msg{min-height:24px;margin-top:8px}
+.msg.ok{font-family:"Young Serif",serif;font-size:28px;color:light-dark(#0e7d61,var(--mint));animation:ugPop .55s cubic-bezier(.3,1.6,.5,1) both}
+.msg.no{color:light-dark(#b0164f,var(--rose));font-weight:700}
+.shake{animation:ugShake .4s}
+.reveal.new{animation:ugPop .7s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes ugPop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+@keyframes ugShake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.burst{position:absolute;width:0;height:0;pointer-events:none;z-index:50}
+.burst span{position:absolute;left:0;top:0;line-height:1;text-shadow:0 1px 4px rgba(0,0,0,.25)}
 .hints{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .hints button{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:99px;padding:6px 14px;min-height:40px}
 .hints button:disabled{opacity:.5;cursor:default}
@@ -59,3 +67,4 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 8px;
 .blank{display:inline-block;min-width:60px;border-bottom:2px solid var(--mute);height:1.1em;vertical-align:bottom}
 dialog{border:0;border-radius:16px;padding:20px;max-width:560px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
 dialog textarea,dialog input{width:100%;font:15px "Noto Sans Mono",monospace;padding:8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin:4px 0 10px}
+html,body{overflow-x:hidden;overflow-x:clip}

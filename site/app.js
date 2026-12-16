@@ -57,9 +57,10 @@ function show(d){
  const start=new Date(`2026-12-${d}T00:00:00+01:00`).getTime(),hrs=Z.hintHours||[6,12];
  v.querySelectorAll('[data-h]').forEach(b=>{const i=+b.dataset.h,at=start+(hrs[i]||0)*36e5;if(!PREVIEW&&Date.now()<at){b.disabled=true;b.textContent+=` · ${new Date(at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}`}
   b.onclick=()=>{$('#hs').insertAdjacentHTML('beforeend',`<p class="hint">${Z.hints[i]}</p>`);b.disabled=true}});
- $('#f').onsubmit=async e=>{e.preventDefault();$('#msg').textContent='Checking…';const v0=$('#a').value;let r=await tryOpen(v0,Z.enc);if(!r&&/\s/.test(v0.trim()))r=await tryOpen(v0.replace(/\s+/g,''),Z.enc);
-  if(!r){$('#msg').textContent=Z.wrong||'Not quite.';return}
-  $('#msg').textContent='Correct!';solved[d]=r;store.set(solved);$('#rv').innerHTML=revealHTML(r);bar();grid()};
+ $('#f').onsubmit=async e=>{e.preventDefault();$('#msg').className='msg';$('#msg').textContent='Checking…';const v0=$('#a').value;let r=await tryOpen(v0,Z.enc);if(!r&&/\s/.test(v0.trim()))r=await tryOpen(v0.replace(/\s+/g,''),Z.enc);
+  if(!r){$('#msg').className='msg no';$('#msg').textContent=Z.wrong||'Not quite.';const f=$('#f');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');return}
+  $('#msg').className='msg ok';$('#msg').textContent='✓ Correct!';solved[d]=r;store.set(solved);$('#rv').innerHTML=revealHTML(r);bar();grid();
+  const rv=$('#rv .reveal');rv.classList.add('new');rv.scrollIntoView({behavior:calm()?'auto':'smooth',block:'center'});setTimeout(()=>celebrate(rv),350)};
  // Optional interactive hook: onShow(viewEl, alreadySolved) for days that need their own script.
  if(Z.onShow){try{Z.onShow(v,!!solved[d])}catch(err){console.error(err)}}
  bind();scrollTo(0,0);
@@ -69,8 +70,28 @@ function route(){const m=location.hash.match(/^#day-(\d+)$/);if(m)show(+m[1]);el
 $('#grid').onclick=e=>{const t=e.target.closest('.tile');if(t&&!t.classList.contains('locked'))location.hash='day-'+t.dataset.d};
 addEventListener('hashchange',route);
 
-// snow
-$('#snow').innerHTML=Array.from({length:40},()=>`<circle cx="${Math.random()*100}%" cy="${Math.random()*100}%" r="${1+Math.random()*2}" fill="#fff"/>`).join('');
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Hearts and sparkles burst out of the reveal when a day is solved.
+function celebrate(el){
+ if(calm()||!el)return;const r=el.getBoundingClientRect(),box=document.createElement('div');
+ box.className='burst';box.style.left=r.left+scrollX+r.width/2+'px';box.style.top=r.top+scrollY+Math.min(r.height/2,120)+'px';
+ const ch=['♥','✦','♥','❄','♥','✧'],col=['#ff7a9c','#5fe0bf','#fbf7fa','#ffc94d'];
+ for(let i=0;i<30;i++){const s=document.createElement('span');s.textContent=ch[i%ch.length];s.style.color=col[i%4];s.style.fontSize=14+Math.random()*18+'px';box.appendChild(s);
+  const a=Math.random()*Math.PI*2,dist=90+Math.random()*150,dx=Math.cos(a)*dist,dy=Math.sin(a)*dist*.8-50,rot=(Math.random()-.5)*160;
+  s.animate([{transform:'translate(-50%,-50%) scale(.2)',opacity:1,easing:'cubic-bezier(.15,.85,.3,1)'},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) rotate(${rot/2}deg) scale(1.1)`,opacity:1,offset:.55,easing:'ease-in'},{transform:`translate(calc(-50% + ${dx*1.1}px),calc(-50% + ${dy+90}px)) rotate(${rot}deg) scale(.9)`,opacity:0}],{duration:1900+Math.random()*600,delay:Math.random()*150,fill:'both'})}
+ document.body.appendChild(box);setTimeout(()=>box.remove(),3000);
+}
+
+// Falling snow in the header.
+function snow(){
+ const sv=$('#snow'),H=$('.hero').offsetHeight;
+ sv.innerHTML=Array.from({length:55},()=>{const r=.8+Math.random()*2.2;return `<g><circle cx="${Math.random()*100}%" cy="-6" r="${r.toFixed(1)}" fill="#fff" opacity="${(.45+r/5).toFixed(2)}"/></g>`}).join('');
+ if(calm()){sv.querySelectorAll('circle').forEach(c=>c.setAttribute('cy',Math.random()*H));return}
+ sv.querySelectorAll('g').forEach(g=>{const c=g.firstChild,r=+c.getAttribute('r'),d=(16-r*3+Math.random()*6)*1000;
+  c.animate([{transform:'translateY(0)'},{transform:`translateY(${H+12}px)`}],{duration:d,iterations:Infinity,delay:-Math.random()*d});
+  const w=3000+Math.random()*3000,sx=4+Math.random()*8;g.animate([{transform:`translateX(-${sx}px)`},{transform:`translateX(${sx}px)`}],{duration:w,iterations:Infinity,direction:'alternate',easing:'ease-in-out',delay:-Math.random()*w})});
+}
+snow();let snowT;addEventListener('resize',()=>{clearTimeout(snowT);snowT=setTimeout(snow,300)});
 
 // encrypt tool (preview only)
 if(PREVIEW){$('#pv').hidden=false;
