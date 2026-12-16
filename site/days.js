@@ -183,7 +183,7 @@ PUZZLES[28] = {
  hints:['The oracle is very wise. Or is it?','Check today’s date in the Spanish calendar.'],
  onShow(v, done){
   const Q=[
-   ['Trial one. Give the full Optimality Theory constraint ranking for every Romance language, in order.','Impressive. Correct.'],
+   ['Trial one. Rank every Optimality Theory constraint for every Romance language. You have ten seconds.','Impressive. Correct.'],
    ['Trial two. In which year will the Spanish lover boy voluntarily do the washing-up?','Bold. The oracle accepts this.'],
    ['Trial three. List all 47 Fremen words for sand.','Flawless. You may proceed.'],
    ['Dime lo que quieres de verdad.','']
@@ -198,7 +198,7 @@ PUZZLES[28] = {
    setTimeout(()=>{th.textContent='Te diré lo que quieres de verdad:';const q=line('«'+t+'»');q.style.fontFamily="'Young Serif',serif";q.style.fontSize='22px';
     setTimeout(()=>{const b=document.createElement('div');b.style.cssText="margin-top:14px;text-align:center;font-family:'Young Serif',serif;font-size:clamp(34px,10vw,54px);color:var(--rose)";
      b.textContent=decodeURIComponent(escape(atob('wqFJTk9DRU5URSE=')));log.appendChild(b);
-     line('Feliz Día de los Santos Inocentes. The oracle only ever repeats you. Type the word on the banner below to collect today’s word.');
+     line('Feliz Día de los Santos Inocentes. The oracle only ever repeats you. To collect today’s word, type the word from the banner into the answer box below.');
      ans.hidden=false;ans.scrollIntoView({behavior:'smooth',block:'center'})},1600)},2200)};
  },
  enc:{salt:"gPRHJwddv1515HMNSXG+9g==",iv:"f1ahkPEniNXfnWny",ct:"NBDvDJtgo2A5RNejnhHNdpsWQb3eT5wfHpvuV8/eyz77Bwpop0FXGuEQ3ITlMt22iDd+uK5A2EJ9+a1o5+OxOy7hJtaWwpE0ds0Pk6nhbekOHLjhgLO3WGOQygIVmR+84lHgPYBX1rPsXVWuAtGzEFPaFJih39OKDg=="}
