@@ -65,7 +65,7 @@ PUZZLES[16] = {
 // [day, badge, puzzle type]
 const DAYS = [
  [16,'','Attachment ambiguity'],[17,'','The Case of the Missing Glasses'],[18,'','Decipherment'],[19,'Weekend','Headlines'],
- [20,'Weekend','Sound changes'],[21,'Solstice','Ellipsis'],[22,'','Islands'],[23,'','Treasure hunt'],
+ [20,'Weekend','Un poco de español'],[21,'Solstice','Ellipsis'],[22,'','Islands'],[23,'','Treasure hunt'],
  [24,'Heiligabend','Syntax tree'],[25,'Christmas','Christmas crackers'],[26,"St. Stephen's",'Reconstruction'],[27,'Weekend','Semantics'],
  [28,'Inocentes','Hard mode'],[29,'','Spectrogram'],[30,'','A letter'],[31,'Silvester','12 grapes']
 ];
@@ -133,4 +133,38 @@ PUZZLES[18] = {
 <p style="margin-bottom:0">Translate it. Then answer: <b>in which month?</b> (one word, in English)</p>`,
  hints:['Sandish puts the verb last. <i>ra</i> follows the object; <i>ul-</i> and <i>sa-</i> are tenses; the ending on the verb says who.','Numbers come before the noun, “-th” numbers after it. A moon is a month.'],
  enc:{salt:"0XRoiwU5PJsILBSpLil7Qw==",iv:"rC8H8lpyGwpVcolt",ct:"A7E1HZFg9UQf/kpMeKZEL/oFkGwicTUOCwWh7bCk+71p+Xfj1XOjDMew0Cvd99x/lvPUM8199DqQ04tG1FXlonRzr5OBYWsAKUZng9HDxUHVdY2N1oQ4JuS/LUH0olx/B52vld1LAPVC6rqmlVL2L/tQhgEm72bQZCkHb07JKR3S1V5SZIRKDc1hcY06YsyL2QolHpop"}
+};
+
+// Day 19: The Leipzig Ambiguous Times (garden-path sentences). Key in notes/PLAN.md.
+PUZZLES[19] = {
+ wrong:'Not quite. Read each one aloud, slowly. Where did you have to start over?',
+ intro:`<div style="border-top:4px double var(--ink);border-bottom:4px double var(--ink);padding:10px 0;text-align:center;margin-bottom:6px">
+<div style="font-family:'Young Serif',serif;font-size:clamp(26px,7vw,38px);line-height:1.05">The Leipzig Ambiguous Times</div>
+<div style="font-size:13px;color:var(--mute);margin-top:4px">Weekend edition · Price: one kiss · All the news that’s fit to reparse</div></div>
+<p>Our readers keep tripping over this week’s top stories. For each one, tap the word where <b>you</b> had to stop and read it again. Your five letters spell something she likes.</p>`,
+ items:[
+  {s:'While the lover boy cooked the paella burned.', o:[['K','cooked'],['Y','paella'],['R','burned']]},
+  {s:'The linguist sent the roses blushed.', o:[['Y','sent'],['H','roses'],['O','blushed']]},
+  {s:'The lover boy who cooks ducks out of the washing-up.', o:[['Z','cooks'],['H','ducks'],['S','out']]},
+  {s:'The Spanish train the Germans to queue.', o:[['W','train'],['E','the Germans'],['P','queue']]},
+  {s:'Since the linguist always reads a novel lasts a day.', o:[['J','reads'],['Z','novel'],['S','lasts']]}
+ ],
+ hints:['The word you want is the one that doesn’t fit your first reading, not the one that caused the trouble.','Five letters. He brings them.'],
+ enc:{salt:"LU0mR3twio39Kxw0+JMGNA==",iv:"8pu5IM+bDM2rTQWH",ct:"7FFrXfytnhPpdFzRKiI4A8lutINu92ffclVn66maWR3+O3TajEhD7GfRTDpUIV1pF2UO6Hiq3XFQv5M8U1m16GffG2F4n5HBydCSTCObiS9J9mHhyJBrU68AE/dN/lUKekwYYYl9OIg/ho4GZ5sk9MWf9GKq1kMCkSct3SG6NK5HTuAui8BYW2NXal+jJPiE5BzHoM5f3LyMYZ/Od+TDbBA="}
+};
+
+// Day 20: Sunday break, a very simple Spanish puzzle. Key in notes/PLAN.md.
+PUZZLES[20] = {
+ wrong:'Casi. Check the first letters again.',
+ intro:`Sunday break: no syntax today. Six easy questions, six Spanish words. Their first letters spell the answer.`,
+ items:[
+  {s:'What lives on top of your head?', o:[['Z','zapatos'],['G','gafas'],['M','mesa']]},
+  {s:'What I can’t stop looking into.', o:[['O','ojos'],['R','rodillas'],['U','uñas']]},
+  {s:'The price of the Leipzig Ambiguous Times.', o:[['D','dólar'],['P','pan'],['B','beso']]},
+  {s:'<i>Selm</i>, in Spanish.', o:[['S','sol'],['L','luna'],['T','tierra']]},
+  {s:'The season we’re in.', o:[['V','verano'],['P','primavera'],['I','invierno']]},
+  {s:'December 25.', o:[['N','Navidad'],['P','Pascua'],['R','Reyes']]}
+ ],
+ hints:['Every answer is the obvious one. Really.','Six letters. Something I call you.'],
+ enc:{salt:"yNcqESN/YwYavlVSs12Naw==",iv:"7Qyw4mNvAgZDJqKH",ct:"v8f5Cx+ZPJ5MwworDJT6zxc4DD6ujPH3bXmIBvShepYudDPsQObM6qP+NKaEsFh01Kahok+mR7ltD+CMN0Sz8rUJjYgcpSJYMjYPds3VaiHFAO2mzzWkCA/k52KYNNYTXw=="}
 };
