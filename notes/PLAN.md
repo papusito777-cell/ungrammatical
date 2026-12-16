@@ -53,6 +53,7 @@ Design rules: every answer is a word/number/short string (never a tree), so her 
 
 ## Personal details from Pau (use these in puzzles)
 
+- On the page Pau is called **the Spanish lover boy**, not Pau (his request, Dec 16; done on Day 16: sentences, options, figure label). Use it on new days too unless he says otherwise.
 - They watched both Dune films together (Dune 2021, 155 min; Dune: Part Two 2024, 166 min). Part Three comes out around Dec 18, 2026.
 - They went to church for a Christmas gospel service/concert together.
 - They watched *The Rehearsal* (Nathan Fielder's HBO show) together.
@@ -73,10 +74,10 @@ Rewritten Dec 16 with their own memories (roses, Dune, Neuromancer, The Rehearsa
 
 | # | Sentence | Drawing | Correct structure | Letter | Wrong letter |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Pau surprised the linguist with roses. | Pau holds out the bouquet | PP on the VP (instrument) | K | G |
+| 1 | The Spanish lover boy surprised the linguist with roses. | Pau holds out the bouquet | PP on the VP (instrument) | K | G |
 | 2 | We have seen the sequel to the film that runs 166 minutes. | Tickets: Dune 155 min seen, Part Two 166 min seen, Part Three not yet | Relative clause attaches high (to *the sequel*) | I | A |
-| 3 | Pau and the linguist got hooked on cyberpunk novels and TV shows. | Neuromancer (cyberpunk) + The Rehearsal (not cyberpunk) | *cyberpunk* scopes over *novels* only | S | E |
-| 4 | Pau said on Sunday he would kiss her. | Said Monday, kiss Sunday | PP inside the embedded clause | S | R |
+| 3 | The Spanish lover boy and the linguist got hooked on cyberpunk novels and TV shows. | Neuromancer (cyberpunk) + The Rehearsal (not cyberpunk) | *cyberpunk* scopes over *novels* only | S | E |
+| 4 | The Spanish lover boy said on Sunday he would kiss her. | Said Monday, kiss Sunday | PP inside the embedded clause | S | R |
 
 Reveal line: "Low attachment, high attachment: I'm attached to you either way. (syntax joke)". Word: **stars**, slot 3.
 

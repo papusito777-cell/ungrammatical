@@ -42,21 +42,21 @@ PUZZLES[16] = {
  wrong:'Not quite. Check your attachments.',
  intro:`Each drawing shows <b>one</b> reading of its sentence. For each, pick the structure that gives that reading. Write the letters of your four picks, in order.`,
  items:[
-  {scene:svg(fig(112,{...PAU,roses:true})+fig(196,HER)+heart(154,26,1.3)),
-   s:'Pau surprised the linguist with roses.',
-   o:[['G','Pau [VP surprised [DP the linguist [PP with roses]]]'],['K','Pau [VP [VP surprised [DP the linguist]] [PP with roses]]']]},
+  {scene:svg(fig(104,{...PAU,roses:true,label:'Spanish lover boy'})+fig(196,HER)+heart(154,26,1.3)),
+   s:'The Spanish lover boy surprised the linguist with roses.',
+   o:[['G','The Spanish lover boy [VP surprised [DP the linguist [PP with roses]]]'],['K','The Spanish lover boy [VP [VP surprised [DP the linguist]] [PP with roses]]']]},
   {scene:svg([['DUNE','155 min','seen ✓✓',1],['DUNE: PART TWO','166 min','seen ✓✓',1],['DUNE: PART THREE','coming soon','not yet',0]].map(([t,m,w,on],i)=>`<g transform="translate(${8+i*104},22)" opacity="${on?1:.5}"><rect width="96" height="104" rx="8" fill="#d9a566" opacity=".35" stroke="#b07a3a" stroke-dasharray="${on?'0':'5 4'}"/><path d="M0 70 h96" stroke="#b07a3a" stroke-dasharray="3 3"/>
    <text x="48" y="22" text-anchor="middle" font-size="${t.length>5?10:14}" font-weight="700" fill="currentColor">${t}</text><text x="48" y="48" text-anchor="middle" font-size="15" fill="currentColor">${m}</text><text x="48" y="92" text-anchor="middle" font-size="12" fill="currentColor">${w}</text></g>`).join('')+`<text x="160" y="150" text-anchor="middle" font-size="12" fill="currentColor">Our Dune tickets</text>`),
    s:'We have seen the sequel to the film that runs 166 minutes.',
    o:[['A','We have seen [DP the sequel [PP to [DP the film [CP that runs 166 minutes]]]]'],['I','We have seen [DP [DP the sequel [PP to the film]] [CP that runs 166 minutes]]']]},
   {scene:svg(`<g transform="translate(40,18)"><rect width="80" height="96" rx="3" fill="#10201c"/><rect x="0" width="6" height="96" fill="#0a1512"/><path d="M20 30 l12 10 l12-14 l12 18" stroke="#5fe0bf" stroke-width="2" fill="none"/><text x="42" y="66" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5fe0bf" letter-spacing=".5">NEUROMANCER</text><text x="42" y="80" text-anchor="middle" font-size="7" fill="#9be9d4">W. Gibson</text><text x="40" y="120" text-anchor="middle" font-size="12" fill="currentColor">cyberpunk novel</text></g>
    <g transform="translate(184,26)"><rect width="104" height="72" rx="8" fill="#2b2b33"/><rect x="7" y="7" width="90" height="52" rx="3" fill="#f3efe6"/><text x="52" y="29" text-anchor="middle" font-size="10" font-weight="700" fill="#222">THE</text><text x="52" y="43" text-anchor="middle" font-size="10" font-weight="700" fill="#222">REHEARSAL</text><path d="M40 72 l-10 14 M64 72 l10 14" stroke="#2b2b33" stroke-width="3"/><text x="52" y="112" text-anchor="middle" font-size="12" fill="currentColor">TV show, not cyberpunk</text></g>`),
-   s:'Pau and the linguist got hooked on cyberpunk novels and TV shows.',
-   o:[['S','Pau and the linguist got hooked on [DP [DP cyberpunk novels] and [DP TV shows]]'],['E','Pau and the linguist got hooked on [DP cyberpunk [NP novels and TV shows]]']]},
+   s:'The Spanish lover boy and the linguist got hooked on cyberpunk novels and TV shows.',
+   o:[['S','The Spanish lover boy and the linguist got hooked on [DP [DP cyberpunk novels] and [DP TV shows]]'],['E','The Spanish lover boy and the linguist got hooked on [DP cyberpunk [NP novels and TV shows]]']]},
   {scene:svg(`${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>`<rect x="${10+i*44}" y="14" width="40" height="40" rx="6" fill="${i==0?'#7d8cff':i==6?'#ff7a9c':'#bbb'}" opacity="${i==0||i==6?.4:.18}"/><text x="${30+i*44}" y="39" text-anchor="middle" font-size="12" fill="currentColor">${d}</text>`).join('')}
-   ${heart(294,62,1.2)}<path d="M14 64 h34 a6 6 0 0 1 6 6 v14 a6 6 0 0 1 -6 6 h-20 l-8 8 v-8 h-6 a6 6 0 0 1 -6 -6 v-14 a6 6 0 0 1 6 -6z" fill="#7d8cff" opacity=".6"/><text x="20" y="120" font-size="13" fill="currentColor">Monday: Pau says it.</text><text x="20" y="140" font-size="13" fill="currentColor">Sunday: the kiss happens.</text>`),
-   s:'Pau said on Sunday he would kiss her.',
-   o:[['R','Pau [VP said [PP on Sunday] [CP he would kiss her]]'],['S','Pau said [CP [PP on Sunday] he would kiss her]']]}
+   ${heart(294,62,1.2)}<path d="M14 64 h34 a6 6 0 0 1 6 6 v14 a6 6 0 0 1 -6 6 h-20 l-8 8 v-8 h-6 a6 6 0 0 1 -6 -6 v-14 a6 6 0 0 1 6 -6z" fill="#7d8cff" opacity=".6"/><text x="20" y="120" font-size="13" fill="currentColor">Monday: the Spanish lover boy says it.</text><text x="20" y="140" font-size="13" fill="currentColor">Sunday: the kiss happens.</text>`),
+   s:'The Spanish lover boy said on Sunday he would kiss her.',
+   o:[['R','The Spanish lover boy [VP said [PP on Sunday] [CP he would kiss her]]'],['S','The Spanish lover boy said [CP [PP on Sunday] he would kiss her]']]}
  ],
  hints:['Each drawing fixes one reading. Ask what the PP, relative clause or adjective has to be a sister of to mean that.','Four letters. Something you might get today.'],
  enc:{salt:"UxfU0Eg0jy8vt8Gb9DzH3A==",iv:"KGXCee80i1FGpZul",ct:"z+nhHhDHd7wP3nK6rN7GBj96ILSY+i5G5D0UMjmFmxJfYuPtcf/IgDPWgeqD53XMebjKkyOEZGcym8n7ajCK2wGozi/cXvmJreUjkgXNCQQXd8ejImC+OjQnzuD7ZbqsGfdOLOhK9YTiXyvSBjWPvtNG7dy+80BXFwdY2qDMZ0BgSuBNYYM="}
