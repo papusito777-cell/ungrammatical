@@ -17,8 +17,8 @@ Slots are 0-based here (same as `tools/encrypt.mjs` and the site's Encrypt tool)
 | Fri Dec 18 | | Decipherment | Doubt | 0 | **Live** |
 | Sat Dec 19 | Weekend | Headlines (garden paths) | thou | 1 | **Live** |
 | Sun Dec 20 | Weekend | Un poco de español | fire; | 5 | **Live** |
-| Mon Dec 21 | Solstice | Ellipsis | the sun | 8–9 | To write |
-| Tue Dec 22 | | Islands | liar; | 17 | To write |
+| Mon Dec 21 | Solstice | Ellipsis | the sun | 8–9 | **Live** |
+| Tue Dec 22 | | Islands | liar; | 17 | **Live** |
 | Wed Dec 23 | | Quantifier scope | are | 4 | To write |
 | Thu Dec 24 | Heiligabend | Syntax tree (Christmas tree) | doth move; | 10–11 | **Live** |
 | Fri Dec 25 | Christmas | Reverse tree | truth | 13 | To write |
@@ -53,8 +53,8 @@ The invented language **Sandish** (desert-language flavour, nod to Dune; our own
 | **Fri 18** · Decipherment | Dune: Part Three opens. A message from Chani in Sandish, with five glossed lines found "in a sietch". | Morphology (Olympiad Rosetta Stone): affixes, agreement, word order | The decoded message is a **real invitation**: Dune: Part Three, a place and time | **january** | done: Pau wants a future invitation for January (Dune: Part Three together) | Medium |
 | **Sat 19** · Headlines | Front page of *The Leipzig Ambiguous Times*: 5 headlines about them ("Linguist Finds Glasses On Head", "Spanish Lover Boy Cooks Dinner Guests Love") | Garden paths and crash blossoms | Funny double readings; she taps where each parse breaks | letters at the break points | Optional: a couple of funny real events | Low |
 | **Sun 20** · Un poco de español | Sunday break, no syntax: six easy questions, each answered with a Spanish word (multiple choice) | none on purpose: a breather | First letters spell his pet name for her | **goblin** | done | Low |
-| **Mon 21** · Solstice | The shortest day gets the shortest puzzle: one sentence. | VP ellipsis, strict vs sloppy | "I love my girlfriend more than Paul Atreides does." The sloppy reading (Paul loves *his* girlfriend) gives the answer; "the sun returns tomorrow" | Chani | nothing | Very low |
-| **Tue 22** · Islands | She's shipwrecked on a map of syntactic islands; each wh-question is an escape attempt | Islands: only robust ones (complex NP, adjunct, coordinate structure, subject) | Successful escapes trace a route off the map | letters along the route | nothing | Medium |
+| **Mon 21** · Solstice | The shortest day gets the shortest puzzle: one sentence. | VP ellipsis, strict vs sloppy | "I love my girlfriend more than Paul Atreides does." The sloppy reading (Paul loves *his* girlfriend) gives the answer; "the sun returns tomorrow" | **chani** | done | Built |
+| **Tue 22** · Islands | Shipwrecked on a map of four syntactic islands; two boats (questions) leave each one | Islands: complex NP, adjunct (*because*), coordinate structure (with an across-the-board twist), subject | Only grammatical questions sail; the route spells where the boats go | **home** | done | Built |
 | **Wed 23** · Treasure hunt | "Every gift is hidden in some room." Plus three clues. | Quantifier scope: two readings, clues rule one out | **NEEDS A NEW PLAN: no physical gift, Pau is away (see rule 3).** Was: a real gift hidden in the flat; the answer is the room, and she goes to find it | the room | **Rooms of the flat + hide a small gift** | Low |
 | **Thu 24** · Heiligabend | Decorate the tree: a fir drawn as a real syntax tree (star = TP), baubles = word slots | Phrase structure, T selecting a bare verb, Condition B | Two ornaments stay in the box; the finished tree reads as a promise for when they meet | **I will kiss you under the mistletoe** (auto-checked) | done | Built |
 | **Fri 25** · Christmas | Three Christmas crackers, each with a one-minute linguistics riddle and a bad joke | Light mix: a pun, an ambiguity, a minimal pair | Pure treat, 5 minutes | the three answers' first letters | nothing | Low |
@@ -304,4 +304,60 @@ Reveal (Claude's pick, Pau can swap): "Feliz Nochebuena, goblin. That one's a pr
 - **Selection:** heads are picky about what follows them. *will* demands the bare verb (*kiss*, not *kissed*), which is why *kissed* stays in the box.
 - **Adjuncts:** *under the mistletoe* is optional extra information, so it attaches beside the VP (VP → VP + PP) instead of inside it.
 - **Condition B again:** *me* can't be the object of *I will kiss ___* because a pronoun can't refer to the subject of its own clause. That's where *myself* would go.
+
+---
+
+## Day 6 (Dec 21): the shortest puzzle: answer CHANI
+
+Solstice. One sentence, under a drawing of the two of them with a low winter sun:
+
+> I love my girlfriend more than Paul Atreides does.
+
+Two readings: in one they're rivals, in the other everyone is happy. Question: in the happy reading, who does Paul Atreides love? → **Chani** (met on Day 2).
+
+- **Strict reading:** Paul loves *my* girlfriend (her) → rivals.
+- **Sloppy reading:** Paul loves *his* girlfriend → Chani → happy.
+
+"Chani" appears elsewhere on the site (Days 17 and 18) as a character, which is natural. The answer itself is only in the encrypted reveal.
+
+Reveal (Claude's pick, Pau can swap): "Shortest day of the year, and I still love you more than Paul loves Chani. The sun comes back tomorrow." Word: **the sun**, slots 8–9 (the solstice gets the sun).
+
+### Lesson for Pau: ellipsis
+
+**Ellipsis** means leaving out words the listener can rebuild. In *…more than Paul Atreides does*, the word *does* stands for a missing verb phrase, *love my girlfriend*. (This is **VP ellipsis**.)
+
+When the missing phrase contains a pronoun like *my* or *his*, it can be rebuilt two ways:
+
+- **Strict:** copy it exactly, pointing to the same person: Paul loves *my* girlfriend.
+- **Sloppy:** let the pronoun re-point to the new subject: Paul loves *his own* girlfriend.
+
+Linguists have argued for decades about how the silent part is represented (deleted syntax, or rebuilt meaning), and strict vs sloppy readings are the classic evidence.
+
+---
+
+## Day 7 (Dec 22): shipwrecked on syntactic islands: answer HOME
+
+A map: four sand islands in a chain, a shipwreck at the first, a little house with a heart on the mainland. From each island two boats leave, each carrying a question. A grammatical question sails, and an island violation sinks. No labels say "home" (the answer); the house is only drawn.
+
+| # | Island | Sails (correct) | Sinks | Letter | Wrong |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Complex NP | What did the linguist claim that the lover boy cooked __? | What did the linguist believe the claim that the lover boy cooked __? | H | B |
+| 2 | Adjunct | Which film did she say he spoiled __? | Which film did she cry because he spoiled __? | O | C |
+| 3 | Coordinate | What did the lover boy cook __ and eat __? | What did the lover boy cook paella and __? | M | Z |
+| 4 | Subject | Who did she send a picture of __? | Who did a picture of __ make her laugh? | E | Q |
+
+Only robust judgments are used (no wh-islands, no -ing adjuncts, which many speakers accept). The aha is island 3: extracting from **both** halves of *and* at once ("across the board") is fine, though it looks like a violation. No other letter combination spells a word.
+
+Reveal (Claude's pick, Pau can swap): "Islands everywhere, and every grammatical route still leads home. Home is you." Word: **liar;**, slot 17.
+
+### Lesson for Pau: islands
+
+In a question, the *wh*-word (*what, which film, who*) moves to the front from where it "belongs" (the __ gap). It can travel far: *What did she claim that he cooked __?* But some phrases are **islands**: nothing can move out of them.
+
+- **Complex NP:** a clause inside a noun (*the claim that he cooked X*). X can't escape.
+- **Adjunct:** an optional extra clause, like a *because* clause.
+- **Coordinate structure:** you can't take something out of just one half of an *and*. You can take the same thing out of both halves at once ("across the board"), which is island 3's trick.
+- **Subject:** a subject phrase (*a picture of X* as subject) won't let X out, though the same phrase as an object will.
+
+The term comes from John Robert Ross's 1967 dissertation. Why islands exist (syntax, processing limits, or meaning) is still a hot debate, which is why the puzzle only uses the uncontroversial ones.
 

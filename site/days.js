@@ -269,3 +269,39 @@ PUZZLES[24] = {
  },
  enc:{salt:"kA/xHjzpI3aC6Pn+zyJ5UA==",iv:"lUbbMl1vs2yXGQkk",ct:"w3ET/X8+0MdwZuvaUZuVbSsB07fzCDPcoXugS6QBhG/FA+XczjqbDO9ApaZy0A7Z7NWHtlLli9d+wV+sIPAqVBBieFM+jSf9i17b545rbYqoklXlHrbc5FQOVfbN0PKMNDg8w5a4l+t4bQ4JUyx3xKA7eLgmYJCV8PLNHXburMlVfm/ZZjxTqWnefaTAkSEJIuW0mx5rNEsFV0PbBM+e1MaOf9XkrBUsUik2gp53AsYzZYMLxGw8iUI/+D9EjlXGPmaKcZUwbImicjnnyjDv9pVz6pbfUZEPAD72F6VSm4U="}
 };
+
+// Day 21: Solstice. The shortest puzzle: one sentence, strict vs sloppy ellipsis. Key in notes/PLAN.md.
+PUZZLES[21] = {
+ wrong:'Not that one. Which reading wouldn’t start a duel?',
+ intro:`The shortest day of the year gets the shortest puzzle. One sentence.`,
+ body:`${svg(`<rect x="0" y="112" width="320" height="48" fill="#7d8cff" opacity=".25"/><path d="M118 112 a42 42 0 0 1 84 0z" fill="#ffc94d"/><line x1="0" y1="112" x2="320" y2="112" stroke="currentColor" stroke-opacity=".3"/>`+fig(70,PAU)+fig(250,HER))}
+<p class="sent" style="font-size:24px;margin:14px 0 10px">I love my girlfriend more than Paul Atreides does.</p>
+<p>The sentence has two readings. In one, Paul Atreides and I are rivals. In the other, everyone is happy.</p>
+<p style="margin-bottom:0"><b>In the happy reading, who does Paul Atreides love?</b> One name.</p>`,
+ hints:['What is <i>does</i> standing in for? Spell it out in full, both ways.','Paul Atreides has a girlfriend of his own. You met her on Day 2.'],
+ enc:{salt:"eD4HiyfAt2qgiepC5+KYEg==",iv:"mDm6VzwyLxBpNz+C",ct:"rDYXCWOkhIQYsHvhHdcQqU9YyK92RogoaNu8su1dNG62982n+dtaQFqOlibRPTVjmROo5N2CaJ3oC1mWogKYN8pwWzpd9rNxwjRP1y30Nv69Enl2QMqqZnM7xI9jyrdm3N3UbASBixwptQx3YzgyGQG/qgJSdetyfeTzDv7YrRywPSGzv3Klbzja9RIf1IVL+G+lVg97vEpvLFxyctOSzsM="}
+};
+
+// Day 22: Islands. Shipwrecked on syntactic islands; only grammatical questions sail. Key in notes/PLAN.md.
+PUZZLES[22] = {
+ wrong:'A boat sank. Check which questions pull a word out of an island.',
+ intro:`Shipwrecked. You’re stranded on a chain of syntactic islands. From each one, two boats leave, each carrying a question. A grammatical question sails; one that pulls a word out of an island sinks. Pick the boat that makes it, island by island, all the way to the little house on the mainland.
+<svg viewBox="0 0 360 200" style="width:100%;display:block;margin-top:12px;border-radius:12px" role="img" aria-label="A map of four islands leading to a little house on the mainland" font-family="Atkinson Hyperlegible, sans-serif">
+<rect width="360" height="200" fill="#a8dbe9"/>
+<g fill="#fff" opacity=".5"><path d="M20 30 q8 -5 16 0 t16 0" stroke="#fff" fill="none"/><path d="M150 180 q8 -5 16 0 t16 0" stroke="#fff" fill="none"/><path d="M250 105 q8 -5 16 0 t16 0" stroke="#fff" fill="none"/></g>
+<path d="M58 140 C 90 110, 100 80, 128 74 S 190 120, 214 134 S 260 70, 288 62 S 330 120, 338 150" fill="none" stroke="#3b0f31" stroke-width="2" stroke-dasharray="5 5" opacity=".6"/>
+<g fill="#e7c28b" stroke="#c99a5b"><ellipse cx="52" cy="146" rx="34" ry="18"/><ellipse cx="128" cy="76" rx="32" ry="16"/><ellipse cx="214" cy="138" rx="34" ry="17"/><ellipse cx="288" cy="62" rx="30" ry="15"/><path d="M322 200 L322 132 q20 -14 38 -10 V200z"/></g>
+<g fill="#3d9a62"><circle cx="44" cy="138" r="6"/><circle cx="134" cy="70" r="5"/><circle cx="222" cy="130" r="6"/><circle cx="282" cy="56" r="5"/></g>
+<g font-size="10" font-weight="700" fill="#3b0f31" text-anchor="middle"><text x="52" y="176">1 · Complex NP</text><text x="128" y="104">2 · Adjunct</text><text x="214" y="168">3 · Coordinate</text><text x="288" y="90">4 · Subject</text></g>
+<path d="M30 160 l14 0 l-3 6 l-9 0z" fill="#7a4a2a" transform="rotate(-18 37 163)"/>
+<g transform="translate(330,118)"><path d="M0 12 L10 2 L20 12 V24 H0z" fill="#fbf7fa" stroke="#3b0f31" stroke-width="1.5"/><path d="M10 15 c-2-3-6-1-4 2 l4 4 l4-4 c2-3-2-5-4-2z" fill="#ff7a9c"/></g>
+</svg>`,
+ items:[
+  {s:'<b>Island 1 · Complex NP.</b> Which boat sails?', o:[['B','What did the linguist believe the claim that the lover boy cooked __?'],['H','What did the linguist claim that the lover boy cooked __?']]},
+  {s:'<b>Island 2 · Adjunct.</b> Which boat sails?', o:[['O','Which film did she say he spoiled __?'],['C','Which film did she cry because he spoiled __?']]},
+  {s:'<b>Island 3 · Coordinate.</b> Careful with this one.', o:[['Z','What did the lover boy cook paella and __?'],['M','What did the lover boy cook __ and eat __?']]},
+  {s:'<b>Island 4 · Subject.</b> Last crossing.', o:[['Q','Who did a picture of __ make her laugh?'],['E','Who did she send a picture of __?']]}
+ ],
+ hints:['An island is a phrase nothing can be moved out of: a clause inside a noun (<i>the claim that…</i>), a <i>because</i> clause, one half of an <i>and</i>, a subject.','Four letters. Where the boats are going.'],
+ enc:{salt:"1M82EIPxVP8V81QTxOhRLQ==",iv:"XK2rjvLGSILN31ZK",ct:"aKLz1utfos3kw9Ki7kWTiGSFkTtFIOTzvqLnPn0vUoLECKjcexELTrb4IoAFlNu94bDkk+G82xQD+RC4ioU7IiD06oMd0PdcVVaNt+48Sj2RKiRrq1KysV4yVoQFKYnBkTT3IIYavgy9TWIQC50XLehVF0d8l/d731S6h8dKhPTsRQ=="}
+};
