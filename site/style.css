@@ -37,10 +37,10 @@ main{padding:26px 0 60px}
 .scene{width:100%;height:auto;display:block;border-radius:10px;background:light-dark(#f3e9ef,#3a1c33)}
 .sent{font-family:"Young Serif",serif;font-size:20px;margin:12px 0 10px}
 .opts{display:grid;gap:8px}
-.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.opt{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;height:auto;width:100%;text-align:left;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
 .opt .l{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--plum);color:var(--mint);font-weight:700;font-size:14px}
 .opt[aria-pressed=true]{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 14%,transparent)}
-.opt code{overflow-wrap:anywhere}
+.opt code{display:block;min-width:0;line-height:1.45;overflow-wrap:break-word;word-break:break-word;white-space:normal}
 .ans{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .ans input{flex:1 1 200px;font:16px "Atkinson Hyperlegible",sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
 .go{background:var(--plum);color:var(--mint);border:0;border-radius:10px;padding:0 20px;min-height:44px;font-weight:700}
