@@ -24,7 +24,7 @@ const pauFig = (x, o) => `<g transform="translate(${x},0)">
  <g fill="#6b4a32"><circle cx="-13" cy="52" r="7"/><circle cx="-7" cy="45" r="8"/><circle cx="2" cy="43" r="8"/><circle cx="11" cy="46" r="8"/><circle cx="15" cy="54" r="6"/><circle cx="-16" cy="59" r="4"/><circle cx="6" cy="38" r="5"/></g>
  <circle cx="-5" cy="63" r="1.6" fill="#2a1a12"/><circle cx="5" cy="63" r="1.6" fill="#2a1a12"/>
  <path d="M-4 72 q4 3 8 0" stroke="#e7a99a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
- ${lab(o.label)}
+ ${o.roses?roses:''}${lab(o.label)}
 </g>`;
 const fig = (x, o={}) => o.her ? herFig(x, o) : o.pau ? pauFig(x, o) : `<g transform="translate(${x},0)">
  <circle cx="0" cy="62" r="16" fill="${o.skin||'#f2c7a5'}"/>
@@ -42,21 +42,24 @@ PUZZLES[16] = {
  wrong:'Not quite. Check your attachments.',
  intro:`Each drawing shows <b>one</b> reading of its sentence. For each, pick the structure that gives that reading. Write the letters of your four picks, in order.`,
  items:[
-  {scene:svg(fig(120,PAU)+fig(178,{...HER,roses:true})+heart(150,30,1.3)), s:'Pau kissed the linguist with the glasses.',
-   o:[['G','Pau [VP [VP kissed [DP the linguist]] [PP with the glasses]]'],['K','Pau [VP kissed [DP the linguist [PP with the glasses]]]']]},
-  {scene:svg(`<rect x="8" y="10" width="140" height="140" rx="10" fill="#7d8cff" opacity=".18"/><text x="78" y="30" text-anchor="middle" font-size="13" fill="currentColor">Leipzig</text>
-   <rect x="172" y="10" width="140" height="140" rx="10" fill="#ffc94d" opacity=".28"/><text x="242" y="30" text-anchor="middle" font-size="13" fill="currentColor">Spain</text><circle cx="290" cy="40" r="10" fill="#ffc94d"/>`
-   +fig(52,PAU)+fig(104,HER).replace('the linguist','linguist')+fig(242,{label:'the friend',hair:'#222',shirt:'#ff7a9c'})+`<rect x="62" y="95" width="10" height="16" rx="2" fill="#222"/><path d="M80 90 q80-40 140-10" stroke="currentColor" stroke-dasharray="4 4" fill="none"/>`),
-   s:'Pau texted the friend of the linguist who lives in Spain.',
-   o:[['A','Pau texted [DP the friend [PP of [DP the linguist [CP who lives in Spain]]]]'],['I','Pau texted [DP [DP the friend [PP of the linguist]] [CP who lives in Spain]]']]},
-  {scene:svg(`<g transform="translate(40,50)"><rect width="26" height="80" fill="#8b6b4a"/><rect x="28" y="6" width="22" height="74" fill="#6e5238"/><rect x="52" y="2" width="24" height="78" fill="#9a7a55"/><text x="38" y="100" text-anchor="middle" font-size="12" fill="currentColor">old books</text></g>
-   <g transform="translate(200,50)"><circle cx="40" cy="40" r="38" fill="#151515"/><circle cx="40" cy="40" r="12" fill="#ff7a9c"/><circle cx="40" cy="40" r="2" fill="#fff"/><path d="M78 0 l6 -10 l4 10 l10 2 l-9 5" fill="#ffc94d"/><text x="40" y="100" text-anchor="middle" font-size="12" fill="currentColor">brand-new record</text></g>`),
-   s:'Pau bought old books and records.',
-   o:[['S','Pau bought [DP [DP old books] and [DP records]]'],['E','Pau bought [DP old [NP books and records]]']]},
-  {scene:svg(`${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>`<rect x="${10+i*44}" y="14" width="40" height="40" rx="6" fill="${i==0?'#7d8cff':i==6?'#ff7a9c':'#bbb'}" opacity="${i==0||i==6?.4:.18}"/><text x="${30+i*44}" y="39" text-anchor="middle" font-size="12" fill="currentColor">${d}</text>`).join('')}
-   ${heart(294,62,1.2)}<path d="M14 64 h34 a6 6 0 0 1 6 6 v14 a6 6 0 0 1 -6 6 h-20 l-8 8 v-8 h-6 a6 6 0 0 1 -6 -6 v-14 a6 6 0 0 1 6 -6z" fill="#7d8cff" opacity=".6"/><text x="20" y="120" font-size="13" fill="currentColor">Monday: Pau says it.</text><text x="20" y="140" font-size="13" fill="currentColor">Sunday: the kiss happens.</text>`),
-   s:'Pau said on Sunday he would kiss her.',
-   o:[['R','Pau [VP said [PP on Sunday] [CP he would kiss her]]'],['S','Pau said [CP [PP on Sunday] he would kiss her]']]}
+  {scene:svg(fig(112,{...PAU,roses:true})+fig(196,HER)+heart(154,26,1.3)),
+   s:'Pau surprised the linguist with roses.',
+   o:[['G','Pau [VP surprised [DP the linguist [PP with roses]]]'],['K','Pau [VP [VP surprised [DP the linguist]] [PP with roses]]']]},
+  {scene:svg([['DUNE','155 min','seen ✓✓',1],['DUNE: PART TWO','166 min','seen ✓✓',1],['DUNE: PART THREE','coming soon','not yet',0]].map(([t,m,w,on],i)=>`<g transform="translate(${8+i*104},22)" opacity="${on?1:.5}"><rect width="96" height="104" rx="8" fill="#d9a566" opacity=".35" stroke="#b07a3a" stroke-dasharray="${on?'0':'5 4'}"/><path d="M0 70 h96" stroke="#b07a3a" stroke-dasharray="3 3"/>
+   <text x="48" y="22" text-anchor="middle" font-size="${t.length>5?10:14}" font-weight="700" fill="currentColor">${t}</text><text x="48" y="48" text-anchor="middle" font-size="15" fill="currentColor">${m}</text><text x="48" y="92" text-anchor="middle" font-size="12" fill="currentColor">${w}</text></g>`).join('')+`<text x="160" y="150" text-anchor="middle" font-size="12" fill="currentColor">Our Dune tickets</text>`),
+   s:'We have seen the sequel to the film that runs 166 minutes.',
+   o:[['A','We have seen [DP the sequel [PP to [DP the film [CP that runs 166 minutes]]]]'],['I','We have seen [DP [DP the sequel [PP to the film]] [CP that runs 166 minutes]]']]},
+  {scene:svg(`<g transform="translate(40,18)"><rect width="80" height="96" rx="3" fill="#10201c"/><rect x="0" width="6" height="96" fill="#0a1512"/><path d="M20 30 l12 10 l12-14 l12 18" stroke="#5fe0bf" stroke-width="2" fill="none"/><text x="42" y="66" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5fe0bf" letter-spacing=".5">NEUROMANCER</text><text x="42" y="80" text-anchor="middle" font-size="7" fill="#9be9d4">W. Gibson</text><text x="40" y="120" text-anchor="middle" font-size="12" fill="currentColor">cyberpunk novel</text></g>
+   <g transform="translate(184,26)"><rect width="104" height="72" rx="8" fill="#2b2b33"/><rect x="7" y="7" width="90" height="52" rx="3" fill="#f3efe6"/><text x="52" y="29" text-anchor="middle" font-size="10" font-weight="700" fill="#222">THE</text><text x="52" y="43" text-anchor="middle" font-size="10" font-weight="700" fill="#222">REHEARSAL</text><path d="M40 72 l-10 14 M64 72 l10 14" stroke="#2b2b33" stroke-width="3"/><text x="52" y="112" text-anchor="middle" font-size="12" fill="currentColor">TV show, not cyberpunk</text></g>`),
+   s:'Pau and the linguist got hooked on cyberpunk novels and TV shows.',
+   o:[['S','Pau and the linguist got hooked on [DP [DP cyberpunk novels] and [DP TV shows]]'],['E','Pau and the linguist got hooked on [DP cyberpunk [NP novels and TV shows]]']]},
+  {scene:svg(`<rect x="8" y="8" width="140" height="112" rx="10" fill="#7d8cff" opacity=".16"/><rect x="172" y="8" width="140" height="112" rx="10" fill="#ffc94d" opacity=".22"/>
+   <g transform="translate(40,50)"><path d="M0 26 l26 -22 l26 22 v34 h-52z" fill="#b8ada2"/><rect x="20" y="40" width="12" height="20" fill="#6b4a32"/></g><path d="M96 24 h40 a6 6 0 0 1 6 6 v16 a6 6 0 0 1 -6 6 h-22 l-8 8 v-8 h-10 a6 6 0 0 1 -6 -6 v-16 a6 6 0 0 1 6 -6z" fill="#7d8cff" opacity=".6"/>${heart(116,30,.9)}
+   <g transform="translate(206,22)"><path d="M10 40 l24 -20 l24 20 v52 h-48z" fill="#e9e1d4" stroke="#8a7f72"/><path d="M34 0 v20 M27 7 h14" stroke="#8a7f72" stroke-width="3"/><path d="M26 92 v-18 a8 8 0 0 1 16 0 v18" fill="#6b4a32"/><circle cx="34" cy="50" r="7" fill="#ffc94d" opacity=".8"/></g>
+   <text x="272" y="44" font-size="18" fill="currentColor">♪</text><text x="286" y="62" font-size="14" fill="currentColor">♫</text><text x="190" y="50" font-size="15" fill="currentColor">♪</text>${heart(292,84,1.1)}
+   <text x="78" y="140" text-anchor="middle" font-size="12" fill="currentColor">At home: Pau says it.</text><text x="242" y="140" text-anchor="middle" font-size="12" fill="currentColor">After the gospel</text><text x="242" y="155" text-anchor="middle" font-size="12" fill="currentColor">at church: the kiss.</text>`),
+   s:'Pau said after the Christmas gospel he would kiss her.',
+   o:[['R','Pau [VP said [PP after the Christmas gospel] [CP he would kiss her]]'],['S','Pau said [CP [PP after the Christmas gospel] he would kiss her]']]}
  ],
  hints:['Each drawing fixes one reading. Ask what the PP, relative clause or adjective has to be a sister of to mean that.','Four letters. Something you might get today.'],
  enc:{salt:"UxfU0Eg0jy8vt8Gb9DzH3A==",iv:"KGXCee80i1FGpZul",ct:"z+nhHhDHd7wP3nK6rN7GBj96ILSY+i5G5D0UMjmFmxJfYuPtcf/IgDPWgeqD53XMebjKkyOEZGcym8n7ajCK2wGozi/cXvmJreUjkgXNCQQXd8ejImC+OjQnzuD7ZbqsGfdOLOhK9YTiXyvSBjWPvtNG7dy+80BXFwdY2qDMZ0BgSuBNYYM="}

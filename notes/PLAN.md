@@ -51,21 +51,32 @@ Two-word days and the finale: put the words in one `word` string and pass all sl
 
 Design rules: every answer is a word/number/short string (never a tree), so her framework choice doesn't matter. Wrong option letters must never spell a real word.
 
+## Personal details from Pau (use these in puzzles)
+
+- They watched both Dune films together (Dune 2021, 155 min; Dune: Part Two 2024, 166 min). Part Three comes out around Dec 18, 2026.
+- They went to church for a Christmas gospel service/concert together.
+- They watched *The Rehearsal* (Nathan Fielder's HBO show) together.
+- They both read *Neuromancer* (William Gibson).
+- She loves it when Pau gives her roses (`roses:true` works on both figures now).
+- Day 16 is used: all five above (roses item 1, Dune item 2, Neuromancer + The Rehearsal item 3, gospel item 4). Reuse them freely as callbacks, e.g. on Dec 31.
+
 ## Still needed from Pau
 
-- Personal details: names, places, inside jokes; her name/nickname for the invented language; flat rooms (Dec 23); a meaningful date (Dec 27); a voice recording (Dec 29).
+- Names/nicknames, places, more inside jokes; her name/nickname for the invented language; flat rooms (Dec 23); a meaningful date (Dec 27); a voice recording (Dec 29).
 - A cute line per day, 1–2 days ahead.
 
 ---
 
 ## Day 1 (Dec 16): attachment ambiguity: answer KISS
 
+Rewritten Dec 16 with their own memories (roses, Dune, Neuromancer, The Rehearsal, Christmas gospel). Same answer and same `enc`, so nothing she already solved changes.
+
 | # | Sentence | Drawing | Correct structure | Letter | Wrong letter |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Pau kissed the linguist with the glasses. | She has glasses (on her head) | PP inside the DP | K | G |
-| 2 | Pau texted the friend of the linguist who lives in Spain. | Friend is in Spain | Relative clause attaches high | I | A |
-| 3 | Pau bought old books and records. | Old books, new record | *old* scopes over *books* only | S | E |
-| 4 | Pau said on Sunday he would kiss her. | Said Monday, kiss Sunday | PP inside the embedded clause | S | R |
+| 1 | Pau surprised the linguist with roses. | Pau holds out the bouquet | PP on the VP (instrument) | K | G |
+| 2 | We have seen the sequel to the film that runs 166 minutes. | Tickets: Dune 155 min seen, Part Two 166 min seen, Part Three not yet | Relative clause attaches high (to *the sequel*) | I | A |
+| 3 | Pau and the linguist got hooked on cyberpunk novels and TV shows. | Neuromancer (cyberpunk) + The Rehearsal (not cyberpunk) | *cyberpunk* scopes over *novels* only | S | E |
+| 4 | Pau said after the Christmas gospel he would kiss her. | Said at home, kiss after the gospel at church | PP inside the embedded clause | S | R |
 
 Reveal line: "Low attachment, high attachment: I'm attached to you either way. (syntax joke)". Word: **stars**, slot 3.
 
@@ -75,10 +86,10 @@ Reveal line: "Low attachment, high attachment: I'm attached to you either way. (
 
 **Attachment.** A modifier (PP, relative clause, adjective) joins the structure at one spot and modifies whatever it attaches to (its sister in the tree). Same words, different attachment, different meaning = structural ambiguity.
 
-- **Item 1:** PP inside the DP *the linguist* → describes her. PP on the VP → describes the kissing (kissed using glasses).
-- **Item 2:** *who lives in Spain* attaches low (to *the linguist*) or high (to *the friend of the linguist*). English speakers lean low, Spanish speakers lean high. That's a real research topic.
-- **Item 3:** Scope. *old* combines with *books* only, or with *books and records* as a unit.
-- **Item 4:** *on Sunday* modifies *said* (high) or sits in the embedded clause (low).
+- **Item 1:** PP on the VP → *with roses* says how he surprised her (the instrument). PP inside the DP *the linguist* → she is the one holding roses.
+- **Item 2:** *that runs 166 minutes* attaches low (to *the film*: then the sequel to a 166-min film = Part Three, not seen yet) or high (to *the sequel to the film*: Part Two, 166 min, seen). The facts force high. English speakers lean low, Spanish speakers lean high. That's a real research topic.
+- **Item 3:** Scope. *cyberpunk* combines with *novels* only, or with *novels and TV shows* as a unit. The Rehearsal isn't cyberpunk, so narrow scope.
+- **Item 4:** *after the Christmas gospel* modifies *said* (high) or sits in the embedded clause (low). He said it at home, the kiss came after the gospel: low.
 
 **DP vs NP:** the brackets call *the linguist* a DP (determiner heads the phrase, the modern standard). Older textbooks say NP.
 

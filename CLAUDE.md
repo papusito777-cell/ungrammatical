@@ -35,7 +35,7 @@ notes/
 - Answer check: normalize input (lowercase, strip accents and punctuation), PBKDF2-SHA256 150k → AES-GCM decrypt of `enc`. Success = correct. Reveal JSON: `{line, word, slot}` or `{line, word: "two words", slots:[8,9]}`.
 - Progress is in localStorage key `ugwy`.
 - Date gating uses the Europe/Berlin date. `#preview-pau` on the URL opens every day plus the in-page Encrypt tool for that browser tab only.
-- Characters: `fig(x, PAU)` and `fig(x, HER)` in `days.js` are minimalist SVG figures drawn to resemble them. Her: long dark-brown hair, glasses pushed up on her head, grey sweater (`roses:true` adds a bouquet). Pau: messy wavy brown hair, short beard, grey-beige shirt. No earrings, no collar.
+- Characters: `fig(x, PAU)` and `fig(x, HER)` in `days.js` are minimalist SVG figures drawn to resemble them. Her: long dark-brown hair, glasses pushed up on her head, grey sweater. `roses:true` adds a bouquet to either figure (Pau holding it = he gives her roses). Pau: messy wavy brown hair, short beard, grey-beige shirt. No earrings, no collar.
 - Look: deep plum hero `#3b0f31`, mint accent `#5fe0bf`, rose `#ff7a9c`; fonts Young Serif (titles) and Atkinson Hyperlegible (body). Light and dark themes via `light-dark()`.
 
 ## Adding a day
