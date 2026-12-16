@@ -67,7 +67,7 @@ const DAYS = [
  [16,'','Attachment ambiguity'],[17,'','The Case of the Missing Glasses'],[18,'','Decipherment'],[19,'Weekend','Headlines'],
  [20,'Weekend','Un poco de español'],[21,'Solstice','Ellipsis'],[22,'','Islands'],[23,'','Treasure hunt'],
  [24,'Heiligabend','Syntax tree'],[25,'Christmas','Christmas crackers'],[26,"St. Stephen's",'Reconstruction'],[27,'Weekend','Semantics'],
- [28,'Inocentes','Hard mode'],[29,'','Spectrogram'],[30,'','A letter'],[31,'Silvester','12 grapes']
+ [28,'Inocentes','Hard mode'],[29,'','Oscillogram'],[30,'','A letter'],[31,'Silvester','12 grapes']
 ];
 const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 

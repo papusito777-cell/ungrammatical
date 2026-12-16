@@ -25,7 +25,7 @@ Slots are 0-based here (same as `tools/encrypt.mjs` and the site's Encrypt tool)
 | Sat Dec 26 | St. Stephen's | Reconstruction | that | 7 | To write |
 | Sun Dec 27 | Weekend | Semantic composition | to be | 14–15 | To write |
 | Mon Dec 28 | Inocentes | Hard mode (El Oráculo) | a | 16 | **Live** |
-| Tue Dec 29 | | Spectrogram | the | 2 | To write |
+| Tue Dec 29 | | Oscillogram | the | 2 | To write |
 | Wed Dec 30 | | Syntax typology | doubt | 12 | To write |
 | Thu Dec 31 | Silvester | 12 grapes finale | but never doubt I love | 18–22 | To write |
 
@@ -61,7 +61,7 @@ The invented language **Sandish** (desert-language flavour, nod to Dune; our own
 | **Sat 26** · St. Stephen's | "Proto-Us": a family tree of three daughter languages (Leipzig-ish, Spanish-ish, Sandish) | Comparative method: regular sound correspondences | The reconstructed proto-word is **their private word / inside joke** | the proto-word | An inside word or phrase | Medium |
 | **Sun 27** · Semantics | A recipe card of denotations; compose step by step | Lambda calculus, type-driven composition | ⟦our first date⟧ evaluates to the date. Joke: ⟦to be⟧ = λP.P, so Hamlet worried for nothing (today reveals "to be") | the date | **The date that matters** | Medium |
 | **Mon 28** · Hard mode | **El Oráculo de Leipzig**: three absurd "expert trials" (all accepted), then the oracle asks *Dime lo que quieres de verdad* | Her favourite saying; tautology, Grice's maxim of quantity, snowclones | The oracle echoes her own wish back (*Te diré lo que quieres de verdad: «…»*), then ¡INOCENTE! | **inocente** | done | Built |
-| **Tue 29** · Spectrogram | A spectrogram of his voice saying a short phrase | Acoustic phonetics: formants, fricatives, stops | She reads his words off the picture; when she solves it, **the audio plays** | the phrase | **A voice recording** (any phone memo; I make the spectrogram) | Low once recorded |
+| **Tue 29** · Oscillogram | The **waveform** of his voice saying a short phrase (she prefers oscillograms to spectrograms) | Reading a waveform: amplitude peaks = syllables, flat silence = stop closures, sharp spikes = bursts, fuzzy noise = fricatives like *s*, *f*, *ch* | She matches the waveform to one of four phrases by its shape; when she picks right, **his voice plays** | the phrase | **A voice memo of one of the four phrases** (I make the oscillogram) | Low once recorded |
 | **Wed 30** · A letter | A letter from Chani entirely in Sandish, now with V2, ergative case and wh-in-situ | Syntax typology, the whole language | Translating it reveals a question for her; she answers in Sandish | her answer, in Sandish | **The question** (e.g. New Year's plans; Pau decides how big) | Medium |
 | **Thu 31** · Silvester | Twelve grapes, one per chime (Spanish New Year), each a 30-second callback to an earlier day | Everything | The last five words land: *but never doubt I love*. Then a final message from him | the full line | **A final message** | Medium |
 
@@ -83,7 +83,20 @@ Question: Old Sandish *gopalin*, "small fierce desert creature (affectionate)". 
 
 Aha: the rule order is invisible in most words and decides everything in one, and the answer is his pet name for her.
 
-**Inputs from Pau, in deadline order:** rooms + hidden gift (Dec 22) · Christmas Eve message (Dec 23) · inside word (Dec 25) · the date (Dec 26) · voice recording (Dec 28) · the Dec 30 question (Dec 29) · final message (Dec 30) · a cute line per day, a day ahead.
+### Dec 29 design: oscillogram (she prefers them to spectrograms)
+
+Words can't be read off a waveform the way they can off a spectrogram, so it's a matching puzzle: four candidate phrases, one waveform, and she uses the cues to pick the one that fits. The four phrases have clearly different shapes:
+
+| Phrase | Syllables | Waveform cues |
+| --- | --- | --- |
+| Te echo de menos | 6 | affricate noise (*ch*) mid-phrase, *s* noise at the end |
+| Te quiero, goblin | 5 | four stop closures (silent gaps + bursts: t, k, g, b), no fricative noise |
+| Feliz año nuevo | 6 | *f* noise at the start, *z* (θ) noise in the middle |
+| Ven a casa | 4 | one *k* closure, *s* noise near the end |
+
+Pau records whichever phrase is his real message (a phone voice memo is fine). Claude makes the oscillogram from it (and checks the cues are visible). When she picks right, the recording plays.
+
+**Inputs from Pau, in deadline order:** rooms + hidden gift (Dec 22) · Christmas Eve message (Dec 23) · inside word (Dec 25) · the date (Dec 26) · voice memo of one of the four Dec 29 phrases (Dec 28) · the Dec 30 question (Dec 29) · final message (Dec 30) · a cute line per day, a day ahead.
 
 Answers stay word/number/short-string; wrong options never spell a word.
 
