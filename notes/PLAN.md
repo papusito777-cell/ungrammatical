@@ -37,7 +37,7 @@ Day 1's worksheet-style draft of Day 2 felt like homework; *The Case of the Miss
 
 1. **Story first, linguistics as the tool.** Every day has a frame (a mystery, a message, a map, a hunt). She uses her knowledge to *do* something, never to pass a test.
 2. **One aha per day.** A twist where the obvious reading is wrong, or a reveal that recontextualizes everything. No item lists for their own sake; max ~7 steps.
-3. **A real payoff where possible:** an invitation, a hidden gift, his voice. Things that leave the screen.
+3. **A real payoff where possible:** an invitation, his voice, a promise for when they meet. **Everything must be digital: Pau is away and they won't see each other until next year (said Dec 16). No hidden gifts, nothing on the kitchen table, nothing she has to find in the flat.** A drawing can go in the reveal with `tools/encrypt.mjs --art file.html` (see the Dec 19 rose).
 4. **Personal callbacks:** roses, Dune, Neuromancer, The Rehearsal, the gospel concert, glasses on her head, the Spanish lover boy, Leipzig and Spain.
 5. **Robust judgments only.** Never make a contested judgment (promise-control, wh-islands, logophors) a key step. She'd argue with the key instead of enjoying it.
 6. **Short.** Weekdays 10–15 min, weekends up to 25, holidays (24, 25, 31) 5–10 because she'll be busy and it should feel like a treat.
@@ -55,7 +55,7 @@ The invented language **Sandish** (desert-language flavour, nod to Dune; our own
 | **Sun 20** · Un poco de español | Sunday break, no syntax: six easy questions, each answered with a Spanish word (multiple choice) | none on purpose: a breather | First letters spell his pet name for her | **goblin** | done | Low |
 | **Mon 21** · Solstice | The shortest day gets the shortest puzzle: one sentence. | VP ellipsis, strict vs sloppy | "I love my girlfriend more than Paul Atreides does." The sloppy reading (Paul loves *his* girlfriend) gives the answer; "the sun returns tomorrow" | Chani | nothing | Very low |
 | **Tue 22** · Islands | She's shipwrecked on a map of syntactic islands; each wh-question is an escape attempt | Islands: only robust ones (complex NP, adjunct, coordinate structure, subject) | Successful escapes trace a route off the map | letters along the route | nothing | Medium |
-| **Wed 23** · Treasure hunt | "Every gift is hidden in some room." Plus three clues. | Quantifier scope: two readings, clues rule one out | **A real gift hidden in the flat**; the answer is the room, and she goes to find it | the room | **Rooms of the flat + hide a small gift** | Low |
+| **Wed 23** · Treasure hunt | "Every gift is hidden in some room." Plus three clues. | Quantifier scope: two readings, clues rule one out | **NEEDS A NEW PLAN: no physical gift, Pau is away (see rule 3).** Was: a real gift hidden in the flat; the answer is the room, and she goes to find it | the room | **Rooms of the flat + hide a small gift** | Low |
 | **Thu 24** · Heiligabend | Decorate the tree: the Christmas tree *is* a syntax tree; ornaments are words with features | Feature checking / Merge, simplified to tap-to-place | Only one decoration "converges"; the finished tree reads as a Christmas Eve message (gospel callback) | the message's key word | The message (short) | High: tap-to-place UI |
 | **Fri 25** · Christmas | Three Christmas crackers, each with a one-minute linguistics riddle and a bad joke | Light mix: a pun, an ambiguity, a minimal pair | Pure treat, 5 minutes | the three answers' first letters | nothing | Low |
 | **Sat 26** · St. Stephen's | "Proto-Us": a family tree of three daughter languages (Leipzig-ish, Spanish-ish, Sandish) | Comparative method: regular sound correspondences | The reconstructed proto-word is **their private word / inside joke** | the proto-word | An inside word or phrase | Medium |
@@ -223,9 +223,9 @@ A newspaper front page ("Price: one kiss"). Five garden-path sentences; she taps
 | 4 | The Spanish train the Germans to queue. | the Germans | E | W, P |
 | 5 | Since the linguist always reads a novel lasts a day. | lasts | S | J, Z |
 
-No other combination spells a word (checked, plurals included). Reveal: "Some sentences make you go back and read them again. You're my favourite one. Now go look on the kitchen table." Word: **thou**, slot 1.
+No other combination spells a word (checked, plurals included). Reveal: "Some sentences make you go back and read them again. You're my favourite one. Here's a rose until I can bring you real ones." plus a drawn, blooming rose (tools/art/rose.html, encrypted with the reveal via `--art`). Word: **thou**, slot 1.
 
-**Pau: real roses on the kitchen table on Saturday Dec 19.**
+(Changed Dec 16: no real roses, Pau is away. The rose is digital, in the reveal.)
 
 ### Lesson for Pau: garden paths
 

@@ -1,6 +1,7 @@
 // Encrypts a day's reveal with its answer, in the same format site/app.js decrypts.
 // Usage: node tools/encrypt.mjs --answer "kiss" --line "Your cute line" --word "stars" --slot 3
 // Prints:  enc:{salt:"…",iv:"…",ct:"…"}   → paste into that day's PUZZLES entry in site/days.js
+// Optional: --art file.html adds a drawing (html/svg) that shows under the reveal; it's encrypted too, so nothing shows in the source.
 // Slot is 0-based (slot 0 = first word of the hidden sentence). Two words: --word "the sun" --slot 8,9. Needs Node 19+.
 
 const args = Object.fromEntries(
@@ -22,6 +23,7 @@ const key = await subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 150000, h
   { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
 const sl = String(args.slot).split(',').map(Number);
 const rec = { line: args.line, word: args.word, ...(sl.length > 1 ? { slots: sl } : { slot: sl[0] }) };
+if (args.art) rec.art = (await import('node:fs')).readFileSync(args.art, 'utf8').replace(/\n/g, '');
 const pt = new TextEncoder().encode(JSON.stringify(rec));
 const ct = await subtle.encrypt({ name: 'AES-GCM', iv }, key, pt);
 const b64 = a => Buffer.from(a).toString('base64');

@@ -34,7 +34,8 @@ async function tryOpen(ans,enc){
  try{const k=await key(ans,b64(enc.salt));const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(enc.iv)},k,b64(enc.ct));return JSON.parse(new TextDecoder().decode(pt))}catch{return null}
 }
 
-function revealHTML(r){return `<div class="reveal"><div class="big">${esc(r.line)}</div><p style="margin:10px 0 0">New for the sentence: <b style="color:var(--mint)">${esc(r.word)}</b></p></div>`}
+// r.art: optional drawing (authored html/svg, stored encrypted with the reveal).
+function revealHTML(r){return `<div class="reveal"><div class="big">${esc(r.line)}</div>${r.art||''}<p style="margin:10px 0 0">New for the sentence: <b style="color:var(--mint)">${esc(r.word)}</b></p></div>`}
 
 // Renders one day. A day with an entry in PUZZLES is playable; otherwise its MOCK placeholder shows.
 // Puzzle fields: intro (html), items? [{scene, s, o:[[letter, text]]}], body? (html), hints [..], hintHours? [6,12], wrong? (msg), enc {salt,iv,ct}
