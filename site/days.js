@@ -145,7 +145,11 @@ PUZZLES[19] = {
  intro:`<div style="border-top:4px double var(--ink);border-bottom:4px double var(--ink);padding:10px 0;text-align:center;margin-bottom:6px">
 <div style="font-family:'Young Serif',serif;font-size:clamp(26px,7vw,38px);line-height:1.05">The Leipzig Ambiguous Times</div>
 <div style="font-size:13px;color:var(--mute);margin-top:4px">Weekend edition · Price: one kiss · All the news that’s fit to reparse</div></div>
-<p>Our readers keep tripping over this week’s top stories. For each one, tap the word where <b>you</b> had to stop and read it again. Your five letters spell something she likes.</p>`,
+<p>Our readers keep tripping over this week’s top stories. For each one, tap the word where <b>you</b> had to stop and read it again. Your five letters spell something she likes.</p>
+<div style="border:1px dashed var(--mute);border-radius:12px;padding:10px 14px;margin:10px 0 4px">
+<p style="margin:0 0 6px;font-size:13px;color:var(--mute)"><b>Example</b> (from the archive, 1970)</p>
+<p class="sent" style="font-size:20px;margin:0 0 6px">The horse raced past the barn <u>fell</u>.</p>
+<p style="margin:0;font-size:14px">You read <i>the horse raced past the barn</i> as a whole sentence, and then <i>fell</i> doesn’t fit anywhere. So you’d tap <b>fell</b>. (It means: the horse <i>that was</i> raced past the barn fell.)</p></div>`,
  items:[
   {s:'While the lover boy cooked the paella burned.', o:[['K','cooked'],['Y','paella'],['R','burned']]},
   {s:'The linguist sent the roses blushed.', o:[['Y','sent'],['H','roses'],['O','blushed']]},

@@ -264,7 +264,7 @@ Reveal line (Pau's, Dec 16): "Ahmad as my witness, on the first moon I will see 
 
 ## Day 4 (Dec 19): The Leipzig Ambiguous Times: answer ROSES
 
-A newspaper front page ("Price: one kiss"). Five garden-path sentences; she taps the word where she had to start over.
+A newspaper front page ("Price: one kiss"). Five garden-path sentences; she taps the word where she had to start over. A worked example sits under the instructions (Pau found it confusing, Dec 18): *The horse raced past the barn fell* → tap *fell* (Bever 1970).
 
 | # | Sentence | Break word | Letter | Wrong |
 | --- | --- | --- | --- | --- |
