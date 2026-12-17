@@ -277,12 +277,16 @@ PUZZLES[24] = {
 // Day 21: Solstice. The shortest puzzle: one sentence, strict vs sloppy ellipsis. Key in notes/PLAN.md.
 PUZZLES[21] = {
  wrong:'Not that one. Which reading wouldn’t start a duel?',
- intro:`The shortest day of the year gets the shortest puzzle. Two sentences, and each one means two things: one happy, one not.`,
+ intro:`The shortest day of the year gets the shortest puzzle: three one-liners, and each one means two things. One happy, one not.`,
  body:`${svg(`<rect x="0" y="112" width="320" height="48" fill="#4a7bd0" opacity=".28"/><path d="M40 112 a34 34 0 0 1 68 0z" fill="#ffc94d" opacity=".9"/><line x1="0" y1="112" x2="320" y2="112" stroke="currentColor" stroke-opacity=".3"/><rect x="236" y="104" width="84" height="5" fill="currentColor" opacity=".45"/><line x1="282" y1="104" x2="282" y2="78" stroke="currentColor" stroke-opacity=".55" stroke-width="2"/><circle cx="282" cy="76" r="14" fill="#3dff8a" opacity=".18"/><circle cx="282" cy="76" r="4.5" fill="#3dff8a"/><path d="M282 112 l-6 40 h12z" fill="#3dff8a" opacity=".18"/>`+fig(120,PAU)+fig(214,HER))}
-<p style="margin:14px 0 4px;color:var(--mute);font-size:14px"><b>Warm-up</b></p>
+<p style="margin:14px 0 4px;color:var(--mute);font-size:14px"><b>Warm-up 1</b></p>
 <p class="sent" style="font-size:22px;margin:0 0 8px">The linguist thinks she’s beautiful, and so does the Spanish lover boy.</p>
 <details style="margin:0 0 6px"><summary style="cursor:pointer;color:var(--mute)">Found both readings? Check here</summary>
 <p style="margin:8px 0 0">😍 <b>Happy:</b> he thinks <i>she</i> is beautiful. (He does. Very much.)<br>🙄 <b>Not so happy:</b> he thinks <i>he</i> is beautiful. A Spanish lover boy who loves himself.</p></details>
+<p style="margin:18px 0 4px;color:var(--mute);font-size:14px"><b>Warm-up 2</b></p>
+<p class="sent" style="font-size:22px;margin:0 0 8px">The linguist wants to kiss a Spanish guy.</p>
+<details style="margin:0 0 6px"><summary style="cursor:pointer;color:var(--mute)">Found both readings? Check here</summary>
+<p style="margin:8px 0 0">😍 <b>Happy</b> (<i>de re</i>): there is one particular Spanish guy she wants to kiss. Hi.<br>🙄 <b>Not so happy</b> (<i>de dicto</i>): she wants a Spanish-guy kiss, and any Spanish guy would do.</p></details>
 <p style="margin:18px 0 4px;color:var(--mute);font-size:14px"><b>The puzzle</b></p>
 <p class="sent" style="font-size:24px;margin:0 0 10px">I love my girl more than Gatsby does.</p>
 <p>The sentence has two readings. In one, Gatsby and I are rivals. In the other, everyone is happy.</p>

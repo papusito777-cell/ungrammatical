@@ -365,6 +365,8 @@ Solstice. Two short sentences, under a drawing of the two of them by the water a
 
 Warm-up first (Pau asked for a second happy/unhappy sentence, Dec 17): "The linguist thinks she's beautiful, and so does the Spanish lover boy." Strict = he thinks *she* is beautiful (happy); sloppy = he thinks *he* is beautiful (vain). The two readings are behind a tap-to-open "Check here", no answer needed.
 
+Warm-up 2 (Pau asked for a small de re / de dicto item, Dec 17): "The linguist wants to kiss a Spanish guy." De re = one particular Spanish guy (him) → happy; de dicto = any Spanish guy would do → not so happy. Same tap-to-open format.
+
 Then the puzzle. Two readings: in one they're rivals, in the other everyone is happy. Question: in the happy reading, who does Gatsby love? → **Daisy**. Hint 2: "Look across the bay: a green light at the end of her dock."
 
 - **Strict reading:** Gatsby loves *my* girl (her) → rivals.
@@ -385,6 +387,10 @@ When the missing phrase contains a pronoun like *my* or *his*, it can be rebuilt
 
 Linguists have argued for decades about how the silent part is represented (deleted syntax, or rebuilt meaning), and strict vs sloppy readings are the classic evidence.
 
+
+### Lesson for Pau: de re vs de dicto (warm-up 2)
+
+Verbs like *want*, *believe* or *look for* create a little "mental world". An indefinite like *a Spanish guy* can be read **outside** it (*de re*, "about the thing"): there's a real, specific guy, and she wants to kiss him. Or **inside** it (*de dicto*, "about the description"): what she wants is a kiss from someone fitting the description *Spanish guy*, whoever that is. Classic example: *John wants to marry a Norwegian* (Quine; Montague).
 ---
 
 ## Day 7 (Dec 22): shipwrecked on syntactic islands: answer HOME
