@@ -63,7 +63,7 @@ The invented language **Sandish** (desert-language flavour, nod to Dune; our own
 | **Mon 28** · Hard mode | **El Oráculo de Leipzig**: three absurd "expert trials" (all accepted), then the oracle asks *Dime lo que quieres de verdad* | Her favourite saying; tautology, Grice's maxim of quantity, snowclones | The oracle echoes her own wish back (*Te diré lo que quieres de verdad: «…»*), then ¡INOCENTE! | **inocente** | done | Built |
 | **Tue 29** · Oscillogram | The **waveform** of his voice saying a short phrase (she prefers oscillograms to spectrograms) | Reading a waveform: amplitude peaks = syllables, flat silence = stop closures, sharp spikes = bursts, fuzzy noise = fricatives like *s*, *f*, *ch* | She matches the waveform to one of four phrases by its shape; when she picks right, **his voice plays** | the phrase | **A voice memo of one of the four phrases** (I make the oscillogram) | Low once recorded |
 | **Wed 30** · A letter | A letter from Chani entirely in Sandish, now with V2, ergative case and wh-in-situ | Syntax typology, the whole language | Translating it reveals a question for her; she answers in Sandish | her answer, in Sandish | **The question** (e.g. New Year's plans; Pau decides how big) | Medium |
-| **Thu 31** · Silvester | Twelve grapes, one per chime (Spanish New Year), each a 30-second callback to an earlier day | Everything | The last five words land: *but never doubt I love*. Then a final message from him | the full line | **A final message** | Medium |
+| **Thu 31** · Silvester | Twelve grapes (Spanish New Year), one per chime: 30-second callbacks to earlier days; each grape gives one letter → **HAPPYNEWYEAR** (12 letters) | Everything | Grapes during the day; the finale waits for **midnight** with a live countdown (fits Dec 30's "Will you call me at midnight?"). At 00:00: fireworks over a night sky, each burst drops one word of the Hamlet line into its slot, the already-collected words light up first; then **Pau's video**: he says the last words himself (*but never doubt I love*), subtitles appear word by word, and the sentence completes in his voice | **happynewyear** | **A short selfie video from Pau** (30–60 s, ends with "but never doubt I love") | High |
 
 ### Spare design (was Dec 20): rule ordering in Sandish
 
@@ -116,7 +116,16 @@ Pau records whichever phrase is his real message (a phone voice memo is fine). C
 - The finished structure is **Pau's question to her**. Default proposal, digital since he's away: "Will you call me at midnight?" (first call of the year). Auto-checked like Dec 24, so no solution is stored in the code.
 - Needs from Pau: the question (a short yes/no question with *will/would/can*).
 
-**Inputs from Pau, in deadline order:** rooms + hidden gift (Dec 22) · Christmas Eve message (Dec 23) · inside word (Dec 25) · the date (Dec 26) · voice memo of one of the four Dec 29 phrases (Dec 28) · the Dec 30 question (Dec 29) · final message (Dec 30) · a cute line per day, a day ahead.
+### Dec 31 design: the finale (proposed Dec 17)
+
+- **Grapes:** twelve 30-second callbacks, one per chime, each giving one letter of HAPPYNEWYEAR. Typing it is the day's answer.
+- **Midnight gate:** before 00:00 Jan 1 (Berlin), solving shows a live countdown ("The year ends in 2:14:07"). At midnight, or straight away if it's later, the finale runs.
+- **Fireworks:** canvas night sky over the plum header. Each firework bursts into one word of the Hamlet line; words she collected light up in place first, then the last five arrive as the biggest bursts. Reduced-motion users get a calm fade instead.
+- **The video:** Pau's selfie video plays last, with subtitles built word by word. Ideally he ends with *"but never doubt I love"*, so the sentence completes in his voice.
+- **Privacy:** the video file is **encrypted with the answer** (AES-GCM, same key derivation as `enc`) and stored as an opaque `.bin` in `site/`. It only becomes playable in her browser after she solves the day, so nothing is visible by guessing a URL. Target under about 15 MB (720p H.264); Claude compresses it.
+- **Needs from Pau:** the video (vertical selfie, quiet room, 30–60 s), by Dec 29.
+
+**Inputs from Pau, in deadline order:** rooms + hidden gift (Dec 22) · Christmas Eve message (Dec 23) · inside word (Dec 25) · the date (Dec 26) · voice memo of one of the four Dec 29 phrases (Dec 28) · the Dec 30 question (Dec 29) · finale selfie video, 30–60 s (Dec 29) · a cute line per day, a day ahead.
 
 Answers stay word/number/short-string; wrong options never spell a word.
 
