@@ -108,6 +108,11 @@ Answers stay word/number/short-string; wrong options never spell a word.
 - They watched *The Rehearsal* (Nathan Fielder's HBO show) together.
 - They both read *Neuromancer* (William Gibson).
 - She loves it when Pau gives her roses (`roses:true` works on both figures now).
+- Pau calls her **goblin** sometimes (used on Dec 20).
+- Her favourite saying: *"Dime lo que quieres de verdad, te diré lo que quieres de verdad"* (used on Dec 28).
+- She **prefers oscillograms to spectrograms** (Dec 29 is now an oscillogram).
+- She likes **Minimalism** (the Minimalist Program in syntax, per Pau Dec 17). Lean on Merge, features and Agree where a day uses syntax, and don't call it outdated in jokes.
+- Pau's topic wishes (Dec 17): a **morphology** day, a **simple semantics** day, something with **set theory**. Proposed: Dec 26 Spanish diminutives (*-ito / -cito / -ecito*, answer *solecito*), Dec 27 "Venn of Us" (quantifiers as set relations; items dragged into 3 circles; her in the centre; fake-rose privative-adjective clue). Waiting for Pau's OK and the date that matters to them.
 - Day 16 uses roses (item 1), Dune (item 2), Neuromancer + The Rehearsal (item 3). The Christmas gospel is NOT used yet: Pau wants Day 16 item 4 kept as the original Sunday/Monday kiss. Gospel is free for a later day (Dec 24/25 fit). Reuse the rest as callbacks, e.g. on Dec 31.
 
 ## Still needed from Pau
