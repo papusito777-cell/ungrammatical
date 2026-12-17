@@ -65,8 +65,8 @@ PUZZLES[16] = {
 // [day, badge, puzzle type]
 const DAYS = [
  [16,'','Attachment ambiguity'],[17,'','The Case of the Missing Glasses'],[18,'','Decipherment'],[19,'Weekend','Headlines'],
- [20,'Weekend','Un poco de español'],[21,'Solstice','Ellipsis'],[22,'','Islands'],[23,'','Treasure hunt'],
- [24,'Heiligabend','Syntax tree'],[25,'Christmas','Christmas crackers'],[26,"St. Stephen's",'Little words'],[27,'Weekend','Sets'],
+ [20,'Weekend','Un poco de español'],[21,'Solstice','Ellipsis'],[22,'','Islands'],[23,'','The mobile'],
+ [24,'Heiligabend','Syntax tree'],[25,'Christmas','The present'],[26,"St. Stephen's",'Little words'],[27,'Weekend','Sets'],
  [28,'Inocentes','Hard mode'],[29,'','Oscillogram'],[30,'','Merge'],[31,'Silvester','12 grapes']
 ];
 const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -308,4 +308,125 @@ PUZZLES[22] = {
  ],
  hints:['An island is a phrase nothing can be moved out of: a clause inside a noun (<i>the claim that…</i>), a <i>because</i> clause, one half of an <i>and</i>, a subject.','Four letters. Where the boats are going.'],
  enc:{salt:"1M82EIPxVP8V81QTxOhRLQ==",iv:"XK2rjvLGSILN31ZK",ct:"aKLz1utfos3kw9Ki7kWTiGSFkTtFIOTzvqLnPn0vUoLECKjcexELTrb4IoAFlNu94bDkk+G82xQD+RC4ioU7IiD06oMd0PdcVVaNt+48Sj2RKiRrq1KysV4yVoQFKYnBkTT3IIYavgy9TWIQC50XLehVF0d8l/d731S6h8dKhPTsRQ=="}
+};
+
+// Quiet answer check for interactive days: same normalisation and key derivation as app.js, no UI.
+async function quietCheck(ans, enc){
+ try{
+  const nm=ans.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+  const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(nm),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(enc.salt),iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  await crypto.subtle.decrypt({name:'AES-GCM',iv:b(enc.iv)},k,b(enc.ct));return true;
+ }catch{return false}
+}
+
+// Day 23: The Mobile. Merge builds sets without order; she flips rods until it reads as English.
+// The tree is stored in its scrambled starting orientation; the solution (which rods to flip) is not stored. Key in notes/PLAN.md.
+PUZZLES[23] = {
+ wrong:'Not yet: that’s not how anyone would say it.',
+ intro:`In Minimalism, Merge builds <b>sets</b>, not sequences: {a, b} has no left and right. Word order only appears when the sentence is spoken. So a sentence is really a mobile, and what we hear is the view from the front.`,
+ body:`<div id="mb" style="position:relative;height:400px;border-radius:14px;background:radial-gradient(ellipse at 50% 0%,#5a1d4c,#2a0b23 70%);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none"></div>
+<p style="margin:10px 0 2px"><b>Reads:</b> <span id="mbRead" class="mono"></span></p>
+<p style="margin:0;color:var(--mute);font-size:14px">Tap a <b>{ }</b> knob to flip that rod and everything under it. Drag to turn the whole mobile. When it reads as a normal English sentence, it will know.</p>
+<p id="mbMsg" class="hint" style="min-height:1.4em"></p>`,
+ hints:['Work from the bottom up: inside each little phrase, which word comes first in English?','The mobile says, in English, what the Sandish message said on Dec 18.'],
+ onShow(v, done){
+  const T=['I',[[['watch',[['story','third'],'the']],['you','with']],'will']];
+  const host=v.querySelector('#mb'), readEl=v.querySelector('#mbRead'), msg=v.querySelector('#mbMsg');
+  const nodes=[]; let leafI=0; const SP=46, H=46;
+  function lay(n,d){const o={n,d,leaf:typeof n==='string',id:nodes.length};nodes.push(o);
+   if(o.leaf){o.x=leafI++*SP;o.lo=o.hi=o.x}else{o.k=[lay(n[0],d+1),lay(n[1],d+1)];o.lo=o.k[0].lo;o.hi=o.k[1].hi;o.x=(o.lo+o.hi)/2}return o}
+  const R=lay(T,0); const off=-(R.lo+R.hi)/2;
+  const flip={}; nodes.forEach(o=>{if(!o.leaf)flip[o.id]=0});
+  try{const s=JSON.parse(localStorage.getItem('ugwy')||'{}')[23];if(done&&s&&s.flips)Object.assign(flip,s.flips)}catch{}
+  let theta=0, solved=!!done;
+  const css=`.mb-n{position:absolute;left:0;top:0;transform-style:preserve-3d;transform-origin:0 0;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.mb-str{position:absolute;left:-1px;width:2px;background:#f6e7b0;opacity:.7}
+.mb-bar{position:absolute;top:-2px;height:4px;border-radius:2px;background:#ffd34d}
+.mb-k{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;border:0;background:#5fe0bf;color:#3b0f31;font:700 12px 'Noto Sans Mono',monospace;cursor:pointer;padding:0}
+.mb-k:focus-visible{outline:3px solid #fff}
+.mb-card{position:absolute;left:-22px;top:0;width:44px;height:28px;transform-style:preserve-3d}
+.mb-card div{position:absolute;inset:0;display:grid;place-items:center;border-radius:7px;background:#fbf7fa;color:#3b0f31;font:700 12px 'Atkinson Hyperlegible',sans-serif;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.mb-card .b{transform:rotateY(180deg)}
+.mb-root{position:absolute;left:50%;top:0;transform-style:preserve-3d;transition:transform 2.4s ease-in-out}
+#mb{perspective:900px}
+@keyframes mbsway{from{transform:rotateY(-5deg)}to{transform:rotateY(5deg)}}
+.mb-sway{position:absolute;inset:0;transform-style:preserve-3d;animation:mbsway 4s ease-in-out infinite alternate}`;
+  host.innerHTML=`<style>${css}</style><div class="mb-sway"><div class="mb-root" id="mbRoot"></div></div>`;
+  const root=host.querySelector('#mbRoot');
+  const els={};
+  function mk(o,parentX,isRoot){
+   const e=document.createElement('div');e.className='mb-n';els[o.id]=e;
+   const relX=isRoot?0:o.x-parentX, relY=isRoot?28:H;
+   e.dataset.rx=relX;e.dataset.ry=relY;
+   const s=document.createElement('div');s.className='mb-str';s.style.top=(-relY)+'px';s.style.height=relY+'px';e.appendChild(s);
+   if(o.leaf){const c=document.createElement('div');c.className='mb-card';c.innerHTML=`<div class="f">${o.n}</div><div class="b">${o.n}</div>`;e.appendChild(c)}
+   else{const a=o.k[0].x-o.x,b=o.k[1].x-o.x;const bar=document.createElement('div');bar.className='mb-bar';bar.style.left=a+'px';bar.style.width=(b-a)+'px';e.appendChild(bar);
+    o.k.forEach(k=>e.appendChild(mk(k,o.x,false)));
+    const kn=document.createElement('button');kn.type='button';kn.className='mb-k';kn.textContent='{ }';kn.setAttribute('aria-label','Flip this rod');
+    kn.onclick=ev=>{ev.stopPropagation();if(solved)return;flip[o.id]^=1;place();read();check()};e.appendChild(kn)}
+   return e}
+  const top=mk(R,0,true); root.appendChild(top);
+  function place(){nodes.forEach(o=>{const e=els[o.id];if(!e)return;const f=o.leaf?0:flip[o.id];e.style.transform=`translate3d(${e.dataset.rx}px,${e.dataset.ry}px,0) rotateY(${f*180}deg)`})}
+  function lin(o,p){if(o.leaf)return[o.n];const q=p^flip[o.id];const k=q?[o.k[1],o.k[0]]:o.k;return lin(k[0],q).concat(lin(k[1],q))}
+  function read(){readEl.textContent=lin(R,0).join(' ')}
+  function fit(){const w=host.clientWidth||340;const sc=Math.min(1,(w-48)/((R.hi-R.lo)+SP));root.style.transform=`scale(${sc}) rotateY(${theta}deg)`;root.dataset.sc=sc}
+  let tmr=null;
+  function check(){clearTimeout(tmr);tmr=setTimeout(async()=>{const s=lin(R,0).join(' ');const ok=await quietCheck(s,PUZZLES[23].enc);if(!ok||solved)return;solved=true;
+   msg.textContent='It reads. Now watch it from behind…';const a=v.querySelector('#a');a.value=s;
+   const rv=v.querySelector('#rv');new MutationObserver((m,obs)=>{if(rv.querySelector('.reveal')){obs.disconnect();
+    try{const st=JSON.parse(localStorage.getItem('ugwy')||'{}');if(st[23]){st[23].flips={...flip};localStorage.setItem('ugwy',JSON.stringify(st))}}catch{}}}).observe(rv,{childList:true});
+   v.querySelector('#f').requestSubmit();
+   setTimeout(()=>{theta=180;fit();setTimeout(()=>{msg.innerHTML=`From behind, every rod is mirrored: <span class="mono">${lin(R,0).slice().reverse().join(' ')}</span>. That’s Sandish word order from Dec 18 (<i>sarid dum · kissa thalin ra · sanazm</i>). Sandish was English seen from behind all along: same structure, every head on the other side.`},2500)},900)},350)}
+  // drag to turn
+  let dx0=null,th0=0;
+  host.addEventListener('pointerdown',e=>{if(e.target.closest('.mb-k'))return;dx0=e.clientX;th0=theta;root.style.transition='none';host.setPointerCapture(e.pointerId);host.style.cursor='grabbing'});
+  host.addEventListener('pointermove',e=>{if(dx0==null)return;theta=th0+(e.clientX-dx0)*.6;fit()});
+  const end=()=>{if(dx0==null)return;dx0=null;root.style.transition='';host.style.cursor='grab'};
+  host.addEventListener('pointerup',end);host.addEventListener('pointercancel',end);
+  addEventListener('resize',fit);
+  place();read();fit();
+  if(done){msg.textContent='Solved. Drag it round to see the Sandish side.'}
+ },
+ enc:{salt:"zcPPebK9VrzqdvOILnMgwQ==",iv:"IgLpd6p5WzRYtGjH",ct:"ffcLsefXPTKnJmdeM9vnSPZmBifjsrDTDxH6qIP3tweXirRG6GSMyxcqpqhm695zBDuWwH9c+3eOJslYT1299VJnyOfr+WEW1NbO6oU/mbL48uSZBy2d80uhebsvpqgrTX5cdqiGvRRjLv3RS3xXX5D/EEyA6wqqUqRQZDXvEfvavuL07r/kdqlesMJY7f7uI94vQrUtsDjNZdYzvm7YRN5bKoNsiXNb+iT9s0826UorQp7kdiRKWe5qDOFZYlo5YZDHg0OFxs0RfNFpwhr0tSC85NM="}
+};
+
+// Day 25: Christmas. The Present: a 3D gift box with one word per side in phonetic transcription (his accent). Key in notes/PLAN.md.
+PUZZLES[25] = {
+ wrong:'Not quite. Read it the way he’d say it.',
+ intro:`Feliz Navidad. There’s a present under the tree. Each side has one word on it, in phonetic transcription, in a certain Spanish lover boy’s accent. Turn it, read all six in order, and type what he’s saying in plain English.`,
+ body:`<div id="gx" style="position:relative;height:300px;border-radius:14px;background:radial-gradient(ellipse at 50% 30%,#3d1a37,#1c0b18 75%);perspective:800px;touch-action:none;cursor:grab;user-select:none;overflow:hidden"></div>
+<div style="display:flex;gap:8px;justify-content:center;margin-top:10px">${['←','↑','↓','→'].map(a=>`<button type="button" class="chip" data-gx="${a}" style="min-width:44px;min-height:44px;cursor:pointer">${a}</button>`).join('')}</div>
+<p id="gxMsg" class="hint" style="min-height:1.4em;text-align:center"></p>`,
+ hints:['Brackets mean phonetics. Spanish speakers often say [ʝ] for English y, and their vowels don’t distinguish ship from sheep.','Six words, and he’s away for Christmas.'],
+ onShow(v, done){
+  const host=v.querySelector('#gx'), msg=v.querySelector('#gxMsg');
+  const W=['ai','wis','ai','was','wiθ','ʝu'];
+  const S=150, h=S/2;
+  const faces=[['f',`translateZ(${h}px)`,0],['r',`rotateY(90deg) translateZ(${h}px)`,1],['bk',`rotateY(180deg) translateZ(${h}px)`,2],['l',`rotateY(-90deg) translateZ(${h}px)`,3],['t',`rotateX(90deg) translateZ(${h}px)`,4],['bo',`rotateX(-90deg) translateZ(${h}px)`,5]];
+  const paper='repeating-linear-gradient(45deg,#ff7a9c 0 14px,#f26a8e 14px 28px)';
+  host.innerHTML=`<style>
+.gx-c{position:absolute;left:50%;top:50%;width:${S}px;height:${S}px;margin:-${h}px 0 0 -${h}px;transform-style:preserve-3d;transition:transform .6s ease}
+.gx-f{position:absolute;inset:0;background:${paper};border:2px solid #c94b70;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.gx-f::before,.gx-f::after{content:'';position:absolute;background:#5fe0bf}
+.gx-f::before{left:calc(50% - 9px);top:0;bottom:0;width:18px}.gx-f::after{top:calc(50% - 9px);left:0;right:0;height:18px}
+.gx-w{position:relative;z-index:1;background:#fbf7fa;color:#3b0f31;border-radius:12px;padding:8px 14px;font:600 24px 'Noto Sans Mono',monospace;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.gx-n{position:absolute;z-index:1;top:8px;left:8px;width:24px;height:24px;border-radius:50%;background:#ffd34d;color:#3b0f31;font:700 13px 'Atkinson Hyperlegible',sans-serif;display:grid;place-items:center}
+.gx-t{transition:transform 1.3s cubic-bezier(.3,1.3,.5,1)}
+.gx-h{position:absolute;left:50%;top:50%;width:70px;height:64px;margin:-32px 0 0 -35px;transform:translateY(20px) scale(.2);opacity:0;transition:transform 1.6s cubic-bezier(.2,1.2,.4,1) .5s,opacity .6s .5s}
+.gx-open .gx-h{transform:translateY(-105px) scale(1);opacity:1}
+</style><div class="gx-c" id="gxC">${faces.map(([c,tr,i])=>`<div class="gx-f ${c==='t'?'gx-t':''}" style="transform:${tr}"><span class="gx-n">${i+1}</span><span class="gx-w">[${W[i]}]</span></div>`).join('')}<svg class="gx-h" viewBox="0 0 70 64"><path d="M35 60 L8 32 C-6 16 10 -6 35 14 C60 -6 76 16 62 32 Z" fill="#ff7a9c" stroke="#fbf7fa" stroke-width="3"/></svg></div>`;
+  const cube=host.querySelector('#gxC');let rx=-18,ry=24;
+  const set=()=>{cube.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`};set();
+  v.querySelectorAll('[data-gx]').forEach(b=>b.onclick=()=>{const a=b.dataset.gx;if(a==='←')ry-=90;if(a==='→')ry+=90;if(a==='↑')rx+=90;if(a==='↓')rx-=90;set()});
+  let p0=null;
+  host.addEventListener('pointerdown',e=>{p0=[e.clientX,e.clientY,rx,ry];cube.style.transition='none';host.setPointerCapture(e.pointerId)});
+  host.addEventListener('pointermove',e=>{if(!p0)return;ry=p0[3]+(e.clientX-p0[0])*.5;rx=p0[2]-(e.clientY-p0[1])*.5;set()});
+  const end=()=>{p0=null;cube.style.transition=''};host.addEventListener('pointerup',end);host.addEventListener('pointercancel',end);
+  const open=()=>{rx=-22;ry=20;set();setTimeout(()=>{const lid=cube.querySelector('.gx-t');lid.style.transform=`translateY(-150px) translateZ(-30px) rotateX(70deg) translateZ(${h}px) rotateZ(-14deg)`;cube.classList.add('gx-open');msg.textContent='It’s open. Look inside ↓'},400)};
+  if(done){open();return}
+  const rv=v.querySelector('#rv');new MutationObserver((m,o)=>{if(rv.querySelector('.reveal')){o.disconnect();open()}}).observe(rv,{childList:true});
+ },
+ enc:[{salt:"cTYWCGwukxmA7UOzw13i7Q==",iv:"8C1IXrDpIYB+CQpy",ct:"i6MAdTBM8GWL7LYNPj6sj+LiCU+6RMx+GknzACUxAMkqatm3SbvDRwGiW7AQpXOfEhLecUo7Mt9B/+4eQv0yKiKceyNBO46XzOUtR+j+uAlD1D+6sD2lIxogKwk4gPzA2INcE2jK8KY/vvL6r8fQWRbtbXahlJ3lATkOBT9nrXP5ONQnGPIUFs2x7oCXXVrpMMcU3WR3xFKQecjhqcU2KVGKaaUED0vvYjQlYIt6LyavvKpYY8jymie9im4CRqqmgbfzpEbvXNWGOxPo5U56ZGivvKZV5Qb0HrA7aJUYrwe431+2dqYuCdCwPXXIZkDBvJ6x3vPWFet0myMnKBWWKDwqRNFKwQ+qlzoqw5SsTRfFYjYQP41rClhkiKlvyPogefcPmjSNUqkmb7h63iEIfPFWlxqn6/Sy4ixzQkiG6nDcyl9IpFA9wInpxkWm+Unr1VGW7qUzSy2Tc4gA/CRfP7HhomFzAdvfOrVXAuQDihn3AVblXzpK6AUDFRwBcu30Sz9ffnXapioZbMK8SufB+odv+W6AVhdz+VooGIaX7qz1JDblnS0kd4l1Y87P6Cjz13RViHZlqvHnQNfg5u0/VsZegKeRqpXmn9kjZQPJtvM+RWDj2gLwQ3JFrkMkZrCBKIl+NgjwX2hzU6x6FBSBN2czhaLNSDrPij72WU+//VXVG2AenkoiYbRodqSbjIQINr8t/hrJjNnXXd2LNOB3Q0raiFen80c+4QBrt0UFFsNT6rrcnarRX8ATAtHBXYo536vdPSwaFQEFXKnncvwNVAwX5dYG4Z3D0kjKBKvQ/sGnDrbha9+i8FWiNSnbOk2daYB6j4y2CFgkPD/jG/MX/Y97cX/Wju4AoSNhQYsnRf2bdLrtsFuKDWUPBdei+RYfkN7wWjSMTQnIYb/rzG0GPMykinj8ETJP9nxPulQehNF0msy73Y3zcBYR/iRU0ww1ru7+zSnMipyCTL5LVYu2yXVaIu33kM0aQeB8JCRSz2YdyEdNkRgRzWfStJzNiFHpOfbs6KisUJhWLoEEtron6lC4Idvsib0enmvvyz633BOgqEcF8u0PXkdkWP/y5tAln8Q4IatEt2xqailpbJoOvT74cJp1Pjp9vc36YhLUNos8FR0I9ZljYEK1uojp/a+wHK4CymlZ04SQVXNC6MDmYGFb6+IOvAb5cQ=="},{salt:"jSdR9Aibuebe6uphCb/2Pw==",iv:"uA7nBYDjOdlysUTu",ct:"oNXETpIJCU2oEoeG8NrVGOwWuiuLmwy3RZ+AoW88ID7mrBrWpbOTfLR2llenLKcXIQUN0+UAUd5eZByhs+mrsx5rAYKLtEXif4rbg+JpUnwPQLpqb201xGVm9ldWDd6H31MqM9x/iYYgw28fcp/bIQdxhBrI3hz9asKgKnnCyhfn0n+erHoAeNn9CjY+TbaU4AeQkihEkKsehrJhRKKfY4ME/HTtCdW/vt0aQxlJ5W74uMyPDDz4/OFODyEg9AD5zQ5pzfBmItXxLOJJKTYhZHSO7r2LdPkrUwW4l+cSu0knRUNKoOpCk84srLu9GAhKRwfrmGgN48limL3VOZHFmznU1QUV2cXLMs0njV1jI3w1kIMuNbDHp1y2u/FRNfqDkY44pRCP/aKi9QDo73iToL1aiyv7h+fhfov3QUfC6pHSVPyZCAjCtDpTOXY33zv/J/LAn7S4vNOU3gX+hX9tFlIoSduWVLGdyNktY905w+WeOAFu4GXRlxWpuSPvlarCnV8KY1tagnIisxj1x9cOb5bTTYPvjyEGog4f+C8hY7shxbcSAywfGJ4Xa2MqtWTLD3ogp/UdrKJEjBRK778IbWlnrzxLY8bUZalujJu483hJInjhX4NNIb8pRS3FT069zoLfTgfP8kPNCssxiNQxnFu6Z1F4IYgKgon2yT/c7TmMcLPvA7OZ0Cc8VRNoUN9G8o+XEgXxLh8kbIyXBkV1MYXMcFIyKEhXhiYJv+4xA9/33cRmLztDoAmUgWsUBYnt14P4DfDyinijPcq0zlGn5NaWGJtGvMbem98IwYqWmWyDVwSfM3Rp6ZS6mHWbVsYzcd33sejWlwRf9zToxH7QwQnlArO4Wi5AF/66cRWyMHvL4tG5CIMUilkvFkiNT5ZWnQSF4Lp4v6/G/c2Bd7vQ/h2WT+AJYdVHXuMjnArp8L5R5HSTN1IlsXIHYt9JlWNS/gooFR/tzdUS9PzUJ61Y24uw3FazofACyCa7jL87YsYW4qc5iXPFhNUniB1Al0aCyjGIxZFqq4N2th6TW6t1V3+xhG1rF7WnJkB1zj2yUxIfUrdH4/574DAC2ABrtzDLnAJQ8RRnfHbAeUqr/nDpTPsXcX3AnfgU+fIaaizG3aKtG5vJvZCHz++P9iWpI4KHWb4c0f/++tO4kjg88F9omoN/IoI94uCqQQ=="}]
 };

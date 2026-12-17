@@ -19,9 +19,9 @@ Slots are 0-based here (same as `tools/encrypt.mjs` and the site's Encrypt tool)
 | Sun Dec 20 | Weekend | Un poco de español | fire; | 5 | **Live** |
 | Mon Dec 21 | Solstice | Ellipsis | the sun | 8–9 | **Live** |
 | Tue Dec 22 | | Islands | liar; | 17 | **Live** |
-| Wed Dec 23 | | Quantifier scope | are | 4 | To write |
+| Wed Dec 23 | | The mobile (Merge, linearization) | are | 4 | **Live** |
 | Thu Dec 24 | Heiligabend | Syntax tree (Christmas tree) | doth move; | 10–11 | **Live** |
-| Fri Dec 25 | Christmas | Reverse tree | truth | 13 | To write |
+| Fri Dec 25 | Christmas | The present (3D, phonetics) | truth | 13 | **Live** |
 | Sat Dec 26 | St. Stephen's | Little words (Spanish diminutives) | that | 7 | To write |
 | Sun Dec 27 | Weekend | Sets (Venn of Us) | to be | 14–15 | To write |
 | Mon Dec 28 | Inocentes | Hard mode (El Oráculo) | a | 16 | **Live** |
@@ -55,15 +55,15 @@ The invented language **Sandish** (desert-language flavour, nod to Dune; our own
 | **Sun 20** · Un poco de español | Sunday break, no syntax: six easy questions, each answered with a Spanish word (multiple choice) | none on purpose: a breather | First letters spell his pet name for her | **goblin** | done | Low |
 | **Mon 21** · Solstice | The shortest day gets the shortest puzzle: one sentence. | VP ellipsis, strict vs sloppy | "I love my girlfriend more than Paul Atreides does." The sloppy reading (Paul loves *his* girlfriend) gives the answer; "the sun returns tomorrow" | **chani** | done | Built |
 | **Tue 22** · Islands | Shipwrecked on a map of four syntactic islands; two boats (questions) leave each one | Islands: complex NP, adjunct (*because*), coordinate structure (with an across-the-board twist), subject | Only grammatical questions sail; the route spells where the boats go | **home** | done | Built |
-| **Wed 23** · Treasure hunt | "Every gift is hidden in some room." Plus three clues. | Quantifier scope: two readings, clues rule one out | **NEEDS A NEW PLAN: no physical gift, Pau is away (see rule 3).** Was: a real gift hidden in the flat; the answer is the room, and she goes to find it | the room | **Rooms of the flat + hide a small gift** | Low |
+| **Wed 23** · The mobile | A 3D hanging mobile of words on rods; tap a { } knob to flip a rod (and everything under it), drag to turn it | Merge builds unordered sets; word order (linearization) only at spell-out; head-direction as mirror image | When it reads as English it auto-solves, then turns round: from behind it reads in **Sandish word order** (Dec 18). Sandish was English seen from behind | **I will watch the third story with you** (auto) | done | Built |
 | **Thu 24** · Heiligabend | Decorate the tree: a fir drawn as a real syntax tree (star = TP), baubles = word slots | Phrase structure, T selecting a bare verb, Condition B | Two ornaments stay in the box; the finished tree reads as a promise for when they meet | **I will kiss you under the mistletoe** (auto-checked) | done | Built |
-| **Fri 25** · Christmas | Three Christmas crackers, each with a one-minute linguistics riddle and a bad joke | Light mix: a pun, an ambiguity, a minimal pair | Pure treat, 5 minutes | the three answers' first letters | nothing | Low |
+| **Fri 25** · The present | A 3D wrapped gift box; each side has one word in phonetic transcription, in Pau's Spanish accent | Phonetic transcription (IPA), L1-Spanish features | Type the English and the lid flies off, a heart rises, and inside is a voucher: "Valid for one kiss (or many), January 9th" | **I wish I was with you** (also accepts *were*) | done | Built |
 | **Sat 26** · St. Stephen's | "Proto-Us": a family tree of three daughter languages (Leipzig-ish, Spanish-ish, Sandish) | Comparative method: regular sound correspondences | The reconstructed proto-word is **their private word / inside joke** | the proto-word | An inside word or phrase | Medium |
 | **Sun 27** · Semantics | A recipe card of denotations; compose step by step | Lambda calculus, type-driven composition | ⟦our first date⟧ evaluates to the date. Joke: ⟦to be⟧ = λP.P, so Hamlet worried for nothing (today reveals "to be") | the date | **The date that matters** | Medium |
 | **Mon 28** · Hard mode | **El Oráculo de Leipzig**: three absurd "expert trials" (all accepted), then the oracle asks *Dime lo que quieres de verdad* | Her favourite saying; tautology, Grice's maxim of quantity, snowclones | The oracle echoes her own wish back (*Te diré lo que quieres de verdad: «…»*), then ¡INOCENTE! | **inocente** | done | Built |
 | **Tue 29** · Oscillogram | The **waveform** of his voice saying a short phrase (she prefers oscillograms to spectrograms) | Reading a waveform: amplitude peaks = syllables, flat silence = stop closures, sharp spikes = bursts, fuzzy noise = fricatives like *s*, *f*, *ch* | She matches the waveform to one of four phrases by its shape; when she picks right, **his voice plays** | the phrase | **A voice memo of one of the four phrases** (I make the oscillogram) | Low once recorded |
 | **Wed 30** · A letter | A letter from Chani entirely in Sandish, now with V2, ergative case and wh-in-situ | Syntax typology, the whole language | Translating it reveals a question for her; she answers in Sandish | her answer, in Sandish | **The question** (e.g. New Year's plans; Pau decides how big) | Medium |
-| **Thu 31** · Silvester | Twelve grapes (Spanish New Year), one per chime: 30-second callbacks to earlier days; each grape gives one letter → **HAPPYNEWYEAR** (12 letters) | Everything | Grapes during the day; the finale waits for **midnight** with a live countdown (fits Dec 30's "Will you call me at midnight?"). At 00:00: fireworks over a night sky, each burst drops one word of the Hamlet line into its slot, the already-collected words light up first; then **Pau's video**: he says the last words himself (*but never doubt I love*), subtitles appear word by word, and the sentence completes in his voice | **happynewyear** | **A short selfie video from Pau** (30–60 s, ends with "but never doubt I love") | High |
+| **Thu 31** · Silvester | Twelve grapes (Spanish New Year), one per chime: 30-second callbacks to earlier days; each grape gives one letter → **HAPPYNEWYEAR** (12 letters) | Everything | Grapes during the day; at midnight the fireworks run, but the last five words stay dark: "The last words are his to say. Call him." On the call (a bit after midnight) Pau says a **secret key phrase**; she types it and **his video** unlocks: he says *but never doubt I love*, the subtitles fill the last slots, and the sentence completes in his voice | **happynewyear** | **A short selfie video from Pau** (30–60 s, ends with "but never doubt I love") | High |
 
 ### Spare design (was Dec 20): rule ordering in Sandish
 
@@ -113,17 +113,18 @@ Pau records whichever phrase is his real message (a phone voice memo is fine). C
 - Cards with features, e.g. *call* [V, uD], *me* [D], *will* [T, uV, uD], *you* [D], C [Q, uT\*], *at midnight* (adjunct), plus one distractor that can't converge (e.g. *calls*).
 - Tap two items to Merge them. It's only allowed if one carries a u-feature matching the other's category. The feature gets struck through, and the new object takes the selector's label. The tree grows on screen.
 - Last step: C's [uT\*] makes *will* move to the front (internal Merge). It flies up and leaves a ghost copy (callback to Dec 24).
-- The finished structure is **Pau's question to her**. Default proposal, digital since he's away: "Will you call me at midnight?" (first call of the year). Auto-checked like Dec 24, so no solution is stored in the code.
+- The finished structure is **Pau's question to her**. Default proposal: "Will you call me after the fireworks?" (they call a bit after midnight, and the Dec 31 finale ends with "Call him"). Auto-checked like Dec 24, so no solution is stored in the code.
 - Needs from Pau: the question (a short yes/no question with *will/would/can*).
 
 ### Dec 31 design: the finale (proposed Dec 17)
 
 - **Grapes:** twelve 30-second callbacks, one per chime, each giving one letter of HAPPYNEWYEAR. Typing it is the day's answer.
-- **Midnight gate:** before 00:00 Jan 1 (Berlin), solving shows a live countdown ("The year ends in 2:14:07"). At midnight, or straight away if it's later, the finale runs.
+- **Midnight:** before 00:00 Jan 1 (Berlin), solving shows a live countdown. At midnight (or straight away if later) the fireworks run, but the last five slots stay dark.
+- **The call (they won't be on the phone at 00:00, Pau said Dec 17):** the screen says "The last words are his to say. Call him." On the call Pau tells her a **secret key phrase** (his choice); typing it decrypts the video. The key is never stored, only used to encrypt the video.
 - **Fireworks:** canvas night sky over the plum header. Each firework bursts into one word of the Hamlet line; words she collected light up in place first, then the last five arrive as the biggest bursts. Reduced-motion users get a calm fade instead.
 - **The video:** Pau's selfie video plays last, with subtitles built word by word. Ideally he ends with *"but never doubt I love"*, so the sentence completes in his voice.
 - **Privacy:** the video file is **encrypted with the answer** (AES-GCM, same key derivation as `enc`) and stored as an opaque `.bin` in `site/`. It only becomes playable in her browser after she solves the day, so nothing is visible by guessing a URL. Target under about 15 MB (720p H.264); Claude compresses it.
-- **Needs from Pau:** the video (vertical selfie, quiet room, 30–60 s), by Dec 29.
+- **Needs from Pau:** the video (vertical selfie, quiet room, 30–60 s) and the key phrase he will say on the call, by Dec 29.
 
 **Inputs from Pau, in deadline order:** rooms + hidden gift (Dec 22) · Christmas Eve message (Dec 23) · inside word (Dec 25) · the date (Dec 26) · voice memo of one of the four Dec 29 phrases (Dec 28) · the Dec 30 question (Dec 29) · finale selfie video, 30–60 s (Dec 29) · a cute line per day, a day ahead.
 
@@ -407,4 +408,49 @@ In a question, the *wh*-word (*what, which film, who*) moves to the front from w
 - **Subject:** a subject phrase (*a picture of X* as subject) won't let X out, though the same phrase as an object will.
 
 The term comes from John Robert Ross's 1967 dissertation. Why islands exist (syntax, processing limits, or meaning) is still a hot debate, which is why the puzzle only uses the uncontroversial ones.
+
+---
+
+## Day 8 (Dec 23): The mobile: answer I WILL WATCH THE THIRD STORY WITH YOU
+
+A 3D mobile (CSS 3D, no libraries) on a plum night background, gently swaying. Words hang from gold rods; each rod has a mint **{ }** knob (Merge makes sets, so the knobs are set braces). Tapping a knob flips that rod 180°, which mirrors everything under it. Dragging turns the whole mobile. A "Reads:" line shows the current front view.
+
+- Starting reading: *I watch story third the you with will.*
+- The tree is stored in this scrambled orientation; the solution isn't stored. Flipping four rods (N1 *will*-level, N2 VP+adjunct, N4 *the*-level, N5 *with you*) gives **I will watch the third story with you**: the Dec 18 invitation, in English. 128 states, exactly one per target orientation.
+- Each flip is checked quietly against the encrypted answer (`quietCheck` in days.js). No wrong-answer shakes while she experiments; when it reads right, it auto-submits.
+- **The aha:** it then turns round by itself. From behind every rod is mirrored and it reads *you with story third the watch will I*, which is **exactly Sandish word order** (*sarid dum · kissa thalin ra · sanazm*). Sandish was English seen from behind.
+- The solved orientation is stored inside the encrypted reveal (`flips`), so revisiting shows it solved.
+
+Reveal (Claude's pick, Pau can swap): "Every rod can turn and every word can move. What I feel for you stays exactly where it is." Word: **are**, slot 4.
+
+### Lesson for Pau: Merge and word order
+
+- **Merge** is the one operation Minimalism uses to build sentences: take two things and make a set, {watch, {the, story}}. A set has no order: {a, b} = {b, a}.
+- So where does word order come from? From **linearization**, the step where the structure is turned into a sequence of sounds. Languages differ in how they do it.
+- **Head direction:** English puts heads first (*watch* before its object, *with* before *you*). Japanese, Turkish and Sandish put heads last (*you with*, *story watch*). Flipping every rod of the mobile turns one into the other: same structure, mirror-image order. That's why the back of the mobile reads in Sandish order.
+
+---
+
+## Day 10 (Dec 25): The present: answer I WISH I WAS WITH YOU
+
+A 3D gift box (CSS 3D): rose wrapping paper, a mint ribbon, a yellow number on each side. Drag or use the arrow buttons to turn it. Each side shows one word in phonetic transcription, in the Spanish lover boy's accent:
+
+| Side | IPA | Word |
+| --- | --- | --- |
+| 1 | [ai] | I |
+| 2 | [wis] | wish |
+| 3 | [ai] | I |
+| 4 | [was] | was |
+| 5 (lid) | [wiθ] | with |
+| 6 | [ʝu] | you |
+
+Both "I wish I was with you" and "I wish I were with you" are accepted (`enc` is an array; app.js tries each). On success the lid flies off, a heart rises out of the box, and the reveal shows a **voucher**: "VALE · Valid for one kiss (or many) · Redeemable January 9th · Issued by the Spanish lover boy". The voucher is in the encrypted `art`, so it can't be peeked at.
+
+Reveal: "Feliz Navidad, goblin. I wish I was with you, so here's something for when I am." Word: **truth**, slot 13.
+
+### Lesson for Pau: phonetic transcription and accents
+
+- Square brackets mean **phonetic transcription**: how something is actually pronounced, one symbol per sound (the IPA alphabet).
+- Typical Spanish-speaker English, which the box plays with: no short *i* vs long *ee* contrast (*wish* → [wis] with the *ee*-like [i]); *sh* often becomes [s]; final *z* devoices (*was* → [was]); Spaniards from Spain use their own *θ* in *with* ([wiθ]); and English *y* becomes the stronger Spanish [ʝ] (*you* → [ʝu], the famous "jou").
+- She'll read it instantly, and she'll hear your voice in it.
 

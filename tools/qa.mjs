@@ -47,7 +47,8 @@ async function decrypt(enc, answer) {
 const REV = {}; const used = {};
 for (const d of playable) {
   if (!ANS[d]) { out('FAIL', `Dec ${d}: no "answer" heading in notes/PLAN.md`); continue; }
-  const r = await decrypt(PUZ[d].enc, ANS[d]); REV[d] = r;
+  const ENC = Array.isArray(PUZ[d].enc) ? PUZ[d].enc[0] : PUZ[d].enc; // a day may accept several answers (enc array); the first is the PLAN answer
+  const r = await decrypt(ENC, ANS[d]); REV[d] = r;
   if (!r) { out('FAIL', `Dec ${d}: answer "${ANS[d]}" does NOT unlock the reveal`); continue; }
   const sl = r.slots || [r.slot], ws = r.slots ? String(r.word).split(' ') : [r.word];
   const exp = sl.map(i => HAMLET[i]).join(' ');
@@ -55,7 +56,7 @@ for (const d of playable) {
   if (ROW[d]) ok(ROW[d].word === r.word && ROW[d].slots.join() === sl.join(), `Dec ${d}: matches the PLAN table (${ROW[d].word}, ${ROW[d].slots.join(',')})`);
   sl.forEach(i => { if (used[i]) out('FAIL', `slot ${i} is filled by both Dec ${used[i]} and Dec ${d}`); used[i] = d; });
   if (r.line && siteSrc.includes(r.line.slice(0, 30))) out('FAIL', `Dec ${d}: reveal line appears in plain text in site/`);
-  const wrongTry = await decrypt(PUZ[d].enc, ANS[d] + 'x');
+  const wrongTry = await decrypt(ENC, ANS[d] + 'x');
   ok(!wrongTry, `Dec ${d}: a wrong answer does not unlock it`);
 }
 for (let i = 0; i + 4 <= HAMLET.length; i++) { const run = HAMLET.slice(i, i + 4).join(' '); if (siteSrc.toLowerCase().includes(run.toLowerCase())) out('FAIL', `hidden-sentence words "${run}" appear in site/`); }

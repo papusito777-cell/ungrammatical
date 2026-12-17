@@ -68,7 +68,7 @@ function show(d){
  const start=new Date(`2026-12-${d}T00:00:00+01:00`).getTime(),hrs=Z.hintHours||[6,12];
  v.querySelectorAll('[data-h]').forEach(b=>{const i=+b.dataset.h,at=start+(hrs[i]||0)*36e5;if(!PREVIEW&&Date.now()<at){b.disabled=true;b.textContent+=` · ${new Date(at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}`}
   b.onclick=()=>{$('#hs').insertAdjacentHTML('beforeend',`<p class="hint">${Z.hints[i]}</p>`);b.disabled=true}});
- $('#f').onsubmit=async e=>{e.preventDefault();$('#msg').className='msg';$('#msg').textContent='Checking…';const v0=$('#a').value;let r=await tryOpen(v0,Z.enc);if(!r&&/\s/.test(v0.trim()))r=await tryOpen(v0.replace(/\s+/g,''),Z.enc);
+ $('#f').onsubmit=async e=>{e.preventDefault();$('#msg').className='msg';$('#msg').textContent='Checking…';const v0=$('#a').value;const encs=Array.isArray(Z.enc)?Z.enc:[Z.enc];let r=null;for(const e of encs){r=await tryOpen(v0,e);if(!r&&/\s/.test(v0.trim()))r=await tryOpen(v0.replace(/\s+/g,''),e);if(r)break}
   if(!r){$('#msg').className='msg no';$('#msg').textContent=Z.wrong||'Not quite.';const f=$('#f');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');return}
   $('#msg').className='msg ok';$('#msg').textContent=YAY[Math.floor(Math.random()*YAY.length)];solved[d]=r;store.set(solved);$('#rv').innerHTML=revealHTML(r,true);fresh=slotsOf(r);bar();grid();
   try{navigator.vibrate&&navigator.vibrate([25,40,70])}catch{}
