@@ -22,11 +22,11 @@ Slots are 0-based here (same as `tools/encrypt.mjs` and the site's Encrypt tool)
 | Wed Dec 23 | | Quantifier scope | are | 4 | To write |
 | Thu Dec 24 | Heiligabend | Syntax tree (Christmas tree) | doth move; | 10–11 | **Live** |
 | Fri Dec 25 | Christmas | Reverse tree | truth | 13 | To write |
-| Sat Dec 26 | St. Stephen's | Reconstruction | that | 7 | To write |
-| Sun Dec 27 | Weekend | Semantic composition | to be | 14–15 | To write |
+| Sat Dec 26 | St. Stephen's | Little words (Spanish diminutives) | that | 7 | To write |
+| Sun Dec 27 | Weekend | Sets (Venn of Us) | to be | 14–15 | To write |
 | Mon Dec 28 | Inocentes | Hard mode (El Oráculo) | a | 16 | **Live** |
 | Tue Dec 29 | | Oscillogram | the | 2 | To write |
-| Wed Dec 30 | | Syntax typology | doubt | 12 | To write |
+| Wed Dec 30 | | Merge | doubt | 12 | To write |
 | Thu Dec 31 | Silvester | 12 grapes finale | but never doubt I love | 18–22 | To write |
 
 Two-word days and the finale: put the words in one `word` string and pass all slots, e.g. `--word "the sun" --slot 8,9` or `--word "but never doubt I love" --slot 18,19,20,21,22`.
@@ -95,6 +95,26 @@ Words can't be read off a waveform the way they can off a spectrogram, so it's a
 | Ven a casa | 4 | one *k* closure, *s* noise near the end |
 
 Pau records whichever phrase is his real message (a phone voice memo is fine). Claude makes the oscillogram from it (and checks the cues are visible). When she picks right, the recording plays.
+
+### Proposed (waiting for Pau's OK): Minimalism, for her
+
+**Dec 24 in Minimalist dress** (preview: `notes/dec24-minimalist-preview.svg`). Same interaction (five slots, *kissed* and *me* stay in the box). The tree changes to:
+
+[TP I [T will [vP [vP ⟨I⟩ [v kiss [VP ⟨kiss⟩ you]]] [PP under [DP the mistletoe]]]]]
+
+- Bare phrase structure: no bar levels (the intermediate node is labelled T, not T′).
+- vP shell: the subject starts in vP and moves to TP. The verb moves from V to v. Both leave **silent copies**, drawn as dashed ghost baubles with dotted gold arrows.
+- Interaction bonus: when she hangs the verb, its ghost copy appears where it started (copy theory, made visible). ⟨I⟩ is there from the start, since *I* is pre-hung.
+- *kissed* stays in the box because its tense can't be checked under *will*: the derivation crashes. "Doesn't converge" is already the wrong-answer message.
+- Cost: 9 baubles instead of 7; checked readable at phone width.
+
+**Dec 30 becomes "Merge"** (replaces the Sandish letter; the Sandish arc ends on Dec 18, or one grape on Dec 31 can return to it).
+
+- Cards with features, e.g. *call* [V, uD], *me* [D], *will* [T, uV, uD], *you* [D], C [Q, uT\*], *at midnight* (adjunct), plus one distractor that can't converge (e.g. *calls*).
+- Tap two items to Merge them. It's only allowed if one carries a u-feature matching the other's category. The feature gets struck through, and the new object takes the selector's label. The tree grows on screen.
+- Last step: C's [uT\*] makes *will* move to the front (internal Merge). It flies up and leaves a ghost copy (callback to Dec 24).
+- The finished structure is **Pau's question to her**. Default proposal, digital since he's away: "Will you call me at midnight?" (first call of the year). Auto-checked like Dec 24, so no solution is stored in the code.
+- Needs from Pau: the question (a short yes/no question with *will/would/can*).
 
 **Inputs from Pau, in deadline order:** rooms + hidden gift (Dec 22) · Christmas Eve message (Dec 23) · inside word (Dec 25) · the date (Dec 26) · voice memo of one of the four Dec 29 phrases (Dec 28) · the Dec 30 question (Dec 29) · final message (Dec 30) · a cute line per day, a day ahead.
 
