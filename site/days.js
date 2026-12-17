@@ -344,7 +344,7 @@ PUZZLES[23] = {
   const css=`.mb-n{position:absolute;left:0;top:0;transform-style:preserve-3d;transform-origin:0 0;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
 .mb-str{position:absolute;left:-1px;width:2px;background:#f6e7b0;opacity:.7}
 .mb-bar{position:absolute;top:-2px;height:4px;border-radius:2px;background:#ffd34d}
-.mb-k{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;border:0;background:#5fe0bf;color:#3b0f31;font:700 12px 'Noto Sans Mono',monospace;cursor:pointer;padding:0}
+.mb-k{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:0;background:radial-gradient(circle,#5fe0bf 0 14.5px,transparent 15px);color:#3b0f31;font:700 12px 'Noto Sans Mono',monospace;cursor:pointer;padding:0}
 .mb-k:focus-visible{outline:3px solid #fff}
 .mb-card{position:absolute;left:-22px;top:0;width:44px;height:28px;transform-style:preserve-3d}
 .mb-card div{position:absolute;inset:0;display:grid;place-items:center;border-radius:7px;background:#fbf7fa;color:#3b0f31;font:700 12px 'Atkinson Hyperlegible',sans-serif;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 2px 6px rgba(0,0,0,.3)}
