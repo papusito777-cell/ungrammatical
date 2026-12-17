@@ -133,6 +133,7 @@ Answers stay word/number/short-string; wrong options never spell a word.
 ## Personal details from Pau (use these in puzzles)
 
 - **Too much Dune (Pau, Dec 17).** Dune stays only on Dec 16 (one item), Dec 17 (Dune night), Dec 18 (the Part Three invitation) and Dec 23 (spells that invitation). **No Dune, Chani, Fremen or Sandish on any other day**, including Dec 26 (pick a different third daughter language) and the Dec 31 grapes (no Dune callbacks). Make days **romantic** instead.
+- **She has read 24 books this year, or 25 "depending how you count it"** (Pau, Dec 18). Perfect for a counting/ambiguity joke (what counts as one book? a re-read? a two-volume novel? an unfinished one?), e.g. a callback on Dec 24/25 or one of the Dec 31 grapes.
 - **She really likes *The Great Gatsby*** (Dec 21 uses it: green light, Daisy). **She likes sci-fi** in general, so other sci-fi (not Dune) is welcome.
 - On the page Pau is called **the Spanish lover boy**, not Pau (his request, Dec 16; done on Day 16: sentences, options, figure label). Use it on new days too unless he says otherwise.
 - They watched both Dune films together (Dune 2021, 155 min; Dune: Part Two 2024, 166 min). Part Three comes out around Dec 18, 2026.
@@ -430,6 +431,8 @@ A 3D mobile (CSS 3D, no libraries) on a plum night background, gently swaying. W
 - Each flip is checked quietly against the encrypted answer (`quietCheck` in days.js). No wrong-answer shakes while she experiments; when it reads right, it auto-submits.
 - **The aha:** it then turns round by itself. From behind every rod is mirrored and it reads *you with story third the watch will I*, which is **exactly Sandish word order** (*sarid dum · kissa thalin ra · sanazm*). Sandish was English seen from behind.
 - The solved orientation is stored inside the encrypted reveal (`flips`), so revisiting shows it solved.
+
+**Bonus in the reveal (Pau's idea, Dec 18):** the invitation in IPA "as a Sandish speaker says it in English": [aj wil was da θard isˈturi wid ju]. Sandish has 3 vowels (a i u), no /tʃ/ or /ð/, no word-initial clusters → *watch* = *was*, *story* = *istory*, like a Spaniard's *estory*. Stored as `art` inside the encrypted reveal (source: tools/art/sandish-accent.html), because it spells the answer.
 
 Reveal (Claude's pick, Pau can swap): "Every rod can turn and every word can move. What I feel for you stays exactly where it is." Word: **are**, slot 4.
 
