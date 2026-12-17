@@ -38,7 +38,7 @@ Day 1's worksheet-style draft of Day 2 felt like homework; *The Case of the Miss
 1. **Story first, linguistics as the tool.** Every day has a frame (a mystery, a message, a map, a hunt). She uses her knowledge to *do* something, never to pass a test.
 2. **One aha per day.** A twist where the obvious reading is wrong, or a reveal that recontextualizes everything. No item lists for their own sake; max ~7 steps.
 3. **A real payoff where possible:** an invitation, his voice, a promise for when they meet. **Everything must be digital: Pau is away and they won't see each other until next year (said Dec 16). No hidden gifts, nothing on the kitchen table, nothing she has to find in the flat.** A drawing can go in the reveal with `tools/encrypt.mjs --art file.html` (see the Dec 19 rose).
-4. **Personal callbacks:** roses, Dune, Neuromancer, The Rehearsal, the gospel concert, glasses on her head, the Spanish lover boy, Leipzig and Spain.
+4. **Personal callbacks:** roses, The Great Gatsby, sci-fi, Neuromancer, The Rehearsal, the gospel concert, glasses on her head, the Spanish lover boy, Leipzig and Spain.
 5. **Robust judgments only.** Never make a contested judgment (promise-control, wh-islands, logophors) a key step. She'd argue with the key instead of enjoying it.
 6. **Short.** Weekdays 10–15 min, weekends up to 25, holidays (24, 25, 31) 5–10 because she'll be busy and it should feel like a treat.
 7. **Tap over type** on a phone where possible; one typed answer at the end.
@@ -53,7 +53,7 @@ The invented language **Sandish** (desert-language flavour, nod to Dune; our own
 | **Fri 18** · Decipherment | Dune: Part Three opens. A message from Chani in Sandish, with five glossed lines found "in a sietch". | Morphology (Olympiad Rosetta Stone): affixes, agreement, word order | The decoded message is a **real invitation**: Dune: Part Three, a place and time | **january** | done: Pau wants a future invitation for January (Dune: Part Three together) | Medium |
 | **Sat 19** · Headlines | Front page of *The Leipzig Ambiguous Times*: 5 headlines about them ("Linguist Finds Glasses On Head", "Spanish Lover Boy Cooks Dinner Guests Love") | Garden paths and crash blossoms | Funny double readings; she taps where each parse breaks | letters at the break points | Optional: a couple of funny real events | Low |
 | **Sun 20** · Un poco de español | Sunday break, no syntax: six easy questions, each answered with a Spanish word (multiple choice) | none on purpose: a breather | First letters spell his pet name for her | **goblin** | done | Low |
-| **Mon 21** · Solstice | The shortest day gets the shortest puzzle: one sentence. | VP ellipsis, strict vs sloppy | "I love my girlfriend more than Paul Atreides does." The sloppy reading (Paul loves *his* girlfriend) gives the answer; "the sun returns tomorrow" | **chani** | done | Built |
+| **Mon 21** · Solstice | The shortest day gets the shortest puzzle: one sentence. | VP ellipsis, strict vs sloppy | "I love my girl more than Gatsby does." The sloppy reading (Gatsby loves *his* girl) gives the answer; "the sun returns tomorrow" | **daisy** (also daisy buchanan, daisy fay) | done | Built |
 | **Tue 22** · Islands | Shipwrecked on a map of four syntactic islands; two boats (questions) leave each one | Islands: complex NP, adjunct (*because*), coordinate structure (with an across-the-board twist), subject | Only grammatical questions sail; the route spells where the boats go | **home** | done | Built |
 | **Wed 23** · The mobile | A 3D hanging mobile of words on rods; tap a { } knob to flip a rod (and everything under it), drag to turn it | Merge builds unordered sets; word order (linearization) only at spell-out; head-direction as mirror image | When it reads as English it auto-solves, then turns round: from behind it reads in **Sandish word order** (Dec 18). Sandish was English seen from behind | **I will watch the third story with you** (auto) | done | Built |
 | **Thu 24** · Heiligabend | Decorate the tree: a fir drawn as a real syntax tree (star = TP), baubles = word slots | Phrase structure, T selecting a bare verb, Condition B | Two ornaments stay in the box; the finished tree reads as a promise for when they meet | **I will kiss you under the mistletoe** (auto-checked) | done | Built |
@@ -132,6 +132,8 @@ Answers stay word/number/short-string; wrong options never spell a word.
 
 ## Personal details from Pau (use these in puzzles)
 
+- **Too much Dune (Pau, Dec 17).** Dune stays only on Dec 16 (one item), Dec 17 (Dune night), Dec 18 (the Part Three invitation) and Dec 23 (spells that invitation). **No Dune, Chani, Fremen or Sandish on any other day**, including Dec 26 (pick a different third daughter language) and the Dec 31 grapes (no Dune callbacks). Make days **romantic** instead.
+- **She really likes *The Great Gatsby*** (Dec 21 uses it: green light, Daisy). **She likes sci-fi** in general, so other sci-fi (not Dune) is welcome.
 - On the page Pau is called **the Spanish lover boy**, not Pau (his request, Dec 16; done on Day 16: sentences, options, figure label). Use it on new days too unless he says otherwise.
 - They watched both Dune films together (Dune 2021, 155 min; Dune: Part Two 2024, 166 min). Part Three comes out around Dec 18, 2026.
 - They went to church for a Christmas gospel service/concert together.
@@ -314,7 +316,7 @@ A rest day, but one fun fact: *gafas*, like English *glasses* and *scissors*, is
 
 Built early (Dec 16) around her favourite saying, *"Dime lo que quieres de verdad, te diré lo que quieres de verdad."*
 
-Flow, about 2 minutes: an "expert mode" warning, then the oracle (plum chat box) asks three absurd trials (an OT ranking for every Romance language, the year the lover boy voluntarily does the washing-up, the 47 Fremen words for sand). Anything she types is accepted with grave praise. Then: **"Dime lo que quieres de verdad."** She types her wish; the oracle "thinks", then answers **"Te diré lo que quieres de verdad: «her exact words»."** Then a big **¡INOCENTE!** banner, and only then does the answer box appear. Typing *inocente* collects the word.
+Flow, about 2 minutes: an "expert mode" warning, then the oracle (plum chat box) asks three absurd trials (an OT ranking for every Romance language, the year the lover boy voluntarily does the washing-up, The Great Gatsby in Klingon, keeping the rhythm; was Fremen words for sand until Dec 17). Anything she types is accepted with grave praise. Then: **"Dime lo que quieres de verdad."** She types her wish; the oracle "thinks", then answers **"Te diré lo que quieres de verdad: «her exact words»."** Then a big **¡INOCENTE!** banner, and only then does the answer box appear. Typing *inocente* collects the word.
 
 - Her wish is only echoed on screen. It isn't saved or sent anywhere.
 - The banner text is base64 in the code (`atob`), so "inocente" isn't readable in the source.
@@ -355,29 +357,31 @@ Reveal (Claude's pick, Pau can swap): "Feliz Nochebuena, goblin. That one's a pr
 
 ---
 
-## Day 6 (Dec 21): the shortest puzzle: answer CHANI
+## Day 6 (Dec 21): the shortest puzzle: answer DAISY
 
-Solstice. One sentence, under a drawing of the two of them with a low winter sun:
+Solstice. Two short sentences, under a drawing of the two of them by the water at sunset, with a green light at the end of a dock across the bay. (Was Paul Atreides / CHANI until Dec 17; Pau asked for less Dune. She loves *The Great Gatsby*.)
 
-> I love my girlfriend more than Paul Atreides does.
+> I love my girl more than Gatsby does.
 
-Two readings: in one they're rivals, in the other everyone is happy. Question: in the happy reading, who does Paul Atreides love? → **Chani** (met on Day 2).
+Warm-up first (Pau asked for a second happy/unhappy sentence, Dec 17): "The linguist thinks she's beautiful, and so does the Spanish lover boy." Strict = he thinks *she* is beautiful (happy); sloppy = he thinks *he* is beautiful (vain). The two readings are behind a tap-to-open "Check here", no answer needed.
 
-- **Strict reading:** Paul loves *my* girlfriend (her) → rivals.
-- **Sloppy reading:** Paul loves *his* girlfriend → Chani → happy.
+Then the puzzle. Two readings: in one they're rivals, in the other everyone is happy. Question: in the happy reading, who does Gatsby love? → **Daisy**. Hint 2: "Look across the bay: a green light at the end of her dock."
 
-"Chani" appears elsewhere on the site (Days 17 and 18) as a character, which is natural. The answer itself is only in the encrypted reveal.
+- **Strict reading:** Gatsby loves *my* girl (her) → rivals.
+- **Sloppy reading:** Gatsby loves *his* girl → Daisy → happy.
 
-Reveal (Claude's pick, Pau can swap): "Shortest day of the year, and I still love you more than Paul loves Chani. The sun comes back tomorrow." Word: **the sun**, slots 8–9 (the solstice gets the sun).
+`enc` is an array: *daisy*, *daisy buchanan* and *daisy fay* all work (same reveal). "Daisy" appears nowhere in site/ in plain text.
+
+Reveal (Claude's pick, Pau can swap): "Shortest day of the year, and I love you more than Gatsby loves Daisy. Forget the green light: the sun comes back tomorrow." Word: **the sun**, slots 8–9 (the solstice gets the sun).
 
 ### Lesson for Pau: ellipsis
 
-**Ellipsis** means leaving out words the listener can rebuild. In *…more than Paul Atreides does*, the word *does* stands for a missing verb phrase, *love my girlfriend*. (This is **VP ellipsis**.)
+**Ellipsis** means leaving out words the listener can rebuild. In *…more than Gatsby does*, the word *does* stands for a missing verb phrase, *love my girl*. (This is **VP ellipsis**.)
 
 When the missing phrase contains a pronoun like *my* or *his*, it can be rebuilt two ways:
 
-- **Strict:** copy it exactly, pointing to the same person: Paul loves *my* girlfriend.
-- **Sloppy:** let the pronoun re-point to the new subject: Paul loves *his own* girlfriend.
+- **Strict:** copy it exactly, pointing to the same person: Gatsby loves *my* girl.
+- **Sloppy:** let the pronoun re-point to the new subject: Gatsby loves *his own* girl.
 
 Linguists have argued for decades about how the silent part is represented (deleted syntax, or rebuilt meaning), and strict vs sloppy readings are the classic evidence.
 

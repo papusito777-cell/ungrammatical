@@ -35,7 +35,7 @@ const fig = (x, o={}) => o.her ? herFig(x, o) : o.pau ? pauFig(x, o) : `<g trans
 </g>`;
 const svg = (inner) => `<svg class="scene" viewBox="0 0 320 160" role="img" font-family="Atkinson Hyperlegible, sans-serif" style="color:var(--ink)">${inner}</svg>`;
 const heart = (x,y,s=1,c='#ff7a9c') => `<path transform="translate(${x},${y}) scale(${s})" d="M0 6 C-6 -2 -14 2 -10 9 L0 18 L10 9 C14 2 6 -2 0 6Z" fill="${c}"/>`;
-const PAU = {pau:true,label:'Pau'}, HER = {her:true,label:'the linguist'};
+const PAU = {pau:true,label:'Spanish lover boy'}, HER = {her:true,label:'the linguist'};
 
 const PUZZLES = {};
 PUZZLES[16] = {
@@ -189,7 +189,7 @@ PUZZLES[28] = {
   const Q=[
    ['Trial one. Rank every Optimality Theory constraint for every Romance language. You have ten seconds.','Impressive. Correct.'],
    ['Trial two. In which year will the Spanish lover boy voluntarily do the washing-up?','Bold. The oracle accepts this.'],
-   ['Trial three. List all 47 Fremen words for sand.','Flawless. You may proceed.'],
+   ['Trial three. Translate the whole of The Great Gatsby into Klingon. Keep the rhythm.','Flawless. You may proceed.'],
    ['Dime lo que quieres de verdad.','']
   ];
   const log=v.querySelector('#orcLog'),f=v.querySelector('#orcF'),inp=v.querySelector('#orcA'),ans=v.querySelector('#ansPanel');
@@ -277,13 +277,18 @@ PUZZLES[24] = {
 // Day 21: Solstice. The shortest puzzle: one sentence, strict vs sloppy ellipsis. Key in notes/PLAN.md.
 PUZZLES[21] = {
  wrong:'Not that one. Which reading wouldn’t start a duel?',
- intro:`The shortest day of the year gets the shortest puzzle. One sentence.`,
- body:`${svg(`<rect x="0" y="112" width="320" height="48" fill="#7d8cff" opacity=".25"/><path d="M118 112 a42 42 0 0 1 84 0z" fill="#ffc94d"/><line x1="0" y1="112" x2="320" y2="112" stroke="currentColor" stroke-opacity=".3"/>`+fig(70,PAU)+fig(250,HER))}
-<p class="sent" style="font-size:24px;margin:14px 0 10px">I love my girlfriend more than Paul Atreides does.</p>
-<p>The sentence has two readings. In one, Paul Atreides and I are rivals. In the other, everyone is happy.</p>
-<p style="margin-bottom:0"><b>In the happy reading, who does Paul Atreides love?</b> One name.</p>`,
- hints:['What is <i>does</i> standing in for? Spell it out in full, both ways.','Paul Atreides has a girlfriend of his own. You met her on Day 2.'],
- enc:{salt:"eD4HiyfAt2qgiepC5+KYEg==",iv:"mDm6VzwyLxBpNz+C",ct:"rDYXCWOkhIQYsHvhHdcQqU9YyK92RogoaNu8su1dNG62982n+dtaQFqOlibRPTVjmROo5N2CaJ3oC1mWogKYN8pwWzpd9rNxwjRP1y30Nv69Enl2QMqqZnM7xI9jyrdm3N3UbASBixwptQx3YzgyGQG/qgJSdetyfeTzDv7YrRywPSGzv3Klbzja9RIf1IVL+G+lVg97vEpvLFxyctOSzsM="}
+ intro:`The shortest day of the year gets the shortest puzzle. Two sentences, and each one means two things: one happy, one not.`,
+ body:`${svg(`<rect x="0" y="112" width="320" height="48" fill="#4a7bd0" opacity=".28"/><path d="M40 112 a34 34 0 0 1 68 0z" fill="#ffc94d" opacity=".9"/><line x1="0" y1="112" x2="320" y2="112" stroke="currentColor" stroke-opacity=".3"/><rect x="236" y="104" width="84" height="5" fill="currentColor" opacity=".45"/><line x1="282" y1="104" x2="282" y2="78" stroke="currentColor" stroke-opacity=".55" stroke-width="2"/><circle cx="282" cy="76" r="14" fill="#3dff8a" opacity=".18"/><circle cx="282" cy="76" r="4.5" fill="#3dff8a"/><path d="M282 112 l-6 40 h12z" fill="#3dff8a" opacity=".18"/>`+fig(120,PAU)+fig(214,HER))}
+<p style="margin:14px 0 4px;color:var(--mute);font-size:14px"><b>Warm-up</b></p>
+<p class="sent" style="font-size:22px;margin:0 0 8px">The linguist thinks she’s beautiful, and so does the Spanish lover boy.</p>
+<details style="margin:0 0 6px"><summary style="cursor:pointer;color:var(--mute)">Found both readings? Check here</summary>
+<p style="margin:8px 0 0">😍 <b>Happy:</b> he thinks <i>she</i> is beautiful. (He does. Very much.)<br>🙄 <b>Not so happy:</b> he thinks <i>he</i> is beautiful. A Spanish lover boy who loves himself.</p></details>
+<p style="margin:18px 0 4px;color:var(--mute);font-size:14px"><b>The puzzle</b></p>
+<p class="sent" style="font-size:24px;margin:0 0 10px">I love my girl more than Gatsby does.</p>
+<p>The sentence has two readings. In one, Gatsby and I are rivals. In the other, everyone is happy.</p>
+<p style="margin-bottom:0"><b>In the happy reading, who does Gatsby love?</b> One name.</p>`,
+ hints:['What is <i>does</i> standing in for? Spell it out in full, both ways.','Look across the bay: a green light at the end of her dock.'],
+ enc:[{salt:"QcLSIm09deo44TUgJ4D/Ng==",iv:"QpeJlGGiMCLuIgRq",ct:"rlqzwtKuhAljf2PrIMoq1F+Rl/bHEtYxqHRYt9D3v1ZjGi57U8HEiF2H8fe0GB3DRuByHmMNIsu6SuLOzUJ70DF/r/ozu73BJ/xu8Yupky2MXD4ftzGcbIRv+lCmEVI96pG5ovOV4+QjDjB/eCbq8tiYAK/sfmjpW2vkSu0cU8uhIvTEWUEHJAC96c5pT4E+oFglhOKP+cEEMinHhX4aj2q7LVOyB2h2lTeoLD7caVXdQyv4rA=="},{salt:"TfgbmHMgmGOEMypviSyMMQ==",iv:"iFwFrESsVVhMXfoD",ct:"/YDIH4r6dqMbnO2/Z3XKYwhMGCTqJmONiUJV973oVNcTg9mHKZXJQgaTrr1dfyw185GbbYn7fc5VcIAsnbFQ9dtAGAspqEHscHYs4/dZHDIl5AkvHzAyHAT4H5sZTCXMMzH5f/tjz2vIVTdLWAtmtkl4GPxC9LNIrP8ScXyJVYlJ1E/LxTMFLYDhNbUZbPltcKoaIXqUazpNMhmQt4ydqkVgO+2HuPcP6B09YD2FcC8Pajuazg=="},{salt:"GWbdlOUKuYNJF1EjqadPug==",iv:"bZYfN0ZKpw5eirV0",ct:"vKOhuPn6w/fkN+ofD6ioHyem6sA6rarkGtDKUBZRCUt/21fN8dm2x9BYIUY8O1LfCE0Qt0ISq+KQSJ10wBYj+AHdjiS4KZXxDAOmtcO6XyELYFuKp1RjH0ByLjI+O+jkZU7IwT4IMRVyjYPPY3obIVtBWU2+7fHzy9LOvloHb1WejdnnWpx2fO2Jjx3NLpTGf2/DLO8kERPmq5OLYnR25mXRhYfuF9N7Y0LL2jiKouAqvvh/6g=="}]
 };
 
 // Day 22: Islands. Shipwrecked on syntactic islands; only grammatical questions sail. Key in notes/PLAN.md.
