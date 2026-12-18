@@ -65,7 +65,7 @@ PUZZLES[16] = {
 // [day, badge, puzzle type]
 const DAYS = [
  [16,'','Attachment ambiguity'],[17,'','The Case of the Missing Glasses'],[18,'','Decipherment'],[19,'Weekend','Headlines'],
- [20,'Weekend','Un poco de español'],[21,'Solstice','Ellipsis'],[22,'','Islands'],[23,'','The mobile'],
+ [20,'Weekend','Pub quiz'],[21,'Solstice','Ellipsis'],[22,'','Islands'],[23,'','The mobile'],
  [24,'Heiligabend','Syntax tree'],[25,'Christmas','The present'],[26,"St. Stephen's",'Little words'],[27,'Weekend','Sets'],
  [28,'Inocentes','Hard mode'],[29,'','Oscillogram'],[30,'','Merge'],[31,'Silvester','12 grapes']
 ];
@@ -161,20 +161,22 @@ PUZZLES[19] = {
  enc:{salt:"WqA6A6u4PH7Pg5j5oOhIPQ==",iv:"7eu0LZFfRzvyoiAx",ct:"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"}
 };
 
-// Day 20: Sunday break, a very simple Spanish puzzle. Key in notes/PLAN.md.
+// Day 20: Sunday pub quiz, Southampton (her hometown) and York (where she studied). Key in notes/PLAN.md.
 PUZZLES[20] = {
- wrong:'Casi. Check the first letters again.',
- intro:`Sunday break: no syntax today. Six easy questions, six Spanish words. Their first letters spell the answer.`,
+ wrong:'Not quite. One of your pints went to the wrong table.',
+ intro:`<b>Sunday pub quiz.</b> Round one: your hometown. Round two: York, where you studied. Tap the right answer each time; the eight letters spell something you are.`,
  items:[
-  {s:'What lives on top of your head?', o:[['Z','zapatos'],['G','gafas'],['M','mesa']]},
-  {s:'What I can’t stop looking into.', o:[['O','ojos'],['R','rodillas'],['U','uñas']]},
-  {s:'The price of the Leipzig Ambiguous Times.', o:[['D','dólar'],['P','pan'],['B','beso']]},
-  {s:'<i>Selm</i>, in Spanish.', o:[['S','sol'],['L','luna'],['T','tierra']]},
-  {s:'The season we’re in.', o:[['V','verano'],['P','primavera'],['I','invierno']]},
-  {s:'December 25.', o:[['N','Navidad'],['P','Pascua'],['R','Reyes']]}
+  {s:'Saxon Southampton was called <i>Hamwic</i>. Where does the <i>‑wic</i> come from?', o:[['Q','Latin via, road'],['B','Latin vicus, settlement'],['Z','Old Norse vík, bay']]},
+  {s:'Why is Hampshire abbreviated <i>Hants</i>?', o:[['O','The Domesday Book wrote it Hantescire'],['X','It’s short for Hampton Saints'],['J','A Saxon tribe called the Hants']]},
+  {s:'Which plane was designed in Woolston and first flew from what is now Southampton Airport?', o:[['Z','Concorde'],['V','the Hurricane'],['O','the Spitfire']]},
+  {s:'What is odd about the tides in Southampton?', o:[['K','A double high tide'],['Q','No tides at all, thanks to the Isle of Wight'],['X','The highest tides in Europe']]},
+  {s:'Old English York was <i>Eoforwic</i>: the same <i>‑wic</i> as Hamwic. And <i>eofor</i> meant…', o:[['J','river'],['Z','king'],['W','wild boar']]},
+  {s:'The Vikings heard <i>Eoforwic</i> and made it…', o:[['O','Jórvík'],['V','Valhöll'],['Q','Kattegat']]},
+  {s:'In York, what is a <i>gate</i> (Stonegate, Micklegate) and what is a <i>bar</i>?', o:[['X','A gate is a gate, a bar is a pub'],['R','A gate is a street, a bar is a gate'],['J','A gate is a pub, a bar is a street']]},
+  {s:'York’s shortest street has the longest name. Which one?', o:[['Z','The Shambles'],['M','Whip-Ma-Whop-Ma-Gate'],['V','Coppergate']]}
  ],
- hints:['Every answer is the obvious one. Really.','Six letters. Something I call you.'],
- enc:{salt:"yNcqESN/YwYavlVSs12Naw==",iv:"7Qyw4mNvAgZDJqKH",ct:"v8f5Cx+ZPJ5MwworDJT6zxc4DD6ujPH3bXmIBvShepYudDPsQObM6qP+NKaEsFh01Kahok+mR7ltD+CMN0Sz8rUJjYgcpSJYMjYPds3VaiHFAO2mzzWkCA/k52KYNNYTXw=="}
+ hints:['Words travel: <i>‑wic</i> came from Latin, <i>gate</i> from Old Norse <i>gata</i>.','Eight letters. You read 24 books this year (or 25, depending on how you count).'],
+ enc:{salt:"ioZzCwEXST/Aer367w6PBg==",iv:"RotpACIlT9SmFVNv",ct:"Z1DZp1wesqEv7qUB62C0vhsKfgq8vWd/gHTzuKh7uHzINcamJ2cp1OVW6aQ5KSasUhzsMx88SAW8EejFLwSGuCMC+hvlB9VdtcdU/D5EQ09VweSlmI5y4ijnDWbktrMMTeCuZLi1zlr0G+tucImbiYTDsqemPJRovYSgDlfUKlSV3QNHapkIczrGmfZkpkjmtWs/lt6ff9IHx6j+mynh2yDZwEN24a9s2PVo1CJfYB3NIpl51PQ4f51MrKfdSjQUNCbjtNxNILdm6m8q8NT0F+FD"}
 };
 
 // Day 28: Hard mode / El Oráculo (Día de los Santos Inocentes prank). Key in notes/PLAN.md.

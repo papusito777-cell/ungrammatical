@@ -16,7 +16,7 @@ Slots are 0-based here (same as `tools/encrypt.mjs` and the site's Encrypt tool)
 | Thu Dec 17 | | Binding | doubt | 6 | **Live** |
 | Fri Dec 18 | | Decipherment | Doubt | 0 | **Live** |
 | Sat Dec 19 | Weekend | Headlines (garden paths) | thou | 1 | **Live** |
-| Sun Dec 20 | Weekend | Un poco de español | fire; | 5 | **Live** |
+| Sun Dec 20 | Weekend | Pub quiz (Southampton + York) | fire; | 5 | **Live** |
 | Mon Dec 21 | Solstice | Ellipsis | the sun | 8–9 | **Live** |
 | Tue Dec 22 | | Islands | liar; | 17 | **Live** |
 | Wed Dec 23 | | The mobile (Merge, linearization) | are | 4 | **Live** |
@@ -134,6 +134,7 @@ Answers stay word/number/short-string; wrong options never spell a word.
 
 - **Too much Dune (Pau, Dec 17).** Dune stays only on Dec 16 (one item), Dec 17 (Dune night), Dec 18 (the Part Three invitation) and Dec 23 (spells that invitation). **No Dune, Chani, Fremen or Sandish on any other day**, including Dec 26 (pick a different third daughter language) and the Dec 31 grapes (no Dune callbacks). Make days **romantic** instead.
 - **She has read 24 books this year, or 25 "depending how you count it"** (Pau, Dec 18). Perfect for a counting/ambiguity joke (what counts as one book? a re-read? a two-volume novel? an unfinished one?), e.g. a callback on Dec 24/25 or one of the Dec 31 grapes.
+- **Southampton is her hometown; she studied in York for a while** (Pau, Dec 18). Dec 20 is now a pub quiz on both.
 - **She really likes *The Great Gatsby*** (Dec 21 uses it: green light, Daisy). **She likes sci-fi** in general, so other sci-fi (not Dune) is welcome.
 - On the page Pau is called **the Spanish lover boy**, not Pau (his request, Dec 16; done on Day 16: sentences, options, figure label). Use it on new days too unless he says otherwise.
 - They watched both Dune films together (Dune 2021, 155 min; Dune: Part Two 2024, 166 min). Part Three comes out around Dec 18, 2026.
@@ -292,25 +293,28 @@ Psycholinguists use exactly these sentences (with eye-tracking) to study how peo
 
 ---
 
-## Day 5 (Dec 20): Un poco de español: answer GOBLIN
+## Day 5 (Dec 20): Sunday pub quiz, Southampton + York: answer BOOKWORM
 
-Sunday break, no syntax. Six easy questions, Spanish answers, first letters spell his pet name for her.
+Replaced the Spanish quiz (GOBLIN) on Dec 18: Pau found it too weak and asked for Southampton (her hometown) and York (where she studied) trivia. Eight questions, three options each, letters spell **BOOKWORM** (callback to her 24-or-25 books). Linguistic thread: *-wic* (Latin *vicus*) appears in both Hamwic and Eoforwic, and York's *gate* is Old Norse *gata* "street".
 
 | # | Question | Answer | Letter | Wrong options |
 | --- | --- | --- | --- | --- |
-| 1 | What lives on top of your head? | gafas | G | zapatos (Z), mesa (M) |
-| 2 | What I can't stop looking into. | ojos | O | rodillas (R), uñas (U) |
-| 3 | The price of the Leipzig Ambiguous Times. | beso | B | dólar (D), pan (P) |
-| 4 | *Selm*, in Spanish. | luna | L | sol (S), tierra (T) |
-| 5 | The season we're in. | invierno | I | verano (V), primavera (P) |
-| 6 | December 25. | Navidad | N | Pascua (P), Reyes (R) |
+| 1 | Saxon Southampton was Hamwic. Where does -wic come from? | Latin *vicus*, settlement | B | via (Q), Old Norse vík (Z) |
+| 2 | Why is Hampshire abbreviated Hants? | Domesday Book wrote it *Hantescire* | O | Hampton Saints (X), a tribe (J) |
+| 3 | Plane designed in Woolston, first flew from today's Southampton Airport? | the Spitfire (1936, Eastleigh) | O | Concorde (Z), Hurricane (V) |
+| 4 | What's odd about Southampton's tides? | a double high tide | K | no tides (Q), highest in Europe (X) |
+| 5 | Old English York was Eoforwic; *eofor* meant… | wild boar | W | river (J), king (Z) |
+| 6 | The Vikings made Eoforwic into… | Jórvík | O | Valhöll (V), Kattegat (Q) |
+| 7 | In York, a *gate* is… and a *bar* is… | a gate is a street, a bar is a gate | R | (X), (J) |
+| 8 | York's shortest street with the longest name? | Whip-Ma-Whop-Ma-Gate | M | The Shambles (Z), Coppergate (V) |
 
-Distractors were swapped twice to avoid CRETIN and GODSON. Now only GOBLIN is a word. Callbacks: glasses on her head (Dec 17), the newspaper's price (Dec 19), *selm* (Dec 18). Reveal (Claude's pick, Pau can swap): "Te quiero, goblin. (No syntax today, just me.)" Word: **fire;**, slot 5.
+Wrong letters are all Q/X/Z/J/V, so no wrong mix spells a word. Reveal (Claude's pick, Pau can swap): "24 books this year, or 25, depending on how you count. However you count it, you're my favourite bookworm, from Southampton to York to wherever we end up next." Word: **fire;**, slot 5 (unchanged).
 
-### Lesson for Pau
+### Lesson for Pau: place names are fossils
 
-A rest day, but one fun fact: *gafas*, like English *glasses* and *scissors*, is a **plurale tantum**, a noun that only exists in the plural for one object. Linguists like these because the grammar (plural) and the meaning (one thing) don't match.
+Place names keep old words long after the language moved on. *-wic* was borrowed from Latin *vicus* (settlement) into Old English: Hamwic, Eoforwic, Ipswich, Norwich. *Eoforwic* was itself a reinterpretation: the Celtic name *Eburākon* ("yew-tree place") sounded like Old English *eofor* "boar" + *wic*, so speakers made it mean "boar town" (this is **folk etymology**). The Vikings then reshaped it as *Jórvík*, which wore down to *York*. And York's streets are *-gate* because Old Norse *gata* means "street", while the actual gates are called *bars*.
 
+(Spare: the old Spanish quiz with answer GOBLIN is in git history, commit before Dec 18.)
 ---
 
 ## Day 13 (Dec 28): El Oráculo (Hard mode): answer INOCENTE
