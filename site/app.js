@@ -5,6 +5,8 @@ const PREVIEW = (()=>{try{if(location.hash==='#preview-pau')sessionStorage.setIt
 const $=s=>document.querySelector(s);
 const store={get(){try{return JSON.parse(localStorage.getItem('ugwy')||'{}')}catch{return{}}},set(v){try{localStorage.setItem('ugwy',JSON.stringify(v))}catch{}}};
 let solved=store.get();
+// Dec 18 spelling fix (Ahmad → Ahmed) for anyone who solved it before the fix.
+if(solved[18]&&typeof solved[18].line==='string'&&solved[18].line.includes('Ahmad')){solved[18].line=solved[18].line.replace('Ahmad','Ahmed');store.set(solved)}
 const berlin=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 // Read the date every time, so a tab left open past midnight unlocks the new day.
 const isOpen=d=>PREVIEW||berlin()>=`2026-12-${String(d).padStart(2,'0')}`;

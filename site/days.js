@@ -136,7 +136,7 @@ PUZZLES[18] = {
 <p class="mono" style="font-size:17px;margin-top:0;font-weight:600">Selm wahmin fi, sarid dum kissa thalin ra sanazm.</p>
 <p style="margin-bottom:0">Translate it. Then answer: <b>in which month?</b> (one word, in English)</p>`,
  hints:['Sandish puts the verb last. <i>ra</i> follows the object; <i>ul-</i> and <i>sa-</i> are tenses; the ending on the verb says who.','Numbers come before the noun, “-th” numbers after it. A moon is a month.'],
- enc:{salt:"0XRoiwU5PJsILBSpLil7Qw==",iv:"rC8H8lpyGwpVcolt",ct:"A7E1HZFg9UQf/kpMeKZEL/oFkGwicTUOCwWh7bCk+71p+Xfj1XOjDMew0Cvd99x/lvPUM8199DqQ04tG1FXlonRzr5OBYWsAKUZng9HDxUHVdY2N1oQ4JuS/LUH0olx/B52vld1LAPVC6rqmlVL2L/tQhgEm72bQZCkHb07JKR3S1V5SZIRKDc1hcY06YsyL2QolHpop"}
+ enc:{salt:"WGI/nIhuhX3h/JsKUGSvmg==",iv:"S2PdtavGNcbm7M3/",ct:"IbKPdO3BV6a1OufI5SrU7jNBvXI688MupqTO6DhT7xjX+hhh7X5oHX6Edm2XAGrTaloIVIL4Fp9ZlctLR4uA2jruPBha3Mr8i/y/LtYYyaGLPzG8SaEEK08Iv0p/xrrNzLqdlNWJcyUKfM5n4GMAPcvnn4oepYS6wWBCkoLWBmexgxq5BMSc5K41V5/cPxPOBJAkUzCH"}
 };
 
 // Day 19: The Leipzig Ambiguous Times (garden-path sentences). Key in notes/PLAN.md.

@@ -241,7 +241,7 @@ A Sandish "Rosetta Stone": six glossed lines plus one untranslated message signe
 
 First moon = **January**; the third story = Dune: Part Three; *sarid* (word-keeper) = her.
 
-Reveal line (Pau's, Dec 16): "Ahmad as my witness, on the first moon I will see the conclusion of the story with the word-keeper." Word: **Doubt**, slot 0.
+Reveal line (Pau's, Dec 16): "Ahmed as my witness, on the first moon I will see the conclusion of the story with the word-keeper." Word: **Doubt**, slot 0.
 
 ### Sandish grammar so far (keep consistent on Dec 20, 26, 30)
 
